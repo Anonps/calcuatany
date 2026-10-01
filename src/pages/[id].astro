@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Sidebar from '../components/Sidebar.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { CALCS, CATS } from '../lib/calcs.js';
+import { legal } from '../lib/legal.js';
+import { convFields } from '../lib/conv.js';
+
+export function getStaticPaths() {
+  return [
+    ...CALCS.map(c => ({ params: { id: c.id }, props: { kind: 'calc', id: c.id } })),
+    ...Object.keys(legal).map(k => ({ params: { id: k }, props: { kind: 'legal', id: k } })),
+  ];
+}
+const { kind, id } = Astro.props;
+const c = kind === 'calc' ? CALCS.find(x => x.id === id) : null;
+const fields = c ? (c.conv ? convFields() : c.fields) : [];
+const cat = c ? CATS.find(x => x.id === c.c) : null;
+const related = c ? CALCS.filter(x => x.c === c.c && x.id !== id).slice(0, 3) : [];
+const unit = u => (Array.isArray(u) ? u[0] : u);
+const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', name: c.n[0], description: c.d[0], applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
+---
+{kind === 'legal' ? (
+  <Base title={legal[id][0]} description={legal[id][1].slice(0, 150)} path={`/${id}/`}>
+    <div class="panel" style="margin:1.5rem 0"><h1 class="t">{legal[id][0]}</h1><p>{legal[id][1]}</p></div>
+  </Base>
+) : (
+  <Base title={c.n[0]} description={c.d[0]} path={`/${id}/`}>
+    <script slot="head" type="application/ld+json" set:html={ld}></script>
+    <div class="layout" data-calc={id}>
+      <Sidebar cur={id} />
+      <div class="colmain">
+        <div class="crumbs"><a href="/">Home</a> › {cat.n[0]}</div>
+        <h1 class="t">{c.n[0]}</h1>
+        <p class="lead">{c.d[0]}</p>
+        <div class="panel">
+          {c.sci ? <div id="sci"></div> : (<>
+            <div class="form" id="form">
+              {fields.map(f => (
+                <div class="f" data-f={f.id}>
+                  <label for={`f-${f.id}`}>{f.l[0]}</label>
+                  <div class="in">
+                    {f.t === 'select'
+                      ? <select id={`f-${f.id}`} data-k={f.id}>{f.o.map(o => <option value={o[0]} selected={String(o[0]) === String(f.d)}>{o[1]}</option>)}</select>
+                      : <input id={`f-${f.id}`} data-k={f.id} type={f.t === 'number' ? 'text' : f.t} inputmode={f.t === 'number' ? 'decimal' : undefined} enterkeyhint="done" autocomplete="off" spellcheck="false" value={f.d} aria-describedby={`e-${f.id}`} />}
+                    {f.u ? <span class="u">{unit(f.u)}</span> : null}
+                  </div>
+                  <div class="msg" id={`e-${f.id}`} role="alert"></div>
+                </div>))}
+            </div>
+            <div class="actions">
+              {c.gen ? <button class="btn primary" id="regen" type="button">Generate again</button> : null}
+              <button class={c.gen ? 'btn' : 'btn primary'} id="save" type="button">Save</button>
+              <button class="btn" id="share" type="button">Share</button>
+              <button class="btn" id="reset" type="button">Reset</button>
+            </div>
+            <div id="out" aria-live="polite"></div>
+            <div class="hist" id="hist"></div>
+          </>)}
+        </div>
+        <AdSlot />
+        <section class="article">
+          <h2>How to use</h2>
+          <p>Enter your values and the result updates instantly. Use Save to keep a result in your history and Share to copy a link that restores your inputs. Nothing is sent to a server.</p>
+          <h2>Formula</h2><p><code>{c.f}</code></p>
+          <h2>Frequently asked questions</h2>
+          <details><summary>Is my data stored or sent anywhere?</summary><p>No. All calculations run locally in your browser. History is kept only in your device storage.</p></details>
+          <details><summary>How accurate are the results?</summary><p>Results follow standard published formulas and are for informational purposes. For financial, tax or medical decisions consult a qualified professional.</p></details>
+          <h2>Related calculators</h2>
+          <div class="grid">{related.map(x => <a class="card" href={`/${x.id}/`}><span class="ico" aria-hidden="true">{x.i}</span><b>{x.n[0]}</b></a>)}</div>
+          <p class="disc">For informational purposes only; not financial, legal or medical advice.</p>
+        </section>
+      </div>
+      <aside class="rail"><AdSlot /></aside>
+    </div>
+    <script>import '../scripts/calc.js';</script>
+  </Base>
+)}

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { CALCS, CATS } from '../lib/calcs.js';
+---
+<Base title="CalcuAtAny – Free Online Calculators" description="Fast, accessible free calculators: financial, health, math, date and unit conversion. Everything runs in your browser." path="/">
+<section class="hero">
+  <h1>Every calculator you need, <span>in one place</span></h1>
+  <p>Financial, health, math, date and conversion tools — fast, private and free. Everything runs in your browser.</p>
+  <div class="search"><input type="search" id="q" placeholder="Search calculators…" aria-label="Search calculators"></div>
+</section>
+<div class="cats" role="group" aria-label="Categories">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  {CATS.map(c => <button class="chip" data-c={c.id} aria-pressed="false">{c.n[0]}</button>)}
+</div>
+<div class="grid" id="grid" role="list">
+  {CALCS.map(c => (
+    <a class="card" role="listitem" href={`/${c.id}/`} data-c={c.c} data-s={(c.n[0] + ' ' + c.d[0]).toLowerCase()}>
+      <span class="ico" aria-hidden="true">{c.i}</span>
+      <span><b>{c.n[0]}</b><small>{CATS.find(x => x.id === c.c).n[0]}</small></span>
+    </a>))}
+</div>
+<p id="none" hidden>No calculators found</p>
+<AdSlot />
+<script>
+const cards=[...document.querySelectorAll('#grid .card')],chips=[...document.querySelectorAll('.chip')],q=document.getElementById('q') as HTMLInputElement,none=document.getElementById('none')!;
+let cat='all';
+const draw=()=>{let n=0;cards.forEach(c=>{const ok=(cat==='all'||c.dataset.c===cat)&&c.dataset.s!.includes(q.value.toLowerCase());c.hidden=!ok;if(ok)n++});none.hidden=n>0;chips.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===cat)))};
+chips.forEach(b=>b.onclick=()=>{cat=b.dataset.c!;draw()});q.oninput=draw;
+</script>
+</Base>

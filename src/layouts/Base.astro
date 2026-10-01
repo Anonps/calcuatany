@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+const { title, description, path = '/' } = Astro.props;
+const full = path === '/' ? title : `${title} – CalcuAtAny`;
+const url = new URL(path, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{full}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta property="og:title" content={full}><meta property="og:description" content={description}><meta property="og:type" content="website"><meta property="og:url" content={url}>
+<meta name="theme-color" content="#4f46e5">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script is:inline>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+<slot name="head" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="CalcuAtAny home"><i>＋</i>CalcuAtAny</a><span class="sp"></span>
+  <button class="btn sm sidebtn" id="menu" aria-expanded="false" aria-controls="side" aria-label="Toggle calculator menu">☰</button>
+  <button class="btn" id="theme" aria-label="Toggle theme">◐</button>
+</div></header>
+<main id="main" class="wrap" tabindex="-1"><slot /></main>
+<footer><div class="wrap">
+  <p><a href="/about/">About</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></p>
+  <p>© {new Date().getFullYear()} CalcuAtAny. For informational purposes only; not financial, legal or medical advice.</p>
+</div></footer>
+<div class="scrim" id="scrim"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script is:inline>
+document.getElementById('theme').onclick=function(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.theme=t}catch(e){}};
+var m=document.getElementById('menu'),sd=document.getElementById('side'),sc=document.getElementById('scrim');function tg(o){if(!sd)return;sd.classList.toggle('open',o);sc.classList.toggle('on',o);m.setAttribute('aria-expanded',o)}m.onclick=function(){tg(!sd.classList.contains('open'))};sc.onclick=function(){tg(false)};document.addEventListener('keydown',function(e){if(e.key==='Escape')tg(false)});if(!sd)m.hidden=true;
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js');
+</script>
+</body></html>

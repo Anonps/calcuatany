@@ -1,0 +1,153 @@
+
+
+const lang='en';
+const L=x=>Array.isArray(x)?x[0]:x;
+const UI={
+ tagline:['Every calculator you need, in one beautiful place'],
+ heroSub:['Financial, health, math, date and conversion tools — fast, private and free. Everything runs in your browser.'],
+ search:['Search calculators…'],all:['All'],popular:['Popular calculators'],
+ home:['Home'],result:['Result'],save:['Save to history'],share:['Share'],reset:['Reset'],
+ history:['Recent results'],clear:['Clear'],copied:['Link copied'],saved:['Saved'],
+ how:['How to use'],howT:['Enter your values and the result updates instantly. Use Save to keep a result in your history and Share to copy a link that restores your inputs. Nothing is sent to a server.'],
+ formula:['Formula'],faq:['Frequently asked questions'],
+ q1:['Is my data stored or sent anywhere?'],a1:['No. All calculations run locally in your browser. History is kept only in your device storage.'],
+ q2:['How accurate are the results?'],a2:['Results follow standard published formulas and are for informational purposes. For financial, tax or medical decisions consult a qualified professional.'],
+ disc:['For informational purposes only; not financial, legal or medical advice.'],
+ ad:['Advertisement'],invalid:['Enter a valid number'],range:['Out of allowed range'],
+ about:['About'],privacy:['Privacy Policy'],terms:['Terms'],contact:['Contact'],
+ none:['No calculators found'],related:['Related calculators'],cats:['Categories'],
+ year:['Year'],balance:['Balance'],interest:['Interest'],contrib:['Contributions'],
+ regen:['Generate again'],
+};
+const T=k=>L(UI[k]);
+const CATS=[
+ {id:'financial',n:['Financial'],i:'💰'},{id:'health',n:['Health & Fitness'],i:'🩺'},
+ {id:'math',n:['Math'],i:'📐'},{id:'other',n:['Date, Time & Other'],i:'🧰'}];
+const num=(id,en,d,u,min,max,step)=>({id,t:'number',l:[en],d,u,min,max,step:step||'any'});
+const sel=(id,en,o,d)=>({id,t:'select',l:[en],o,d:d??o[0][0]});
+const dat=(id,en,d)=>({id,t:'date',l:[en],d});
+const txt=(id,en,d)=>({id,t:'text',l:[en],d});
+const f2=n=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const f0=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:0}):'—';
+const fN=(n,d=4)=>Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d}):'—';
+const pmt=(P,apr,n)=>{const r=apr/1200;return r===0?P/n:P*r/(1-Math.pow(1+r,-n))};
+const today=()=>new Date().toISOString().slice(0,10);
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+const iso=d=>d.toISOString().slice(0,10);
+const R=(l,v)=>[l,v];
+function amort(P,apr,months){const r=apr/1200,m=pmt(P,apr,months);let b=P,rows=[],yi=0,yp=0;
+ for(let i=1;i<=months;i++){const it=b*r,pr=m-it;b=Math.max(0,b-pr);yi+=it;yp+=pr;
+  if(i%12===0||i===months)rows.push([Math.ceil(i/12),f2(yp),f2(yi),f2(b)]),yi=0,yp=0}
+ return{head:[T('year'),'Principal',T('interest'),T('balance')],rows}}
+const frac=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const CONV={
+ length:{n:['Length'],u:{m:['Meter',1],km:['Kilometer',1000],cm:['Centimeter',.01],mm:['Millimeter',.001],mi:['Mile',1609.344],yd:['Yard',.9144],ft:['Foot',.3048],in:['Inch',.0254]}},
+ weight:{n:['Weight'],u:{kg:['Kilogram',1],g:['Gram',.001],mg:['Milligram',1e-6],lb:['Pound',.45359237],oz:['Ounce',.028349523],t:['Metric ton',1000]}},
+ volume:{n:['Volume'],u:{l:['Liter',1],ml:['Milliliter',.001],gal:['US gallon',3.785411784],qt:['US quart',.946352946],cup:['US cup',.2365882365],floz:['US fl oz',.0295735296]}},
+ speed:{n:['Speed'],u:{ms:['m/s',1],kmh:['km/h',.2777777778],mph:['mph',.44704],kn:['Knot',.5144444444]}},
+ data:{n:['Data size'],u:{B:['Byte',1],KB:['Kilobyte',1e3],MB:['Megabyte',1e6],GB:['Gigabyte',1e9],TB:['Terabyte',1e12]}},
+ temp:{n:['Temperature'],u:{C:['Celsius'],F:['Fahrenheit'],K:['Kelvin']}}};
+const convOpts=c=>Object.entries(CONV[c].u).map(([k,v])=>[k,v[0],v[1]]);
+const CALCS=[
+{id:'mortgage',c:'financial',i:'🏠',pop:1,n:['Mortgage Calculator'],d:['Estimate your monthly mortgage payment including taxes and insurance.'],f:'M = P·r / (1 − (1+r)^−n)',
+ fields:[num('price','Home price',300000,'$',1,1e9),num('down','Down payment',60000,'$',0,1e9),num('years','Loan term',30,['yrs'],1,50),num('rate','Interest rate',6.5,'%',0,50),num('tax','Property tax / year',3600,'$',0,1e8),num('ins','Insurance / year',1200,'$',0,1e8)],
+ run(v){const P=v.price-v.down;if(P<=0)return{error:['Down payment must be less than price']};const n=v.years*12,m=pmt(P,v.rate,n),t=v.tax/12,i=v.ins/12;
+  return{main:[['Monthly payment'],'$'+f2(m+t+i)],rows:[R(['Principal & interest'],'$'+f2(m)),R(['Tax'],'$'+f2(t)),R(['Insurance'],'$'+f2(i)),R(['Loan amount'],'$'+f2(P)),R(['Total interest'],'$'+f2(m*n-P))],table:amort(P,v.rate,n)}}},
+{id:'loan',c:'financial',i:'🏦',pop:1,n:['Loan Calculator'],d:['Calculate payments and total interest on any fixed-rate loan.'],f:'M = P·r / (1 − (1+r)^−n)',
+ fields:[num('amt','Loan amount',20000,'$',1,1e9),num('rate','Interest rate',7,'%',0,60),num('years','Term',5,['yrs'],.1,50)],
+ run(v){const n=Math.round(v.years*12),m=pmt(v.amt,v.rate,n);return{main:[['Monthly payment'],'$'+f2(m)],rows:[R(['Total paid'],'$'+f2(m*n)),R(['Total interest'],'$'+f2(m*n-v.amt)),R(['Payments'],n)],table:amort(v.amt,v.rate,n)}}},
+{id:'auto-loan',c:'financial',i:'🚗',n:['Auto Loan Calculator'],d:['Work out monthly car payments after down payment, trade-in and tax.'],f:'M = (P·(1+tax) − down − trade)·r / (1 − (1+r)^−n)',
+ fields:[num('price','Vehicle price',30000,'$',1,1e8),num('down','Down payment',3000,'$',0,1e8),num('trade','Trade-in value',0,'$',0,1e8),num('tax','Sales tax',7,'%',0,30),num('rate','Interest rate',6,'%',0,60),num('months','Term',60,['months'],1,120,1)],
+ run(v){const P=v.price*(1+v.tax/100)-v.down-v.trade;if(P<=0)return{error:['Nothing to finance']};const m=pmt(P,v.rate,v.months);return{main:[['Monthly payment'],'$'+f2(m)],rows:[R(['Amount financed'],'$'+f2(P)),R(['Total interest'],'$'+f2(m*v.months-P)),R(['Total cost'],'$'+f2(m*v.months+v.down+v.trade))]}}},
+{id:'compound-interest',c:'financial',i:'📈',pop:1,n:['Compound Interest Calculator'],d:['See how savings grow with compounding and regular deposits.'],f:'A = P(1+r/k)^(kt) + PMT·[((1+r/k)^(kt) − 1)/(r/k)]',
+ fields:[num('p','Initial amount',10000,'$',0,1e10),num('pmt','Monthly deposit',200,'$',0,1e8),num('rate','Annual rate',7,'%',0,100),num('years','Years',20,['yrs'],1,100,1),sel('k','Compounding',[[12,'Monthly'],[1,'Annually'],[4,'Quarterly'],[365,'Daily']])],
+ run(v){const rows=[];let b=v.p,dep=v.p;const k=+v.k,mr=Math.pow(1+v.rate/100/k,k/12)-1;
+  for(let y=1;y<=v.years;y++){for(let m=0;m<12;m++){b=b*(1+mr)+v.pmt}dep+=v.pmt*12;rows.push([y,f2(dep),f2(b-dep),f2(b)])}
+  return{main:[['Future value'],'$'+f2(b)],rows:[R(T('contrib'),'$'+f2(dep)),R(T('interest'),'$'+f2(b-dep))],table:{head:[T('year'),T('contrib'),T('interest'),T('balance')],rows}}}},
+{id:'retirement',c:'financial',i:'🌴',n:['Retirement Calculator'],d:['Project your savings balance at retirement age.'],f:'FV = S(1+r)^t + PMT·12·((1+r)^t − 1)/r',
+ fields:[num('age','Current age',30,'',16,90,1),num('ret','Retirement age',65,'',17,100,1),num('sav','Current savings',25000,'$',0,1e10),num('pmt','Monthly contribution',500,'$',0,1e8),num('rate','Expected return',6,'%',0,30)],
+ run(v){const y=v.ret-v.age;if(y<=0)return{error:['Retirement age must exceed current age']};let b=v.sav;const mr=Math.pow(1+v.rate/100,1/12)-1;for(let i=0;i<y*12;i++)b=b*(1+mr)+v.pmt;
+  return{main:[['Savings at retirement'],'$'+f2(b)],rows:[R(['Years to go'],y),R(T('contrib'),'$'+f2(v.sav+v.pmt*12*y)),R(['Growth'],'$'+f2(b-v.sav-v.pmt*12*y))]}}},
+{id:'inflation',c:'financial',i:'🎈',n:['Inflation Calculator'],d:['Find the future cost or purchasing power of money.'],f:'FV = PV·(1+i)^t',
+ fields:[num('amt','Amount',100,'$',0,1e12),num('rate','Inflation rate',3,'%',-50,100),num('years','Years',10,['yrs'],0,200)],
+ run(v){const g=Math.pow(1+v.rate/100,v.years);return{main:[['Future cost'],'$'+f2(v.amt*g)],rows:[R(['Purchasing power of amount'],'$'+f2(v.amt/g)),R(['Cumulative change'],fN((g-1)*100,2)+'%')]}}},
+{id:'investment',c:'financial',i:'💹',n:['ROI Calculator'],d:['Measure total and annualized return on an investment.'],f:'ROI = (Final − Initial)/Initial',
+ fields:[num('a','Initial investment',1000,'$',.01,1e12),num('b','Final value',1500,'$',0,1e12),num('y','Years held',3,['yrs'],.01,200)],
+ run(v){const r=v.b/v.a-1;return{main:[['Total return'],fN(r*100,2)+'%'],rows:[R(['Profit'],'$'+f2(v.b-v.a)),R(['Annualized'],fN((Math.pow(v.b/v.a,1/v.y)-1)*100,2)+'%')]}}},
+{id:'salary',c:'financial',i:'💼',pop:1,n:['Salary Calculator'],d:['Convert pay between hourly, weekly, monthly and yearly.'],f:'Yearly = Hourly × Hours/week × 52',
+ fields:[num('amt','Pay amount',25,'$',0,1e9),sel('per','Per',[['hour','Hour'],['week','Week'],['month','Month'],['year','Year']]),num('h','Hours / week',40,'',1,168)],
+ run(v){const y={hour:v.amt*v.h*52,week:v.amt*52,month:v.amt*12,year:v.amt}[v.per];return{main:[['Yearly'],'$'+f2(y)],rows:[R(['Monthly'],'$'+f2(y/12)),R(['Weekly'],'$'+f2(y/52)),R(['Daily (5 days)'],'$'+f2(y/260)),R(['Hourly'],'$'+f2(y/52/v.h))]}}},
+{id:'sales-tax',c:'financial',i:'🧾',n:['Sales Tax Calculator'],d:['Add or remove sales tax from a price.'],f:'Total = Price × (1 + rate)',
+ fields:[num('p','Price',100,'$',0,1e12),num('r','Tax rate',8.25,'%',0,100),sel('m','Mode',[['add','Add tax'],['rem','Price includes tax']])],
+ run(v){const net=v.m==='add'?v.p:v.p/(1+v.r/100),t=net*v.r/100;return{main:[['Total'],'$'+f2(net+t)],rows:[R(['Before tax'],'$'+f2(net)),R(['Tax'],'$'+f2(t))]}}},
+{id:'tip',c:'financial',i:'🍽️',pop:1,n:['Tip Calculator'],d:['Split a bill and calculate the tip per person.'],f:'Total = Bill × (1 + tip%)',
+ fields:[num('b','Bill',80,'$',0,1e9),num('t','Tip',15,'%',0,100),num('n','People',2,'',1,100,1)],
+ run(v){const tip=v.b*v.t/100,tot=v.b+tip;return{main:[['Per person'],'$'+f2(tot/v.n)],rows:[R(['Tip'],'$'+f2(tip)),R(['Total'],'$'+f2(tot)),R(['Tip per person'],'$'+f2(tip/v.n))]}}},
+{id:'discount',c:'financial',i:'🏷️',n:['Discount Calculator'],d:['Find the sale price and how much you save.'],f:'Final = Price × (1 − d%)',
+ fields:[num('p','Original price',120,'$',0,1e12),num('d','Discount',25,'%',0,100)],
+ run(v){return{main:[['Sale price'],'$'+f2(v.p*(1-v.d/100))],rows:[R(['You save'],'$'+f2(v.p*v.d/100))]}}},
+{id:'bmi',c:'health',i:'⚖️',pop:1,n:['BMI Calculator'],d:['Body Mass Index from height and weight.'],f:'BMI = kg / m²',
+ fields:[sel('u','Units',[['m','Metric (cm, kg)'],['i','US (in, lb)']]),num('h','Height',175,'',50,300),num('w','Weight',70,'',10,700)],
+ run(v){const h=v.u==='m'?v.h/100:v.h*.0254,w=v.u==='m'?v.w:v.w*.45359237,b=w/h/h;const c=b<18.5?['Underweight']:b<25?['Normal']:b<30?['Overweight']:['Obese'];
+  return{main:[['BMI'],fN(b,1)],rows:[R(['Category'],L(c)),R(['Healthy weight range'],`${fN(18.5*h*h*(v.u==='m'?1:2.2046),1)} – ${fN(24.9*h*h*(v.u==='m'?1:2.2046),1)}`)]}}},
+{id:'calorie',c:'health',i:'🔥',pop:1,n:['Calorie Calculator'],d:['Daily calorie needs using the Mifflin–St Jeor equation.'],f:'BMR = 10W + 6.25H − 5A + s',
+ fields:[sel('s','Sex',[['m','Male'],['f','Female']]),num('a','Age',30,'',15,100,1),num('h','Height',175,'cm',100,250),num('w','Weight',70,'kg',30,300),sel('act','Activity',[[1.2,'Sedentary'],[1.375,'Light'],[1.55,'Moderate'],[1.725,'Very active']])],
+ run(v){const bmr=10*v.w+6.25*v.h-5*v.a+(v.s==='m'?5:-161),t=bmr*v.act;return{main:[['Maintenance calories'],f0(t)+' kcal'],rows:[R(['BMR'],f0(bmr)+' kcal'),R(['Lose ~0.5 kg/week'],f0(t-500)+' kcal'),R(['Gain ~0.5 kg/week'],f0(t+500)+' kcal')]}}},
+{id:'body-fat',c:'health',i:'📏',n:['Body Fat Calculator'],d:['Estimate body fat with the U.S. Navy method.'],f:'BF% = 495 / (1.0324 − 0.19077·log10(waist−neck) + 0.15456·log10(height)) − 450',
+ fields:[sel('s','Sex',[['m','Male'],['f','Female']]),num('h','Height',175,'cm',100,250),num('n','Neck',38,'cm',10,100),num('w','Waist',85,'cm',30,250),num('hip','Hip (women)',95,'cm',30,250)],
+ run(v){let bf;try{bf=v.s==='m'?495/(1.0324-.19077*Math.log10(v.w-v.n)+.15456*Math.log10(v.h))-450:495/(1.29579-.35004*Math.log10(v.w+v.hip-v.n)+.221*Math.log10(v.h))-450}catch{}
+  if(!Number.isFinite(bf))return{error:['Check measurements']};return{main:[['Body fat'],fN(bf,1)+'%']}}},
+{id:'ideal-weight',c:'health',i:'🎯',n:['Ideal Weight Calculator'],d:['Ideal body weight by four common formulas.'],f:'Devine: 50 + 2.3 × (inches over 60)',
+ fields:[sel('s','Sex',[['m','Male'],['f','Female']]),num('h','Height',175,'cm',120,250)],
+ run(v){const x=Math.max(0,v.h/2.54-60),m=v.s==='m';const r=[m?50+2.3*x:45.5+2.3*x,m?52+1.9*x:49+1.7*x,m?56.2+1.41*x:53.1+1.36*x,m?48+2.7*x:45.4+2.2*x];
+  return{main:[['Devine'],fN(r[0],1)+' kg'],rows:[R('Robinson',fN(r[1],1)+' kg'),R('Miller',fN(r[2],1)+' kg'),R('Hamwi',fN(r[3],1)+' kg')]}}},
+{id:'due-date',c:'health',i:'🤰',n:['Pregnancy Due Date Calculator'],d:['Estimate a due date from your last menstrual period.'],f:'Due date = LMP + 280 days',
+ fields:[dat('lmp','First day of last period',iso(new Date(Date.now()-70*864e5)))],
+ run(v){const l=D(v.lmp),due=new Date(l.getTime()+280*864e5),d=Math.floor((Date.now()-l.getTime())/864e5);return{main:[['Estimated due date'],iso(due)],rows:[R(['Current progress'],d>=0?`${Math.floor(d/7)}w ${d%7}d`:'—'),R(['Trimester 2 starts'],iso(new Date(l.getTime()+91*864e5)))]}}},
+{id:'pace',c:'health',i:'🏃',n:['Pace Calculator'],d:['Running pace and speed from distance and time.'],f:'Pace = time / distance',
+ fields:[num('d','Distance',10,'km',.01,1000),num('h','Hours',0,'',0,99,1),num('m','Minutes',50,'',0,59,1),num('s','Seconds',0,'',0,59,1)],
+ run(v){const t=v.h*3600+v.m*60+v.s;if(t<=0)return{error:['Enter a time']};const p=t/v.d,mm=x=>`${Math.floor(x/60)}:${String(Math.round(x%60)).padStart(2,'0')}`;return{main:[['Pace per km'],mm(p)],rows:[R(['Pace per mile'],mm(p*1.609344)),R(['Speed'],fN(v.d/t*3600,2)+' km/h')]}}},
+{id:'percentage',c:'math',i:'％',pop:1,n:['Percentage Calculator'],d:['Three common percentage problems solved at once.'],f:'X% of Y = X/100 × Y',
+ fields:[num('x','X',15,'',-1e12,1e12),num('y','Y',200,'',-1e12,1e12)],
+ run(v){return{main:[[`${fN(v.x)}% of ${fN(v.y)}`],fN(v.x/100*v.y)],rows:[R([`${fN(v.x)} is what % of ${fN(v.y)}`],v.y?fN(v.x/v.y*100,4)+'%':'—'),R([`Change from ${fN(v.x)} to ${fN(v.y)}`],v.x?fN((v.y-v.x)/Math.abs(v.x)*100,4)+'%':'—')]}}},
+{id:'fraction',c:'math',i:'½',n:['Fraction Calculator'],d:['Add, subtract, multiply or divide two fractions.'],f:'a/b + c/d = (ad + bc) / bd',
+ fields:[num('a','Numerator 1',1,'',-1e6,1e6,1),num('b','Denominator 1',2,'',-1e6,1e6,1),sel('op','Operation',[['+','Add'],['-','Subtract'],['*','Multiply'],['/','Divide']]),num('c','Numerator 2',1,'',-1e6,1e6,1),num('d','Denominator 2',3,'',-1e6,1e6,1)],
+ run(v){if(!v.b||!v.d)return{error:['Denominator cannot be zero']};let n,d;
+  if(v.op==='+'){n=v.a*v.d+v.c*v.b;d=v.b*v.d}else if(v.op==='-'){n=v.a*v.d-v.c*v.b;d=v.b*v.d}else if(v.op==='*'){n=v.a*v.c;d=v.b*v.d}else{if(!v.c)return{error:['Cannot divide by zero']};n=v.a*v.d;d=v.b*v.c}
+  const g=frac(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d}return{main:[['Result'],d===1?String(n):`${n}/${d}`],rows:[R(['Decimal'],fN(n/d,6)),R(['Mixed number'],d===1?String(n):`${Math.trunc(n/d)||''} ${Math.abs(n)%d}/${d}`.trim())]}}},
+{id:'statistics',c:'math',i:'📊',n:['Average & Standard Deviation'],d:['Mean, median, mode and spread for a list of numbers.'],f:'σ = √(Σ(x − μ)² / N)',
+ fields:[txt('list','Numbers (comma or space separated)','4, 8, 15, 16, 23, 42')],
+ run(v){const a=v.list.split(/[\s,;]+/).filter(Boolean).map(Number);if(!a.length||a.some(x=>!Number.isFinite(x)))return{error:T('invalid')?[UI.invalid[0],UI.invalid[1]]:0};
+  const n=a.length,s=a.reduce((p,c)=>p+c,0),m=s/n,srt=[...a].sort((x,y)=>x-y),med=n%2?srt[(n-1)/2]:(srt[n/2-1]+srt[n/2])/2,ss=a.reduce((p,c)=>p+(c-m)**2,0),cnt={};a.forEach(x=>cnt[x]=(cnt[x]||0)+1);const mx=Math.max(...Object.values(cnt)),mode=mx>1?Object.keys(cnt).filter(k=>cnt[k]===mx).join(', '):'—';
+  return{main:[['Mean'],fN(m)],rows:[R(['Median'],fN(med)),R(['Mode'],mode),R(['Count'],n),R(['Sum'],fN(s)),R(['Std dev (population)'],fN(Math.sqrt(ss/n))),R(['Std dev (sample)'],n>1?fN(Math.sqrt(ss/(n-1))):'—'),R(['Min / Max'],`${fN(srt[0])} / ${fN(srt[n-1])}`)]}}},
+{id:'triangle',c:'math',i:'△',n:['Right Triangle Calculator'],d:['Hypotenuse, area and angles from the two legs.'],f:'c = √(a² + b²)',
+ fields:[num('a','Side a',3,'',.000001,1e9),num('b','Side b',4,'',.000001,1e9)],
+ run(v){const c=Math.hypot(v.a,v.b),A=Math.atan2(v.a,v.b)*180/Math.PI;return{main:[['Hypotenuse c'],fN(c)],rows:[R(['Area'],fN(v.a*v.b/2)),R(['Perimeter'],fN(v.a+v.b+c)),R(['Angle A'],fN(A,3)+'°'),R(['Angle B'],fN(90-A,3)+'°')]}}},
+{id:'random',c:'math',i:'🎲',n:['Random Number Generator'],d:['Generate secure random numbers in any range.'],f:'x = min + ⌊random × (max − min + 1)⌋',gen:1,
+ fields:[num('min','Minimum',1,'',-1e9,1e9,1),num('max','Maximum',100,'',-1e9,1e9,1),num('n','How many',5,'',1,500,1)],
+ run(v){if(v.max<v.min)return{error:['Max must be ≥ min']};const span=Math.floor(v.max)-Math.ceil(v.min)+1,out=[],b=new Uint32Array(1);for(let i=0;i<v.n;i++){crypto.getRandomValues(b);out.push(Math.ceil(v.min)+Math.floor(b[0]/4294967296*span))}return{main:[['Numbers'],out.join(', ')]}}},
+{id:'scientific',c:'math',i:'🔬',pop:1,n:['Scientific Calculator'],d:['Full-featured scientific calculator with keyboard input.'],f:'sin, cos, tan, log, ln, √, ^, π, e',sci:1,fields:[]},
+{id:'age',c:'other',i:'🎂',pop:1,n:['Age Calculator'],d:['Exact age in years, months and days.'],f:'Age = today − birth date',
+ fields:[dat('b','Date of birth','1995-06-15'),dat('t','Age at date',today())],
+ run(v){const b=D(v.b),t=D(v.t);if(t<b)return{error:['Date must be after birth']};let y=t.getUTCFullYear()-b.getUTCFullYear(),m=t.getUTCMonth()-b.getUTCMonth(),d=t.getUTCDate()-b.getUTCDate();
+  if(d<0){m--;d+=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),0)).getUTCDate()}if(m<0){y--;m+=12}
+  let nb=new Date(Date.UTC(t.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate()));if(nb<=t)nb=new Date(Date.UTC(t.getUTCFullYear()+1,b.getUTCMonth(),b.getUTCDate()));
+  return{main:[['Age'],`${y} years ${m} months ${d} days`],rows:[R(['Total days'],f0((t-b)/864e5)),R(['Total weeks'],f0((t-b)/6048e5)),R(['Next birthday in'],f0((nb-t)/864e5)+(' days'))]}}},
+{id:'date-difference',c:'other',i:'📅',n:['Date Difference Calculator'],d:['Days, weeks and workdays between two dates.'],f:'Days = |end − start|',
+ fields:[dat('s','Start date',today()),dat('e','End date',iso(new Date(Date.now()+90*864e5)))],
+ run(v){let a=D(v.s),b=D(v.e);if(b<a)[a,b]=[b,a];const days=Math.round((b-a)/864e5);let wd=0;for(let i=0;i<days;i++){const w=new Date(a.getTime()+i*864e5).getUTCDay();if(w&&w!==6)wd++}
+  return{main:[['Days'],f0(days)],rows:[R(['Weeks'],`${Math.floor(days/7)} + ${days%7}`),R(['Work days (Mon–Fri)'],f0(wd)),R(['Approx. months'],fN(days/30.4375,1))]}}},
+{id:'add-days',c:'other',i:'➕',n:['Date Add / Subtract'],d:['Add or subtract days from a date.'],f:'Result = date ± days',
+ fields:[dat('s','Start date',today()),num('n','Days (negative to subtract)',30,'',-100000,100000,1)],
+ run(v){const r=new Date(D(v.s).getTime()+v.n*864e5);return{main:[['Resulting date'],iso(r)],rows:[R(['Weekday'],r.toLocaleDateString('en',{weekday:'long',timeZone:'UTC'}))]}}},
+{id:'hours',c:'other',i:'⏱️',n:['Hours Worked Calculator'],d:['Total hours between start and end time, minus breaks.'],f:'Hours = end − start − break',
+ fields:[{id:'s',t:'time',l:['Start time'],d:'09:00'},{id:'e',t:'time',l:['End time'],d:'17:30'},num('br','Break (minutes)',30,'',0,1440,1)],
+ run(v){const p=x=>{const [h,m]=x.split(':').map(Number);return h*60+m};let d=p(v.e)-p(v.s);if(d<0)d+=1440;d-=v.br;if(d<0)return{error:['Break exceeds shift']};return{main:[['Hours worked'],`${Math.floor(d/60)}h ${d%60}m`],rows:[R(['Decimal hours'],fN(d/60,2))]}}},
+{id:'unit-converter',c:'other',i:'🔄',pop:1,n:['Unit Converter'],d:['Convert length, weight, volume, speed, data and temperature.'],f:'value × (from factor / to factor)',conv:1,fields:[]},
+{id:'password',c:'other',i:'🔐',n:['Password Generator'],d:['Create strong random passwords locally in your browser.'],f:'entropy = length × log2(charset size)',gen:1,
+ fields:[num('len','Length',16,'',4,128,1),sel('sym','Symbols',[['1','Include'],['0','Exclude']])],
+ run(v){let cs='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'+(v.sym==='1'?'!@#$%^&*()-_=+[]{}?':'');const b=new Uint32Array(v.len);crypto.getRandomValues(b);const p=[...b].map(x=>cs[x%cs.length]).join('');return{main:[['Password'],p],rows:[R(['Entropy'],fN(v.len*Math.log2(cs.length),0)+' bits')]}}},
+];
+const byId=Object.fromEntries(CALCS.map(c=>[c.id,c]));
+
+export {num,sel,dat,txt,CALCS,CATS,UI,T,L,byId,CONV,convOpts,f0,f2,fN,today,iso,lang};

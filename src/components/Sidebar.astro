@@ -1,0 +1,10 @@
+﻿---
+import { CALCS, CATS } from '../lib/calcs.js';
+const { cur } = Astro.props;
+---
+<nav class="side" id="side" aria-label="Categories">
+{CATS.map(c => (<>
+  <h3>{c.i} {c.n[0]}</h3>
+  {CALCS.filter(x => x.c === c.id).map(x => <a href={`/${x.id}/`} aria-current={x.id === cur ? 'page' : undefined}>{x.n[0]}</a>)}
+</>))}
+</nav>
