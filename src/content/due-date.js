@@ -1,4 +1,5 @@
 export default {
+  desc: "Estimate your baby's due date from your last menstrual period or cycle length, with current week of pregnancy and trimester milestones.",
   intro: [
     "A due date calculator estimates when a pregnancy may reach 40 weeks by counting forward from the First day of last period. In this calculator, the main result follows a simple rule: due date equals LMP plus 280 days. That is the familiar Naegele-style estimate used for a quick timeline. The tool also shows Current progress based on the days between the entered date and today, along with the date when Trimester 2 starts.",
     "This estimate is helpful for planning appointments, understanding gestational age, and putting common milestones on a calendar. It is still only an estimate. Menstrual cycles vary, ovulation does not happen on the same day for everyone, conception may occur earlier or later than expected, and dating can change after an ultrasound. Only about 4 to 5 percent of babies are born on the estimated due date, so the output should be read as a planning marker rather than a promise. For personal guidance, a clinician is the right source."

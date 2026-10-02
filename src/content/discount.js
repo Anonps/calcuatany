@@ -1,4 +1,5 @@
 export default {
+  desc: "Work out the sale price, the amount saved and the final cost after a percentage discount. Free discount calculator for shopping and pricing.",
   intro: [
     `A discount calculator shows how much a percentage reduction actually changes a listed price. In this tool, the formula is exactly the one printed on the page: Final equals Price multiplied by 1 minus the discount percentage. That gives you the sale price, while a second line shows how much you save in dollars. The result is simple, but it is surprisingly useful because percentage-off promotions are easy to misread when you are moving quickly or comparing several offers.`,
     `Shoppers use discount math to decide whether a sale is meaningful, buyers use it to compare supplier quotes, and sellers use it when checking promotions before publishing them. Converting a percent into a concrete dollar amount helps you judge tradeoffs more clearly. For example, a modest discount on a large purchase can save more money than a dramatic sounding discount on a low-priced item, so the calculator helps bring the decision back to numbers instead of marketing language.`

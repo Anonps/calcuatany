@@ -1,4 +1,5 @@
 ﻿export default {
+  desc: "Generate random numbers within any range, with options for how many to draw and whether duplicates are allowed. Fast, free and private.",
   "intro": [
     "This random number generator picks whole numbers between your chosen Minimum and Maximum and can return several results at once. It is useful for classroom activities, games, raffles inside a small group, quick simulations, test data, and any situation where you need a fair-looking integer selection without doing the math by hand.",
     "On this site, the numbers come from the browser's crypto.getRandomValues function rather than an older Math.random style generator. That matters because crypto-based randomness is designed to be less predictable. Even so, practical randomness is not the same as certified randomness, so it helps to understand what the tool does well, what the range means, and when you should use a more formal process."

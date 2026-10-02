@@ -1,4 +1,5 @@
 ﻿export default {
+  desc: "Calculate hours worked between a start and end time, subtract breaks, and total your weekly hours for timesheets and payroll.",
   "intro": [
     "The hours worked calculator measures the elapsed time between a Start time and an End time, then subtracts an unpaid or off-the-clock break entered in minutes. It is useful for shift workers, freelancers, supervisors, students, and anyone who needs a fast check of daily work time before writing it into a timesheet or invoice.",
     "Time arithmetic can be deceptively tricky when a shift crosses midnight or when breaks are recorded separately. This calculator handles both of those common issues. If the End time is earlier than the Start time, it assumes the shift rolled overnight into the next day. It then subtracts Break (minutes) and shows both a clock-style answer and decimal hours."

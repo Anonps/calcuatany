@@ -1,4 +1,5 @@
 export default {
+  desc: "Calculate sales tax and the total price from any tax rate, or work backward from a total to find the pre-tax price and tax paid.",
   intro: [
     `A sales tax calculator helps you move quickly between the shelf price, the tax amount, and the final total you actually pay. This calculator uses the formula shown in the tool: Total equals Price multiplied by 1 plus the tax rate. It also has a reverse mode for cases where the listed price already includes tax, so you can separate the pre-tax amount from the tax portion instead of adding tax again by mistake.`,
     `People use sales tax math when they budget a purchase, compare prices across areas with different rates, or review receipts for accuracy. It is also useful for small sellers who need a fast estimate before issuing an invoice or setting a posted price. Even when the percentage looks small, sales tax changes the total cost and can affect whether a purchase fits your budget, especially on bigger items or when several taxable charges appear on the same transaction.`

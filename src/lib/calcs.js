@@ -118,7 +118,7 @@ const CALCS=[
  fields:[num('a','Numerator 1',1,'',-1e6,1e6,1),num('b','Denominator 1',2,'',-1e6,1e6,1),sel('op','Operation',[['+','Add'],['-','Subtract'],['*','Multiply'],['/','Divide']]),num('c','Numerator 2',1,'',-1e6,1e6,1),num('d','Denominator 2',3,'',-1e6,1e6,1)],
  run(v){if(!v.b||!v.d)return{error:['Denominator cannot be zero']};let n,d;
   if(v.op==='+'){n=v.a*v.d+v.c*v.b;d=v.b*v.d}else if(v.op==='-'){n=v.a*v.d-v.c*v.b;d=v.b*v.d}else if(v.op==='*'){n=v.a*v.c;d=v.b*v.d}else{if(!v.c)return{error:['Cannot divide by zero']};n=v.a*v.d;d=v.b*v.c}
-  const g=frac(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d}return{main:[['Result'],d===1?String(n):`${n}/${d}`],rows:[R(['Decimal'],fN(n/d,6)),R(['Mixed number'],d===1?String(n):`${Math.trunc(n/d)||''} ${Math.abs(n)%d}/${d}`.trim())]}}},
+  const g=frac(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d}return{main:[['Result'],d===1?String(n):`${n}/${d}`],rows:[R(['Decimal'],fN(n/d,6)),R(['Mixed number'],d===1?String(n):`${n<0?'-':''}${Math.trunc(Math.abs(n)/d)||''} ${Math.abs(n)%d}/${d}`.trim())]}}},
 {id:'statistics',c:'math',i:'📊',n:['Average & Standard Deviation'],d:['Mean, median, mode and spread for a list of numbers.'],f:'σ = √(Σ(x − μ)² / N)',
  fields:[txt('list','Numbers (comma or space separated)','4, 8, 15, 16, 23, 42')],
  run(v){const a=v.list.split(/[\s,;]+/).filter(Boolean).map(Number);if(!a.length||a.some(x=>!Number.isFinite(x)))return{error:T('invalid')?[UI.invalid[0],UI.invalid[1]]:0};

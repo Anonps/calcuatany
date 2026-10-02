@@ -1,4 +1,5 @@
 ﻿export default {
+  desc: "Convert length, weight, temperature, volume, area, speed and more between metric and imperial units instantly, with accurate results.",
   "intro": [
     "The unit converter changes a value from one unit to another across several everyday measurement categories: length, weight, volume, speed, data, and temperature. It is useful for cooking, travel, study, product specs, shipping, science homework, and general problem solving whenever a number is correct but expressed in the wrong unit system.",
     "Most categories convert through a base-unit factor. In other words, the calculator maps the input unit to a standard base amount and then maps that amount into the target unit. Temperature is the main exception because Celsius, Fahrenheit, and Kelvin do not differ by multiplication alone. The converter handles those formulas separately while keeping the interface simple."

@@ -1,4 +1,5 @@
 ﻿export default {
+  desc: "Calculate your exact age in years, months and days from your date of birth, plus total days lived and the countdown to your next birthday.",
   "intro": [
     "The age calculator finds the exact elapsed time between a Date of birth and an Age at date, then breaks that span into calendar years, months, and days. It is helpful for personal records, forms, schools, insurance paperwork, pediatric milestones, family history, and any situation where a rough age in years is not specific enough.",
     "Calendar age is not just total days divided by a fixed average. Real months have different lengths, leap years add an extra day, and birthdays near the end of the month can force a borrow when the target day is earlier than the birth day. This calculator handles those calendar details directly so the main result reads the way people normally describe age."

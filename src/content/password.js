@@ -1,4 +1,5 @@
 ﻿export default {
+  desc: "Generate strong random passwords with the length and character types you choose. Created in your browser and never sent or stored anywhere.",
   "intro": [
     "The password generator creates a random password in your browser using the Length setting and the Symbols option. It is useful when you want a fresh login password quickly without inventing one yourself, especially for new accounts, password resets, temporary credentials, or any situation where reuse would be risky.",
     "A strong password is not just about mixed characters. What matters most is unpredictability, and one useful way to describe that is entropy. This calculator estimates entropy as length multiplied by log2 of the character set size. It also generates the password locally in the browser, which means the password is created on your device and is not sent anywhere by the page during generation."

@@ -1,4 +1,5 @@
 export default {
+  desc: "See how inflation changes the buying power of money over time. Compare prices today and in the future using your own annual inflation rate.",
   intro: [
     `An inflation calculator estimates how the value of money changes over time when prices rise at a steady annual rate. On this page, the math is straightforward: the entered amount is multiplied by one plus the inflation rate, raised to the number of years. The calculator also works in reverse to show the future purchasing power of the same amount.`,
     `This makes the tool useful for anyone trying to compare prices across time, set a long-term savings target, or understand why a flat dollar amount can buy less in the future. Inflation is easy to ignore when it moves gradually, but over many years it can materially change what a budget, salary, or nest egg actually means.`

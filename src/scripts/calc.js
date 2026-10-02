@@ -53,7 +53,7 @@ function tool() {
       const f = meta[k] || { t: i.tagName === 'SELECT' ? 'select' : i.type };
       let val = i.value, msg = '';
       if (f.t === 'number') {
-        const n = Number(val.replace(/,/g, ''));
+        const n = Number(/^\s*-?\d{1,3}(,\d{3})+(\.\d+)?\s*$/.test(val) ? val.replace(/,/g, '') : val.trim().replace(',', '.'));
         if (val.trim() === '' || !Number.isFinite(n)) msg = T('invalid');
         else if ((f.min != null && n < f.min) || (f.max != null && n > f.max)) msg = T('range');
         val = n;
