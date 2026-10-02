@@ -39,7 +39,7 @@ const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'Web
       <Sidebar cur={id} />
       <div class="colmain">
         <div class="crumbs"><a href="/">Home</a> › <a href={`/category/${cat.id}/`}>{cat.n[0]}</a></div>
-        <h1 class="t">{c.n[0]}</h1>
+        <div class="titlebar"><h1 class="t">{c.n[0]}</h1><button type="button" class="printbtn" id="print" aria-label="Print this calculator"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg> Print</button></div>
         <p class="lead">{c.d[0]}</p>
         <div class="panel">
           {c.sci ? <div id="sci"></div> : (<>
@@ -96,7 +96,7 @@ const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'Web
       </div>
       <aside class="rail"><AdSlot /></aside>
     </div>
-    <script>import '../scripts/calc.js';</script>
+    <script>import '../scripts/calc.js';document.getElementById('print')?.addEventListener('click',()=>window.print());</script>
   </Base>
 )}
 
