@@ -1,4 +1,4 @@
-﻿import { byId, T, fN } from '../lib/calcs.js';
+import { byId, T, fN } from '../lib/calcs.js';
 import { convRun } from '../lib/conv.js';
 import { CONV, convOpts } from '../lib/calcs.js';
 
@@ -11,6 +11,27 @@ const el = (t, a = {}, ...k) => {
   k.flat().forEach(n => e.append(n && n.nodeType ? n : document.createTextNode(n ?? '')));
   return e;
 };
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (t, a = {}, ...k) => { const e = document.createElementNS(NS, t); for (const x in a) e.setAttribute(x, a[x]); e.append(...k); return e; };
+const money = n => n >= 1e6 ? '$' + (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? '$' + Math.round(n / 1e3) + 'K' : '$' + Math.round(n);
+const legend = items => el('div', { class: 'legend' }, items.map(([l, c, v]) => el('span', {}, el('i', { style: 'background:' + c }), v === undefined ? l : l + ' ' + v)));
+function donut(parts) {
+  const tot = parts.reduce((s, p) => s + p[1], 0); if (tot <= 0) return null;
+  const svg = sv('svg', { viewBox: '0 0 120 120', class: 'donut', role: 'img', 'aria-label': parts.map(p => p[0] + ' ' + (p[1] / tot * 100).toFixed(0) + '%').join(', ') });
+  const R = 46, C = 2 * Math.PI * R; let off = 0;
+  parts.forEach(p => { const len = p[1] / tot * C; svg.append(sv('circle', { cx: 60, cy: 60, r: R, fill: 'none', stroke: p[2], 'stroke-width': 22, 'stroke-dasharray': len + ' ' + (C - len), 'stroke-dashoffset': -off, transform: 'rotate(-90 60 60)' })); off += len; });
+  return el('figure', { class: 'chart' }, el('figcaption', {}, 'Breakdown'), svg, legend(parts.map(p => [p[0], p[2], (p[1] / tot * 100).toFixed(0) + '%'])));
+}
+function lineChart(d) {
+  const W = 360, H = 200, L = 46, B = 26, T0 = 8, Rr = 8, n = d.series[0][2].length - 1; if (n < 1) return null;
+  const max = Math.max(...d.series.flatMap(s => s[2])) || 1, X = i => L + i / n * (W - L - Rr), Y = v => H - B - v / max * (H - B - T0);
+  const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, class: 'line', role: 'img', 'aria-label': d.series.map(s => s[0]).join(', ') + ' over time' });
+  for (let k = 0; k <= 4; k++) { const v = max * k / 4, y = Y(v); svg.append(sv('line', { x1: L, x2: W - Rr, y1: y, y2: y, class: 'grid' }), sv('text', { x: L - 4, y: y + 3, 'text-anchor': 'end', class: 'tick' }, money(v))); }
+  for (let k = 0; k <= 4; k++) { const i = Math.round(n * k / 4); svg.append(sv('text', { x: X(i), y: H - 8, 'text-anchor': k === 0 ? 'start' : k === 4 ? 'end' : 'middle', class: 'tick' }, String(i))); }
+  const step = Math.max(1, Math.floor(n / 120));
+  d.series.forEach(s => { const pts = []; for (let i = 0; i <= n; i += step) pts.push(X(i).toFixed(1) + ',' + Y(s[2][i]).toFixed(1)); if ((n % step) !== 0) pts.push(X(n).toFixed(1) + ',' + Y(s[2][n]).toFixed(1)); svg.append(sv('polyline', { points: pts.join(' '), fill: 'none', stroke: s[1], 'stroke-width': 2.2, 'stroke-linejoin': 'round' })); });
+  return el('figure', { class: 'chart wide' }, el('figcaption', {}, d.xl ? 'Over time (' + d.xl.toLowerCase() + 's)' : ''), svg, legend(d.series.map(s => [s[0], s[1]])));
+}
 const L = x => (Array.isArray(x) ? x[0] : x);
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1800); };
@@ -60,6 +81,7 @@ function tool() {
     const res = el('div', { class: 'result' }, el('small', {}, L(r.main[0])), el('div', { class: 'big' }, r.main[1]));
     if (r.rows) res.append(el('div', { class: 'rows' }, r.rows.map(x => el('div', {}, el('small', {}, L(x[0])), el('b', {}, String(x[1]))))));
     out.append(res);
+    if (r.chart) { const w = el('div', { class: 'charts' }); const a = r.chart.donut && donut(r.chart.donut), b = r.chart.line && lineChart(r.chart.line); if (a) w.append(a); if (b) w.append(b); if (w.children.length) out.append(w); }
     if (r.table) out.append(el('details', {}, el('summary', {}, 'Detailed schedule'), el('div', { class: 'tablewrap' }, el('table', {}, el('thead', {}, el('tr', {}, r.table.head.map(h => el('th', { scope: 'col' }, h)))), el('tbody', {}, r.table.rows.map(row => el('tr', {}, row.map(x => el('td', {}, String(x)))))))))); 
   };
   const drawHist = () => {

@@ -35,7 +35,10 @@ const today=()=>new Date().toISOString().slice(0,10);
 const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
 const iso=d=>d.toISOString().slice(0,10);
 const R=(l,v)=>[l,v];
-function amort(P,apr,months){const r=apr/1200,m=pmt(P,apr,months);let b=P,rows=[],yi=0,yp=0;
+function loanChart(P,apr,n,extra=0,taxIns=0){const r=apr/1200,m=pmt(P,apr,n);let b=P,ci=0,cp=0,bal=[P],int=[0],pay=[0];
+ for(let i=1;i<=n&&b>0.005;i++){const it=b*r;let pr=m-it+extra;if(pr>b)pr=b;b-=pr;ci+=it;cp+=pr+it;bal.push(b);int.push(ci);pay.push(cp)}
+ const parts=[['Principal',P,'#2f7de1'],['Interest',ci,'#7fb800']];if(taxIns>0)parts.push(['Taxes & insurance',taxIns,'#f5a623']);
+ return{donut:parts,line:{xl:'Month',series:[['Balance','#2f7de1',bal],['Interest paid','#7fb800',int],['Total paid','#b00020',pay]]}}}function amort(P,apr,months){const r=apr/1200,m=pmt(P,apr,months);let b=P,rows=[],yi=0,yp=0;
  for(let i=1;i<=months;i++){const it=b*r,pr=m-it;b=Math.max(0,b-pr);yi+=it;yp+=pr;
   if(i%12===0||i===months)rows.push([Math.ceil(i/12),f2(yp),f2(yi),f2(b)]),yi=0,yp=0}
  return{head:[T('year'),'Principal',T('interest'),T('balance')],rows}}
@@ -53,22 +56,22 @@ const CALCS=[
 {id:'mortgage',c:'financial',i:'🏠',pop:1,n:['Mortgage Calculator'],d:['Estimate your monthly mortgage payment including taxes and insurance.'],f:'M = P·r / (1 − (1+r)^−n)',
  fields:[num('price','Home price',300000,'$',1,1e9),num('down','Down payment',60000,'$',0,1e9),num('years','Loan term',30,['yrs'],1,50),num('rate','Interest rate',6.5,'%',0,50),num('tax','Property tax / year',3600,'$',0,1e8),num('ins','Insurance / year',1200,'$',0,1e8)],
  run(v){const P=v.price-v.down;if(P<=0)return{error:['Down payment must be less than price']};const n=v.years*12,m=pmt(P,v.rate,n),t=v.tax/12,i=v.ins/12;
-  return{main:[['Monthly payment'],'$'+f2(m+t+i)],rows:[R(['Principal & interest'],'$'+f2(m)),R(['Tax'],'$'+f2(t)),R(['Insurance'],'$'+f2(i)),R(['Loan amount'],'$'+f2(P)),R(['Total interest'],'$'+f2(m*n-P))],table:amort(P,v.rate,n)}}},
+  return{main:[['Monthly payment'],'$'+f2(m+t+i)],rows:[R(['Principal & interest'],'$'+f2(m)),R(['Tax'],'$'+f2(t)),R(['Insurance'],'$'+f2(i)),R(['Loan amount'],'$'+f2(P)),R(['Total interest'],'$'+f2(m*n-P))],table:amort(P,v.rate,n),chart:loanChart(P,v.rate,n,0,(t+i)*n)}}},
 {id:'loan',c:'financial',i:'🏦',pop:1,n:['Loan Calculator'],d:['Calculate payments and total interest on any fixed-rate loan.'],f:'M = P·r / (1 − (1+r)^−n)',
  fields:[num('amt','Loan amount',20000,'$',1,1e9),num('rate','Interest rate',7,'%',0,60),num('years','Term',5,['yrs'],.1,50)],
- run(v){const n=Math.round(v.years*12),m=pmt(v.amt,v.rate,n);return{main:[['Monthly payment'],'$'+f2(m)],rows:[R(['Total paid'],'$'+f2(m*n)),R(['Total interest'],'$'+f2(m*n-v.amt)),R(['Payments'],n)],table:amort(v.amt,v.rate,n)}}},
+ run(v){const n=Math.round(v.years*12),m=pmt(v.amt,v.rate,n);return{main:[['Monthly payment'],'$'+f2(m)],rows:[R(['Total paid'],'$'+f2(m*n)),R(['Total interest'],'$'+f2(m*n-v.amt)),R(['Payments'],n)],table:amort(v.amt,v.rate,n),chart:loanChart(v.amt,v.rate,n)}}},
 {id:'auto-loan',c:'financial',i:'🚗',n:['Auto Loan Calculator'],d:['Work out monthly car payments after down payment, trade-in and tax.'],f:'M = (P·(1+tax) − down − trade)·r / (1 − (1+r)^−n)',
  fields:[num('price','Vehicle price',30000,'$',1,1e8),num('down','Down payment',3000,'$',0,1e8),num('trade','Trade-in value',0,'$',0,1e8),num('tax','Sales tax',7,'%',0,30),num('rate','Interest rate',6,'%',0,60),num('months','Term',60,['months'],1,120,1)],
- run(v){const P=v.price*(1+v.tax/100)-v.down-v.trade;if(P<=0)return{error:['Nothing to finance']};const m=pmt(P,v.rate,v.months);return{main:[['Monthly payment'],'$'+f2(m)],rows:[R(['Amount financed'],'$'+f2(P)),R(['Total interest'],'$'+f2(m*v.months-P)),R(['Total cost'],'$'+f2(m*v.months+v.down+v.trade))]}}},
+ run(v){const P=v.price*(1+v.tax/100)-v.down-v.trade;if(P<=0)return{error:['Nothing to finance']};const m=pmt(P,v.rate,v.months);return{main:[['Monthly payment'],'$'+f2(m)],rows:[R(['Amount financed'],'$'+f2(P)),R(['Total interest'],'$'+f2(m*v.months-P)),R(['Total cost'],'$'+f2(m*v.months+v.down+v.trade))],chart:loanChart(P,v.rate,v.months)}}},
 {id:'compound-interest',c:'financial',i:'📈',pop:1,n:['Compound Interest Calculator'],d:['See how savings grow with compounding and regular deposits.'],f:'A = P(1+r/k)^(kt) + PMT·[((1+r/k)^(kt) − 1)/(r/k)]',
  fields:[num('p','Initial amount',10000,'$',0,1e10),num('pmt','Monthly deposit',200,'$',0,1e8),num('rate','Annual rate',7,'%',0,100),num('years','Years',20,['yrs'],1,100,1),sel('k','Compounding',[[12,'Monthly'],[1,'Annually'],[4,'Quarterly'],[365,'Daily']])],
  run(v){const rows=[];let b=v.p,dep=v.p;const k=+v.k,mr=Math.pow(1+v.rate/100/k,k/12)-1;
   for(let y=1;y<=v.years;y++){for(let m=0;m<12;m++){b=b*(1+mr)+v.pmt}dep+=v.pmt*12;rows.push([y,f2(dep),f2(b-dep),f2(b)])}
-  return{main:[['Future value'],'$'+f2(b)],rows:[R(T('contrib'),'$'+f2(dep)),R(T('interest'),'$'+f2(b-dep))],table:{head:[T('year'),T('contrib'),T('interest'),T('balance')],rows}}}},
+  return{main:[['Future value'],'$'+f2(b)],rows:[R(T('contrib'),'$'+f2(dep)),R(T('interest'),'$'+f2(b-dep))],table:{head:[T('year'),T('contrib'),T('interest'),T('balance')],rows},chart:{donut:[['Contributions',dep,'#2f7de1'],['Interest earned',b-dep,'#7fb800']],line:{xl:'Year',series:[['Balance','#2f7de1',[v.p,...rows.map(r=>+r[3].replace(/,/g,''))]],['Contributions','#b00020',[v.p,...rows.map(r=>+r[1].replace(/,/g,''))]]]}}}}},
 {id:'retirement',c:'financial',i:'🌴',n:['Retirement Calculator'],d:['Project your savings balance at retirement age.'],f:'FV = S(1+r)^t + PMT·12·((1+r)^t − 1)/r',
  fields:[num('age','Current age',30,'',16,90,1),num('ret','Retirement age',65,'',17,100,1),num('sav','Current savings',25000,'$',0,1e10),num('pmt','Monthly contribution',500,'$',0,1e8),num('rate','Expected return',6,'%',0,30)],
  run(v){const y=v.ret-v.age;if(y<=0)return{error:['Retirement age must exceed current age']};let b=v.sav;const mr=Math.pow(1+v.rate/100,1/12)-1;for(let i=0;i<y*12;i++)b=b*(1+mr)+v.pmt;
-  return{main:[['Savings at retirement'],'$'+f2(b)],rows:[R(['Years to go'],y),R(T('contrib'),'$'+f2(v.sav+v.pmt*12*y)),R(['Growth'],'$'+f2(b-v.sav-v.pmt*12*y))]}}},
+  return{main:[['Savings at retirement'],'$'+f2(b)],rows:[R(['Years to go'],y),R(T('contrib'),'$'+f2(v.sav+v.pmt*12*y)),R(['Growth'],'$'+f2(b-v.sav-v.pmt*12*y))],chart:{donut:[['Contributions',v.sav+v.pmt*12*y,'#2f7de1'],['Growth',b-v.sav-v.pmt*12*y,'#7fb800']]}}}},
 {id:'inflation',c:'financial',i:'🎈',n:['Inflation Calculator'],d:['Find the future cost or purchasing power of money.'],f:'FV = PV·(1+i)^t',
  fields:[num('amt','Amount',100,'$',0,1e12),num('rate','Inflation rate',3,'%',-50,100),num('years','Years',10,['yrs'],0,200)],
  run(v){const g=Math.pow(1+v.rate/100,v.years);return{main:[['Future cost'],'$'+f2(v.amt*g)],rows:[R(['Purchasing power of amount'],'$'+f2(v.amt/g)),R(['Cumulative change'],fN((g-1)*100,2)+'%')]}}},
@@ -153,7 +156,7 @@ const CALCS=[
  run(v){const n=Math.round(v.years*12),r=v.rate/1200,m=pmt(v.amt,v.rate,n);let b=v.amt,k=0,ti=0,rows=[],yi=0,yp=0;
   while(b>0.005&&k<n+1){k++;const it=b*r;let pr=m-it+v.extra;if(pr>b)pr=b;b-=pr;ti+=it;yi+=it;yp+=pr;if(k%12===0||b<=0.005){rows.push([Math.ceil(k/12),f2(yp),f2(yi),f2(Math.max(0,b))]);yi=0;yp=0}}
   const base=m*n-v.amt,saved=base-ti,mo=v.extra>0?n-k:0;
-  return{main:[['Monthly payment (P&I)'],'$'+f2(m)],rows:[R(['Total interest'],'$'+f2(ti)),R(['Total paid'],'$'+f2(v.amt+ti)),R(['Payoff time'],Math.floor(k/12)+' yrs '+(k%12)+' mo'),...(v.extra>0?[R(['Interest saved'],'$'+f2(saved)),R(['Months saved'],mo)]:[])],table:{head:[T('year'),'Principal',T('interest'),T('balance')],rows}}}},
+  return{main:[['Monthly payment (P&I)'],'$'+f2(m)],rows:[R(['Total interest'],'$'+f2(ti)),R(['Total paid'],'$'+f2(v.amt+ti)),R(['Payoff time'],Math.floor(k/12)+' yrs '+(k%12)+' mo'),...(v.extra>0?[R(['Interest saved'],'$'+f2(saved)),R(['Months saved'],mo)]:[])],table:{head:[T('year'),'Principal',T('interest'),T('balance')],rows},chart:loanChart(v.amt,v.rate,n,v.extra)}}},
 {id:'bmr',c:'health',i:'🫀',n:['BMR Calculator'],d:['Estimate your basal metabolic rate, the calories your body burns at rest.'],f:'BMR = 10W + 6.25H − 5A + s (Mifflin–St Jeor)',
  fields:[sel('s','Sex',[['m','Male'],['f','Female']]),num('a','Age',30,'',15,100,1),num('h','Height',175,'cm',100,250),num('w','Weight',70,'kg',30,300)],
  run(v){const ms=10*v.w+6.25*v.h-5*v.a+(v.s==='m'?5:-161),hb=v.s==='m'?88.362+13.397*v.w+4.799*v.h-5.677*v.a:447.593+9.247*v.w+3.098*v.h-4.33*v.a;
