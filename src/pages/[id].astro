@@ -97,7 +97,7 @@ const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'Web
       </div>
       <aside class="rail"><AdSlot /></aside>
     </div>
-    <script>import '../scripts/calc.js';document.getElementById('print')?.addEventListener('click',()=>window.print());</script>
+    <script>import '../scripts/calc.js';document.getElementById('print')?.addEventListener('click',()=>window.print());addEventListener('beforeprint',()=>document.querySelectorAll('#out details').forEach(d=>d.open=true));</script>
   </Base>
 )}
 
