@@ -1,4 +1,4 @@
----
+﻿---
 import Base from '../layouts/Base.astro';
 import Sidebar from '../components/Sidebar.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -17,16 +17,24 @@ const c = kind === 'calc' ? CALCS.find(x => x.id === id) : null;
 const fields = c ? (c.conv ? convFields() : c.fields) : [];
 const cat = c ? CATS.find(x => x.id === c.c) : null;
 const related = c ? CALCS.filter(x => x.c === c.c && x.id !== id).slice(0, 3) : [];
+const mods = import.meta.glob('../content/*.js', { eager: true });
+const art = c ? mods[`../content/${id}.js`]?.default : null;
 const unit = u => (Array.isArray(u) ? u[0] : u);
+const faqLd = art && JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: art.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', name: c.n[0], description: c.d[0], applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
 ---
 {kind === 'legal' ? (
-  <Base title={legal[id][0]} description={legal[id][1].slice(0, 150)} path={`/${id}/`}>
-    <div class="panel" style="margin:1.5rem 0"><h1 class="t">{legal[id][0]}</h1><p>{legal[id][1]}</p></div>
+  <Base title={legal[id].title} description={legal[id].desc} path={`/${id}/`}>
+    <article class="panel legal" style="margin:1.5rem 0">
+      <h1 class="t">{legal[id].title}</h1>
+      <p class="upd">Last updated: {legal[id].updated}</p>
+      {legal[id].sections.map(s => (<><h2>{s.h}</h2>{s.p.map(x => <p>{x}</p>)}</>))}
+    </article>
   </Base>
 ) : (
   <Base title={c.n[0]} description={c.d[0]} path={`/${id}/`}>
     <script slot="head" type="application/ld+json" set:html={ld}></script>
+    {faqLd ? <script slot="head" type="application/ld+json" set:html={faqLd}></script> : null}
     <div class="layout" data-calc={id}>
       <Sidebar cur={id} />
       <div class="colmain">
@@ -60,15 +68,29 @@ const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'Web
         </div>
         <AdSlot />
         <section class="article">
-          <h2>How to use</h2>
-          <p>Enter your values and the result updates instantly. Use Save to keep a result in your history and Share to copy a link that restores your inputs. Nothing is sent to a server.</p>
-          <h2>Formula</h2><p><code>{c.f}</code></p>
-          <h2>Frequently asked questions</h2>
-          <details><summary>Is my data stored or sent anywhere?</summary><p>No. All calculations run locally in your browser. History is kept only in your device storage.</p></details>
-          <details><summary>How accurate are the results?</summary><p>Results follow standard published formulas and are for informational purposes. For financial, tax or medical decisions consult a qualified professional.</p></details>
+          {art ? (<>
+            {art.intro.map(x => <p>{x}</p>)}
+            <h2>How to use the {c.n[0]}</h2>
+            <ol>{art.steps.map(x => <li>{x}</li>)}</ol>
+            <h2>Formula</h2><p><code>{c.f}</code></p>
+            <h2>{art.example.title}</h2>
+            {art.example.text.map(x => <p>{x}</p>)}
+            <h2>How to interpret the result</h2>
+            {art.interpret.map(x => <p>{x}</p>)}
+            <h2>Assumptions and limitations</h2>
+            <ul>{art.assumptions.map(x => <li>{x}</li>)}</ul>
+            <h2>Frequently asked questions</h2>
+            {art.faqs.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+            {art.sources?.length ? (<><h2>Sources and further reading</h2><ul>{art.sources.map(s => <li><a href={s.url} rel="noopener nofollow" target="_blank">{s.name}</a></li>)}</ul></>) : null}
+            <p class="upd">Last reviewed: {art.reviewed}. See our <a href="/editorial-policy/">editorial policy</a>.</p>
+          </>) : (<>
+            <h2>How to use</h2>
+            <p>Enter your values and the result updates instantly. Nothing is sent to a server.</p>
+            <h2>Formula</h2><p><code>{c.f}</code></p>
+          </>)}
           <h2>Related calculators</h2>
           <div class="grid">{related.map(x => <a class="card" href={`/${x.id}/`}><span class="ico" aria-hidden="true">{x.i}</span><b>{x.n[0]}</b></a>)}</div>
-          <p class="disc">For informational purposes only; not financial, legal or medical advice.</p>
+          <p class="disc">{art?.topic === 'health' ? 'Health information is general and not a diagnosis or medical advice. Consult a qualified professional.' : art?.topic === 'finance' ? 'Estimates only; not financial, tax or legal advice. Confirm figures with your lender or a licensed professional.' : 'For informational purposes only.'} <a href="/disclaimer/">Full disclaimer</a></p>
         </section>
       </div>
       <aside class="rail"><AdSlot /></aside>
@@ -76,3 +98,4 @@ const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'Web
     <script>import '../scripts/calc.js';</script>
   </Base>
 )}
+

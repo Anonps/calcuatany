@@ -142,3 +142,5 @@ footer a{margin-inline-end:1rem}
 @media(max-width:340px){.grid{grid-template-columns:1fr}.rows{grid-template-columns:1fr}}
 .sidebtn[hidden]{display:none!important}
 
+.upd{color:var(--mut,#667);font-size:.9rem}.legal h2{margin-top:1.4rem}.article ol,.article ul{padding-left:1.3rem}.article li{margin:.35rem 0}
+.legal,.article{overflow-wrap:anywhere}

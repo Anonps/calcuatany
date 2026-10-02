@@ -1,0 +1,63 @@
+export default {
+  intro: [
+    `A compound interest calculator shows how money can grow when earnings stay invested and regular deposits continue over time. On this page, you enter an initial amount, a monthly deposit, an annual rate, a number of years, and a compounding setting. The calculator then converts the annual rate and chosen compounding frequency into an effective monthly growth rate and simulates the balance month by month.`,
+    `That detail matters because many savers contribute every month, not once a year. Seeing contributions and growth side by side helps students, households, and long-term savers understand how time, consistency, and return assumptions interact. It is especially useful when you want to answer practical questions such as whether saving more or starting earlier will move the goal faster.`
+  ],
+  steps: [
+    `Enter your starting balance in "Initial amount". If you are beginning from zero, leave that field at 0 and focus on the monthly deposit effect.`,
+    `Set "Monthly deposit" to the amount you expect to add each month. This calculator adds that deposit after applying the monthly growth step in each loop.`,
+    `Type the annual "Annual rate", choose "Years", and select a "Compounding" option. The tool transforms the selected compounding frequency into an effective monthly rate before running the projection.`,
+    `Look at "Future value" first, then compare "Contributions" and "Interest". This helps you see how much of the ending balance came from your own deposits versus growth.`,
+    `Use the yearly table for pattern recognition. Early on, deposits usually dominate; later, growth often becomes a larger share of the annual increase.`
+  ],
+  example: {
+    title: `Example: building a long-term savings balance`,
+    text: [
+      `Suppose "Initial amount" is $15,000, "Monthly deposit" is $300, "Annual rate" is 6%, "Years" is 18, and "Compounding" is Monthly. With those exact inputs, the calculator shows a "Future value" of $160,257.45.`,
+      `The calculator starts at $15,000 and computes an effective monthly rate from the 6% annual rate and monthly compounding. Then each month it applies growth and adds the $300 deposit. Over 18 years, your total "Contributions" reach $79,800.00, which is the original $15,000 plus 216 monthly deposits of $300. The remainder, $80,457.45, is shown as "Interest", and together they equal the final $160,257.45.`
+    ]
+  },
+  interpret: [
+    `Pay close attention to the split between contributions and interest. That tells you whether the result depends mainly on what you save or on the assumed rate of return, which is important because future returns are uncertain.`,
+    `Time is often the strongest variable in compound growth. Extending the horizon by a few years can have a larger effect than many people expect because gains themselves begin to earn gains.`,
+    `If you are planning for a goal, test both optimistic and conservative rates. A plan that works only under a high-return assumption may deserve a second look.`
+  ],
+  assumptions: [
+    `This calculator assumes the entered annual rate stays constant for the full period. Real investment returns vary from month to month and year to year.`,
+    `It models a monthly contribution schedule, even when you choose annual, quarterly, or daily compounding. The selected compounding frequency is first converted into an effective monthly growth rate, then applied in a monthly loop.`,
+    `Taxes, investment fees, inflation, and changes in deposit amount are not included. Those can materially affect real-world ending balances.`,
+    `Deposits are treated as equal monthly amounts added consistently throughout the projection. Irregular cash flows require separate analysis.`
+  ],
+  faqs: [
+    {
+      q: `What is the difference between contributions and interest here?`,
+      a: `Contributions are the dollars you personally put in, including the starting balance and monthly deposits. Interest is the growth above that amount produced by the assumed rate and time horizon.`
+    },
+    {
+      q: `Why does starting earlier matter so much?`,
+      a: `Earlier money gets more time to compound. Even when monthly deposits are modest, an extra few years can noticeably increase the ending balance because growth keeps building on prior growth.`
+    },
+    {
+      q: `Does monthly compounding always beat annual compounding by a lot?`,
+      a: `Not always by a lot, but more frequent compounding generally increases the balance when the annual rate and deposits are the same. The size of the difference depends on the rate and the time period.`
+    },
+    {
+      q: `Can I use this for investment planning?`,
+      a: `Yes, as a simple projection tool. Just remember that the rate is an assumption, not a promise, and market results can be uneven even if the long-run average seems reasonable.`
+    },
+    {
+      q: `Why does the table become more impressive later on?`,
+      a: `Because a larger balance creates more dollar growth at the same percentage rate. Once the account has built up, each year's gains can be larger even if your monthly deposit stays unchanged.`
+    },
+    {
+      q: `Should I raise my deposit or my expected rate in the scenario?`,
+      a: `You can directly control your deposit, but you cannot control market returns in the same way. For planning purposes, increasing savings is usually the more reliable lever to test.`
+    }
+  ],
+  sources: [
+    { name: `Investor.gov`, url: `https://www.investor.gov/` },
+    { name: `Federal Reserve`, url: `https://www.federalreserve.gov/` }
+  ],
+  reviewed: `2026-10-02`,
+  topic: `finance`,
+};

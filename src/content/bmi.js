@@ -1,0 +1,64 @@
+export default {
+  intro: [
+    `A BMI calculator estimates body mass index, which is a ratio of weight to height used as a quick screening measure for adult weight status. The formula in this calculator is exactly the one shown on the page: BMI equals kilograms divided by meters squared. If you choose metric units, the tool converts Height from centimeters to meters and uses Weight in kilograms. If you choose US units, it first converts Height from inches to meters and Weight from pounds to kilograms, then applies the same BMI formula.`,
+    `People use BMI as a simple starting point because it is fast, standardized, and easy to compare over time. Clinicians, public health researchers, employers running wellness programs, and individuals tracking broad trends may all look at BMI. Still, BMI is only one indicator. It can be useful for screening, but it does not measure body fat directly, it does not describe fitness, and it should be interpreted together with other factors and with a qualified professional when health decisions are involved.`
+  ],
+  steps: [
+    `Select your preferred Units first. Choose Metric (cm, kg) if Height will be entered in centimeters and Weight in kilograms, or choose US (in, lb) if Height will be entered in inches and Weight in pounds.`,
+    `Enter your Height using the measurement system implied by Units. The calculator uses that value to compute height in meters before applying the BMI formula.`,
+    `Enter your Weight using the measurement system implied by Units. The tool will convert pounds to kilograms automatically when US units are selected.`,
+    `Read the main BMI result, then look at Category for the calculator's classification and Healthy weight range for the estimated range associated with a BMI from 18.5 to 24.9 in your selected unit system.`,
+    `If the number surprises you, check that Units matches the way you typed Height and Weight. Mixing centimeters with pounds or inches with kilograms will produce a misleading result.`
+  ],
+  example: {
+    title: `Example: calculating BMI in metric units`,
+    text: [
+      `Suppose Units is Metric (cm, kg), Height is 172, and Weight is 68. The calculator returns a BMI of 23. It also shows Category as Normal and Healthy weight range as 54.7 – 73.7.`,
+      `The calculation converts 172 centimeters into 1.72 meters and then divides 68 kilograms by 1.72 squared. Since 1.72 squared is 2.9584, the raw BMI is about 22.99, which the calculator displays as 23. That falls in the Normal category used by the tool. The Healthy weight range is derived by applying BMI values of 18.5 and 24.9 to the same height, which is why the range is specific to the entered Height.`
+    ]
+  },
+  interpret: [
+    `BMI is best read as a screening flag, not as a diagnosis. A higher or lower BMI may indicate that it is worth looking more closely at weight, nutrition, activity, or medical history, but the number alone does not explain why it is high or low.`,
+    `Height has a squared effect in the formula, so relatively small differences in measured height can change the result. Using accurate measurements improves the value of both the BMI number and the Healthy weight range shown by the calculator.`,
+    `The Category labels can be useful for context, but they should be interpreted carefully. Muscle mass, frame size, age, sex, ethnicity, edema, and medical conditions can all affect whether BMI reflects an individual's health risk well. If the result matters for care or treatment, discuss it with a qualified clinician.`
+  ],
+  assumptions: [
+    `This calculator uses standard adult BMI thresholds and the formula BMI equals kilograms divided by meters squared. It is a screening estimate, not a direct measure of body fat or body composition.`,
+    `BMI can misclassify people with high muscle mass, low muscle mass, or unusual body proportions. An athlete and a sedentary person can share a similar BMI while having very different body composition.`,
+    `The Healthy weight range shown here is based only on BMI values from 18.5 to 24.9 at your entered height. It does not account for age, sex, ethnicity, pregnancy, or individual medical circumstances.`,
+    `The result is not intended to replace professional evaluation. If you have concerns about weight, nutrition, growth, or metabolic health, consult a qualified healthcare professional who can use more complete information.`
+  ],
+  faqs: [
+    {
+      q: `Is BMI a measure of body fat?`,
+      a: `No. BMI is a ratio based on height and weight, not a direct measurement of body fat. It can correlate with body fat at a population level, but it may be inaccurate for individuals with more muscle, less muscle, or atypical body composition.`
+    },
+    {
+      q: `Why does the calculator show a healthy weight range?`,
+      a: `The range comes from applying BMI values of 18.5 and 24.9 to your entered height. It is a mathematical reference point, not a personalized target. A qualified professional can help determine whether a different range is more appropriate in your specific situation.`
+    },
+    {
+      q: `Can I use this for children or teenagers?`,
+      a: `Not as a substitute for age-specific clinical assessment. BMI interpretation for children and teens uses growth charts and age- and sex-based percentiles rather than the standard adult cutoffs used here. For younger users, professional guidance is especially important.`
+    },
+    {
+      q: `Why should I care about accurate height measurement?`,
+      a: `Height matters a lot because the formula divides weight by height squared. Even a small height error can shift the BMI result and the healthy weight range enough to change the category near a cutoff. Measuring without shoes and using consistent technique makes the result more reliable.`
+    },
+    {
+      q: `Does a Normal BMI always mean I am healthy?`,
+      a: `No. Health depends on many factors besides BMI, including blood pressure, blood sugar, cholesterol, sleep, diet quality, activity, and medical history. A Normal BMI can be reassuring in some contexts, but it is not a full health assessment.`
+    },
+    {
+      q: `What should I do if my BMI seems high or low?`,
+      a: `Treat it as information, not a verdict. Review your measurements, look at other health indicators, and consider discussing the result with a qualified healthcare professional, especially if the value is far from the usual range or has changed unexpectedly.`
+    }
+  ],
+  sources: [
+    { name: `Centers for Disease Control and Prevention`, url: `https://www.cdc.gov/` },
+    { name: `National Heart, Lung, and Blood Institute`, url: `https://www.nhlbi.nih.gov/` },
+    { name: `World Health Organization`, url: `https://www.who.int/` }
+  ],
+  reviewed: `2026-10-02`,
+  topic: `health`
+};
