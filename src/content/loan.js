@@ -1,4 +1,6 @@
 export default {
+  title: "Loan Payment Calculator",
+  desc: "Estimate a fixed-rate loan payment, total paid, and total interest for personal loans or other installment borrowing with equal monthly payments.",
   intro: [
     `A loan calculator helps you estimate the payment on a fixed-rate installment loan such as a personal loan, small business loan, or other borrowing with equal monthly payments. This version uses the loan amount, annual interest rate, and term in years, converts the term to whole months, and then applies the standard amortizing payment formula.`,
     `That matters because the monthly payment is only part of the story. Borrowers also need to know how much interest accumulates across the entire repayment schedule and how many payments they are committing to. A clear estimate can help with budgeting, comparing offers, and deciding whether to shorten the term or borrow less.`
@@ -52,6 +54,14 @@ export default {
     {
       q: `Does this calculator include extra payments?`,
       a: `No. It assumes the scheduled monthly payment is made each month and nothing more. If you plan to prepay principal, the actual interest you pay could be lower than this estimate.`
+    },
+    {
+      q: "How much will my loan payment be?",
+      a: "Your payment depends on three inputs in this calculator: the amount borrowed, the annual interest rate, and the term in years. Once you enter those values, the tool converts the term to monthly payments and returns the fixed monthly payment, total paid, and total interest. If the payment feels too high, testing a smaller loan amount can be more revealing than looking at the rate alone."
+    },
+    {
+      q: "How do I estimate a personal loan payment?",
+      a: "Use the personal loan amount as Loan amount, enter the quoted annual interest rate, and set the repayment term in years. The calculator assumes a fixed-rate installment loan with equal monthly payments, which matches many personal loans. It will not include origination fees or optional insurance, so compare the monthly payment here with the lender disclosures before you make a decision."
     }
   ],
   sources: [

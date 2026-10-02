@@ -48,6 +48,7 @@ const CONV={
  data:{n:['Data size'],u:{B:['Byte',1],KB:['Kilobyte',1e3],MB:['Megabyte',1e6],GB:['Gigabyte',1e9],TB:['Terabyte',1e12]}},
  temp:{n:['Temperature'],u:{C:['Celsius'],F:['Fahrenheit'],K:['Kelvin']}}};
 const convOpts=c=>Object.entries(CONV[c].u).map(([k,v])=>[k,v[0],v[1]]);
+const GR=[['4','A (4.0)'],['3.7','A- (3.7)'],['3.3','B+ (3.3)'],['3','B (3.0)'],['2.7','B- (2.7)'],['2.3','C+ (2.3)'],['2','C (2.0)'],['1.7','C- (1.7)'],['1.3','D+ (1.3)'],['1','D (1.0)'],['0','F (0.0)'],['x','— none —']];
 const CALCS=[
 {id:'mortgage',c:'financial',i:'🏠',pop:1,n:['Mortgage Calculator'],d:['Estimate your monthly mortgage payment including taxes and insurance.'],f:'M = P·r / (1 − (1+r)^−n)',
  fields:[num('price','Home price',300000,'$',1,1e9),num('down','Down payment',60000,'$',0,1e9),num('years','Loan term',30,['yrs'],1,50),num('rate','Interest rate',6.5,'%',0,50),num('tax','Property tax / year',3600,'$',0,1e8),num('ins','Insurance / year',1200,'$',0,1e8)],
@@ -147,6 +148,30 @@ const CALCS=[
 {id:'password',c:'other',i:'🔐',n:['Password Generator'],d:['Create strong random passwords locally in your browser.'],f:'entropy = length × log2(charset size)',gen:1,
  fields:[num('len','Length',16,'',4,128,1),sel('sym','Symbols',[['1','Include'],['0','Exclude']])],
  run(v){let cs='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'+(v.sym==='1'?'!@#$%^&*()-_=+[]{}?':'');const b=new Uint32Array(v.len);crypto.getRandomValues(b);const p=[...b].map(x=>cs[x%cs.length]).join('');return{main:[['Password'],p],rows:[R(['Entropy'],fN(v.len*Math.log2(cs.length),0)+' bits')]}}},
+{id:'amortization',c:'financial',i:'📅',n:['Amortization Calculator'],d:['See a year-by-year loan amortization schedule and how extra payments cut your interest.'],f:'Balance(k) = Balance(k−1)·(1+r) − Payment',
+ fields:[num('amt','Loan amount',250000,'$',1,1e9),num('rate','Interest rate',6.5,'%',0,60),num('years','Loan term',30,['yrs'],1,50),num('extra','Extra monthly payment',0,'$',0,1e7)],
+ run(v){const n=Math.round(v.years*12),r=v.rate/1200,m=pmt(v.amt,v.rate,n);let b=v.amt,k=0,ti=0,rows=[],yi=0,yp=0;
+  while(b>0.005&&k<n+1){k++;const it=b*r;let pr=m-it+v.extra;if(pr>b)pr=b;b-=pr;ti+=it;yi+=it;yp+=pr;if(k%12===0||b<=0.005){rows.push([Math.ceil(k/12),f2(yp),f2(yi),f2(Math.max(0,b))]);yi=0;yp=0}}
+  const base=m*n-v.amt,saved=base-ti,mo=v.extra>0?n-k:0;
+  return{main:[['Monthly payment (P&I)'],'$'+f2(m)],rows:[R(['Total interest'],'$'+f2(ti)),R(['Total paid'],'$'+f2(v.amt+ti)),R(['Payoff time'],Math.floor(k/12)+' yrs '+(k%12)+' mo'),...(v.extra>0?[R(['Interest saved'],'$'+f2(saved)),R(['Months saved'],mo)]:[])],table:{head:[T('year'),'Principal',T('interest'),T('balance')],rows}}}},
+{id:'bmr',c:'health',i:'🫀',n:['BMR Calculator'],d:['Estimate your basal metabolic rate, the calories your body burns at rest.'],f:'BMR = 10W + 6.25H − 5A + s (Mifflin–St Jeor)',
+ fields:[sel('s','Sex',[['m','Male'],['f','Female']]),num('a','Age',30,'',15,100,1),num('h','Height',175,'cm',100,250),num('w','Weight',70,'kg',30,300)],
+ run(v){const ms=10*v.w+6.25*v.h-5*v.a+(v.s==='m'?5:-161),hb=v.s==='m'?88.362+13.397*v.w+4.799*v.h-5.677*v.a:447.593+9.247*v.w+3.098*v.h-4.33*v.a;
+  return{main:[['Basal metabolic rate'],f0(ms)+' kcal/day'],rows:[R(['Mifflin–St Jeor'],f0(ms)+' kcal'),R(['Revised Harris–Benedict'],f0(hb)+' kcal'),R(['Sedentary (×1.2)'],f0(ms*1.2)+' kcal'),R(['Moderate (×1.55)'],f0(ms*1.55)+' kcal')]}}},
+{id:'house-affordability',c:'financial',i:'🏡',n:['House Affordability Calculator'],d:['Find out how much house you can afford based on income, debts and down payment.'],f:'Max payment = min(28% · income, 36% · income − debts)',
+ fields:[num('inc','Annual gross income',90000,'$',1,1e9),num('debt','Monthly debt payments',400,'$',0,1e7),num('down','Down payment',40000,'$',0,1e9),num('rate','Interest rate',6.5,'%',0,50),num('years','Loan term',30,['yrs'],1,50),num('tax','Property tax rate',1.2,'%',0,10),num('ins','Insurance / year',1400,'$',0,1e7)],
+ run(v){const mi=v.inc/12,maxPay=Math.min(.28*mi,.36*mi-v.debt);if(maxPay<=0)return{error:['Your monthly debts are too high for the 36% debt-to-income guideline']};
+  const n=v.years*12,r=v.rate/1200,fac=r===0?n:(1-Math.pow(1+r,-n))/r,t=v.tax/100,price=(v.down+fac*(maxPay-v.ins/12))/(1+fac*t/12);if(price<=v.down)return{error:['Your budget is too small for these costs; try a larger income or lower debts']};
+  const L=price-v.down;return{main:[['Affordable home price'],'$'+f0(price)],rows:[R(['Loan amount'],'$'+f0(L)),R(['Max monthly housing payment'],'$'+f2(maxPay)),R(['Principal & interest'],'$'+f2(pmt(L,v.rate,n))),R(['Property tax / month'],'$'+f2(price*t/12)),R(['Insurance / month'],'$'+f2(v.ins/12)),R(['Down payment share'],f2(v.down/price*100)+'%')]}}},
+{id:'gpa-calculator',c:'other',i:'🎓',n:['GPA Calculator'],d:['Calculate your semester or cumulative GPA on the 4.0 scale.'],f:'GPA = Σ(grade points × credits) / Σ credits',
+ fields:[...[1,2,3,4,5,6].flatMap((k,i)=>[sel('g'+k,'Course '+k+' grade',GR,['4','3.3','3','3.7','x','x'][i]),num('c'+k,'Course '+k+' credits',i<4?3:0,'',0,10,.5)]),num('pg','Previous cumulative GPA (optional)',0,'',0,4),num('pc','Previous credits earned (optional)',0,'',0,400)],
+ run(v){let q=0,c=0;for(let k=1;k<=6;k++){const g=v['g'+k];if(g==='x')continue;const cr=+v['c'+k]||0;q+=+g*cr;c+=cr}
+  if(c<=0)return{error:['Add at least one course with credits']};const gpa=q/c,tq=q+v.pg*v.pc,tc=c+(+v.pc||0);
+  return{main:[['Semester GPA'],f2(gpa)],rows:[R(['Credits this term'],fN(c,1)),R(['Quality points'],f2(q)),...(v.pc>0?[R(['Cumulative GPA'],f2(tq/tc)),R(['Total credits'],fN(tc,1))]:[])]}}},
+{id:'refinance',c:'financial',i:'🔁',n:['Refinance Calculator'],d:['Compare your current mortgage with a new loan and find your refinance break-even point.'],f:'Break-even months = Closing costs / Monthly savings',
+ fields:[num('bal','Current loan balance',250000,'$',1,1e9),num('r1','Current interest rate',7,'%',0,50),num('y1','Years remaining',27,['yrs'],1,50),num('r2','New interest rate',5.75,'%',0,50),num('y2','New loan term',30,['yrs'],1,50),num('cc','Closing costs',5000,'$',0,1e7)],
+ run(v){const n1=Math.round(v.y1*12),n2=Math.round(v.y2*12),p1=pmt(v.bal,v.r1,n1),p2=pmt(v.bal,v.r2,n2),sv=p1-p2,i1=p1*n1-v.bal,i2=p2*n2-v.bal;
+  return{main:[['Monthly savings'],(sv>=0?'$':'-$')+f2(Math.abs(sv))],rows:[R(['Current payment'],'$'+f2(p1)),R(['New payment'],'$'+f2(p2)),R(['Break-even'],sv>0?Math.ceil(v.cc/sv)+' months':'Never at this payment'),R(['Interest, current loan'],'$'+f2(i1)),R(['Interest, new loan'],'$'+f2(i2)),R(['Lifetime change (incl. costs)'],(i1-i2-v.cc>=0?'saves $':'costs $')+f2(Math.abs(i1-i2-v.cc)))]}}},
 ];
 const byId=Object.fromEntries(CALCS.map(c=>[c.id,c]));
 

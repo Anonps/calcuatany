@@ -1,4 +1,6 @@
 export default {
+  title: "Percentage Calculator",
+  desc: "Solve common percentage problems quickly: find X percent of Y, convert X into a percent of Y, or measure percentage change from one value to another.",
   intro: [
     "A percentage calculator helps you translate between parts, wholes, and rates of change without rewriting the same formulas every time. This calculator solves three common problems from the same two inputs, X and Y. It shows X percent of Y, it shows X as a percent of Y, and it shows the percentage change from X to Y. That makes it handy for shopping, business reports, schoolwork, budgeting, discounts, commissions, and quick comparisons where absolute numbers alone are not enough.",
     "Percentages matter because they put numbers on a common scale of one hundred. Saying a value increased by 20 percent tells a different story than saying it increased by 20 units, especially when the starting size changes. A compact calculator is useful because even simple percentage questions are easy to mix up in conversation. Are you finding part of a whole, converting a fraction to a rate, or measuring change from an original amount? This tool answers all three with a single pair of inputs, so you can see which framing matches the question you actually mean."
@@ -52,6 +54,14 @@ export default {
     {
       q: "Is 20% off the same as subtracting 20?",
       a: "No. Twenty percent off means subtracting 20 percent of the original amount, not subtracting 20 units. The calculator is useful precisely because those two ideas are easy to confuse."
+    },
+    {
+      q: "How do I calculate percentage increase?",
+      a: "On this page, percentage increase is handled by the Change from X to Y row. The calculator subtracts X from Y, divides the difference by the absolute value of X, and multiplies by 100. If Y is larger than X, the result is a positive increase; if Y is smaller, it becomes a negative percentage change. That makes X the starting value and Y the ending value."
+    },
+    {
+      q: "How do I find percentage difference between two numbers?",
+      a: "This calculator does not use a separate average-based percentage difference formula. Instead, it gives you two nearby views: X is what percent of Y and Change from X to Y. If you want to compare one number as a share of the other, use the first row. If you want relative increase or decrease from a starting number, use the change row."
     }
   ],
   sources: [],

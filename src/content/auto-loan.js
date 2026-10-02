@@ -1,4 +1,6 @@
 export default {
+  title: "Car Loan Payment Calculator",
+  desc: "Calculate a car payment from vehicle price, sales tax, down payment, trade-in value, rate, and term so you can estimate the amount financed.",
   intro: [
     `An auto loan calculator estimates the monthly payment on a vehicle purchase after you account for the transaction structure, not just the sticker price. This one starts with "Vehicle price", applies "Sales tax", then subtracts both "Down payment" and "Trade-in value" to reach the amount financed before calculating the loan payment.`,
     `That setup is helpful because car buying decisions often mix cash, tax, trade equity, and financing into one negotiation. Seeing each piece in the open can help you separate the car you want from the loan you can comfortably carry, and it can reveal when a lower monthly payment is coming from a longer term rather than a better deal.`
@@ -52,6 +54,14 @@ export default {
     {
       q: `Does the total cost mean the car is a bad purchase?`,
       a: `Not by itself. Total cost simply shows the full financing commitment under the entered assumptions. It becomes useful when you compare different borrowing structures for the same car or different cars in the same budget range.`
+    },
+    {
+      q: "How much car can I afford?",
+      a: "This calculator does not decide an affordability limit for you, but it is useful for testing whether a vehicle price fits the payment you want. Try a realistic tax rate, down payment, trade-in value, and term, then compare the monthly payment and total cost with your budget. If the payment only works at a very long term, that is usually a sign to test a lower price instead."
+    },
+    {
+      q: "How does an auto loan work with a down payment?",
+      a: "Here, the down payment lowers the amount financed after sales tax is applied to the vehicle price, and that smaller financed balance is what the monthly payment is based on. A larger down payment usually reduces both the payment and the total interest because you are borrowing less. This calculator lets you see that effect directly by changing only the down payment field."
     }
   ],
   sources: [

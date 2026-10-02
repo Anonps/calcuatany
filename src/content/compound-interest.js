@@ -1,4 +1,6 @@
 export default {
+  title: "Compound Interest Calculator with Monthly Contributions",
+  desc: "Project savings growth with compound interest, monthly deposits, and flexible compounding so you can compare future-value scenarios clearly.",
   intro: [
     `A compound interest calculator shows how money can grow when earnings stay invested and regular deposits continue over time. On this page, you enter an initial amount, a monthly deposit, an annual rate, a number of years, and a compounding setting. The calculator then converts the annual rate and chosen compounding frequency into an effective monthly growth rate and simulates the balance month by month.`,
     `That detail matters because many savers contribute every month, not once a year. Seeing contributions and growth side by side helps students, households, and long-term savers understand how time, consistency, and return assumptions interact. It is especially useful when you want to answer practical questions such as whether saving more or starting earlier will move the goal faster.`
@@ -52,6 +54,14 @@ export default {
     {
       q: `Should I raise my deposit or my expected rate in the scenario?`,
       a: `You can directly control your deposit, but you cannot control market returns in the same way. For planning purposes, increasing savings is usually the more reliable lever to test.`
+    },
+    {
+      q: "How do monthly deposits affect compound interest?",
+      a: "In this calculator, the monthly deposit is added during every monthly step of the projection, so it increases both your total contributions and the balance that can keep growing later. That means regular deposits usually matter most early in the plan, while compound growth becomes more powerful once the account is larger. Raising the monthly deposit is often the most reliable way to improve the ending value."
+    },
+    {
+      q: "Does compounding frequency matter if I contribute monthly?",
+      a: "Yes, although the effect is often smaller than changing the rate, time horizon, or deposit amount. This calculator converts the chosen compounding frequency into an effective monthly growth rate, then applies that rate in a monthly loop with your deposit. More frequent compounding usually produces a slightly higher ending balance when the annual rate and all other inputs stay the same."
     }
   ],
   sources: [

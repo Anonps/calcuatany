@@ -1,4 +1,4 @@
-﻿---
+---
 import '../styles/global.css';
 const { title, description, path = '/' } = Astro.props;
 const full = path === '/' ? title : `${title} – CalcuAtAny`;
@@ -26,6 +26,7 @@ const url = new URL(path, Astro.site).href;
 </div></header>
 <main id="main" class="wrap" tabindex="-1"><slot /></main>
 <footer><div class="wrap">
+  <p><a href="/category/financial/">Financial</a><a href="/category/health/">Health</a><a href="/category/math/">Math</a><a href="/category/other/">Other</a></p>
   <p><a href="/about/">About</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a><a href="/editorial-policy/">Editorial Policy</a><a href="/disclaimer/">Disclaimer</a><a href="/cookie-policy/">Cookies</a></p>
   <p>© {new Date().getFullYear()} CalcuAtAny. For informational purposes only; not financial, legal or medical advice.</p>
 </div></footer>

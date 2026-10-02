@@ -1,4 +1,6 @@
 export default {
+  title: "Calorie Calculator: How Many Calories Should I Eat",
+  desc: "Estimate maintenance calories, BMR, and practical gain or loss targets using your age, sex, height, weight, and usual activity level each day.",
   intro: [
     `A calorie calculator estimates how much energy an adult may need in a day to maintain current body weight, then shows simple higher and lower reference targets. This tool uses the Mifflin–St Jeor equation exactly as implemented in the site code: BMR equals 10 times Weight plus 6.25 times Height minus 5 times Age plus a sex adjustment, where the adjustment is plus 5 for males and minus 161 for females. The calculator then multiplies BMR by the selected Activity factor to estimate maintenance calories.`,
     `People use this estimate when setting a starting point for meal planning, training, or weight management discussions. It translates age, body size, sex, and activity into one practical number. It is still an estimate, not a prescription. Real calorie needs can differ because of body composition, medications, illness, adaptive changes, measurement error, or activity patterns that do not fit neatly into a single category. For medical or nutrition decisions, a qualified professional is the right source of advice.`
@@ -53,6 +55,14 @@ export default {
     {
       q: `Should I talk to a professional before changing calories?`,
       a: `That is a good idea if you have a medical condition, a history of disordered eating, unexpected weight change, or a specific treatment goal. A qualified healthcare or nutrition professional can interpret the estimate in context and help you avoid using it too rigidly.`
+    },
+    {
+      q: "What calorie deficit should I use for weight loss?",
+      a: "This calculator shows a simple starting point by subtracting 500 calories from the maintenance estimate, which it labels as losing about 0.5 kg per week. That is a general reference, not a guarantee, because real weight change depends on adherence, body size, water balance, health, and activity changes. Many people use the maintenance result first, then adjust gradually based on real progress over several weeks."
+    },
+    {
+      q: "Is this calculator the same as a TDEE calculator?",
+      a: "Yes, in practical terms the main maintenance calories result serves the same role people often mean by TDEE. The calculator first estimates BMR with the Mifflin?St Jeor equation, then multiplies it by your chosen activity factor to estimate daily maintenance needs. Because the activity setting matters a lot, it is often smart to compare two nearby options if your routine sits between categories."
     }
   ],
   sources: [

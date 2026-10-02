@@ -1,4 +1,6 @@
 export default {
+  title: "Retirement Savings Calculator",
+  desc: "Project retirement savings from your current balance, monthly contributions, retirement age, and expected return with a simple monthly model.",
   intro: [
     `A retirement calculator projects how much your savings could grow by the time you stop working, given your current age, target retirement age, savings already set aside, monthly contributions, and an expected return. This version converts the annual return assumption into a monthly growth rate and then applies monthly compounding through the entire savings period.`,
     `People use retirement calculators to see whether their current saving pace is in the right range, not to predict the future with certainty. That distinction matters. The tool can help you frame tradeoffs such as saving more, retiring later, or adjusting expectations, while keeping the result grounded in simple math you can inspect and change.`
@@ -52,6 +54,14 @@ export default {
     {
       q: `Why not rely on one exact retirement target number?`,
       a: `Because retirement planning depends on uncertain variables such as returns, inflation, spending needs, and career length. A range of plausible outcomes is usually more informative than a single precise-looking figure.`
+    },
+    {
+      q: "How much do I need to retire?",
+      a: "This calculator does not set a universal retirement target because the right amount depends on expected spending, other income sources, retirement age, and how much risk you can tolerate. What it does well is show how your current savings, monthly contributions, and assumed return translate into a future balance. Use that projection to compare your likely savings with the income or asset level you think retirement will require."
+    },
+    {
+      q: "How can I plan for retirement with inflation?",
+      a: "This tool projects a future dollar balance and does not subtract inflation on its own, so the result is nominal rather than inflation-adjusted purchasing power. A practical way to account for inflation is to test a more conservative expected return or compare the output with a separate inflation estimate. That helps you see whether the future balance still looks adequate after allowing for higher living costs."
     }
   ],
   sources: [

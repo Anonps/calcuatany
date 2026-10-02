@@ -1,4 +1,6 @@
 export default {
+  title: "BMI Calculator for Adults (kg/cm & lb/in)",
+  desc: "Calculate adult BMI from metric or US measurements, check the standard weight category, and see a healthy weight range for your height in one place.",
   intro: [
     `A BMI calculator estimates body mass index, which is a ratio of weight to height used as a quick screening measure for adult weight status. The formula in this calculator is exactly the one shown on the page: BMI equals kilograms divided by meters squared. If you choose metric units, the tool converts Height from centimeters to meters and uses Weight in kilograms. If you choose US units, it first converts Height from inches to meters and Weight from pounds to kilograms, then applies the same BMI formula.`,
     `People use BMI as a simple starting point because it is fast, standardized, and easy to compare over time. Clinicians, public health researchers, employers running wellness programs, and individuals tracking broad trends may all look at BMI. Still, BMI is only one indicator. It can be useful for screening, but it does not measure body fat directly, it does not describe fitness, and it should be interpreted together with other factors and with a qualified professional when health decisions are involved.`
@@ -52,6 +54,14 @@ export default {
     {
       q: `What should I do if my BMI seems high or low?`,
       a: `Treat it as information, not a verdict. Review your measurements, look at other health indicators, and consider discussing the result with a qualified healthcare professional, especially if the value is far from the usual range or has changed unexpectedly.`
+    },
+    {
+      q: "What is my BMI?",
+      a: "Your BMI is your weight divided by your height in meters squared. This calculator works that out for adults after converting the measurements into metric units when needed. Enter your height and weight, then read the BMI result and the category line below it. If the value is close to a cutoff, even a small measurement error can change the displayed category."
+    },
+    {
+      q: "How do I calculate BMI in kg and cm?",
+      a: "Choose Metric, enter your height in centimeters and your weight in kilograms, and the calculator will convert height into meters before applying the BMI formula. For example, 172 cm becomes 1.72 m, then BMI equals kilograms divided by 1.72 squared. This page also shows the standard adult category and a healthy weight range based on the same entered height."
     }
   ],
   sources: [

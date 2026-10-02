@@ -1,4 +1,6 @@
 export default {
+  title: "Mortgage Calculator with Taxes & Insurance",
+  desc: "Estimate a monthly mortgage payment with principal, interest, property tax, and insurance so you can compare home-buying scenarios more realistically.",
   intro: [
     `A mortgage calculator estimates the monthly cost of buying a home when part of the price is financed with a loan. On this page, the result is built from the loan principal and interest payment, then property tax and homeowners insurance are added as separate monthly amounts. That makes it useful for getting closer to a real housing budget than a principal-only estimate.`,
     `Homebuyers, homeowners comparing options, and anyone setting a target price range can use it. A small change in rate, down payment, or term can change the payment by hundreds of dollars per month, so seeing the numbers before you shop helps you judge affordability, cash needs, and the long-run interest tradeoff.`
@@ -52,6 +54,14 @@ export default {
     {
       q: `Is total interest the same as the total amount I pay for the house?`,
       a: `No. "Total interest" only measures the borrowing cost attached to principal and interest payments. The full cash cost of homeownership also includes the down payment, taxes, insurance, maintenance, and other transaction expenses.`
+    },
+    {
+      q: "How much mortgage can I afford?",
+      a: "This calculator does not approve a loan amount or apply lender underwriting rules. Instead, it helps you test a home price, down payment, rate, tax, and insurance against a monthly payment you can handle. A practical approach is to try several price points and compare the result with your broader budget, other debts, and cash reserves, rather than treating the number as a formal affordability limit."
+    },
+    {
+      q: "What is a 30 year fixed mortgage monthly payment?",
+      a: "In this calculator, a 30 year fixed mortgage payment depends on the loan amount after down payment, the annual interest rate, and the yearly tax and insurance amounts you enter. Set Loan term to 30 years, then review the main monthly payment plus the principal and interest detail. If you want only the fixed loan payment, look at the Principal & interest row instead of the all-in monthly total."
     }
   ],
   sources: [

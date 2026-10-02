@@ -1,4 +1,4 @@
-﻿---
+---
 import Base from '../layouts/Base.astro';
 import Sidebar from '../components/Sidebar.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -16,7 +16,7 @@ const { kind, id } = Astro.props;
 const c = kind === 'calc' ? CALCS.find(x => x.id === id) : null;
 const fields = c ? (c.conv ? convFields() : c.fields) : [];
 const cat = c ? CATS.find(x => x.id === c.c) : null;
-const related = c ? CALCS.filter(x => x.c === c.c && x.id !== id).slice(0, 3) : [];
+const related = c ? [...CALCS.filter(x => x.c === c.c && x.id !== id), ...CALCS.filter(x => x.c !== c.c && x.id !== id)].slice(0, 6) : [];
 const mods = import.meta.glob('../content/*.js', { eager: true });
 const art = c ? mods[`../content/${id}.js`]?.default : null;
 const unit = u => (Array.isArray(u) ? u[0] : u);
@@ -32,13 +32,13 @@ const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'Web
     </article>
   </Base>
 ) : (
-  <Base title={c.n[0]} description={c.d[0]} path={`/${id}/`}>
+  <Base title={art?.title ?? c.n[0]} description={art?.desc ?? c.d[0]} path={`/${id}/`}>
     <script slot="head" type="application/ld+json" set:html={ld}></script>
     {faqLd ? <script slot="head" type="application/ld+json" set:html={faqLd}></script> : null}
     <div class="layout" data-calc={id}>
       <Sidebar cur={id} />
       <div class="colmain">
-        <div class="crumbs"><a href="/">Home</a> › {cat.n[0]}</div>
+        <div class="crumbs"><a href="/">Home</a> › <a href={`/category/${cat.id}/`}>{cat.n[0]}</a></div>
         <h1 class="t">{c.n[0]}</h1>
         <p class="lead">{c.d[0]}</p>
         <div class="panel">
@@ -77,6 +77,7 @@ const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'Web
             {art.example.text.map(x => <p>{x}</p>)}
             <h2>How to interpret the result</h2>
             {art.interpret.map(x => <p>{x}</p>)}
+            <p class="more">Next, you may also find these useful: {related.slice(0, 3).map((x, i) => <><a href={`/${x.id}/`}>{x.n[0]}</a>{i < 2 ? ", " : ""}</>)}.</p>
             <h2>Assumptions and limitations</h2>
             <ul>{art.assumptions.map(x => <li>{x}</li>)}</ul>
             <h2>Frequently asked questions</h2>

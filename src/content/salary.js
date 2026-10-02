@@ -1,4 +1,6 @@
 export default {
+  title: "Hourly to Salary Calculator",
+  desc: "Convert hourly pay to annual salary and compare the equivalent monthly, weekly, daily, and hourly amounts using your regular hours per week.",
   intro: [
     `A salary calculator converts one pay format into the others people usually compare when they evaluate work: hourly, weekly, monthly, and yearly income. In this calculator, the core rule is the same one shown on the page: yearly pay equals hourly pay multiplied by Hours / week and then multiplied by 52. If you enter a weekly, monthly, or yearly amount instead, the calculator converts from that starting point and shows the equivalent values in the other time periods.`,
     `This is useful for employees comparing job offers, freelancers checking whether a quoted rate meets a yearly target, managers building budgets, and anyone translating a paycheck into a bigger picture. Looking at income in more than one unit helps with planning because rent is monthly, many employers quote annual pay, and some side work is paid by the hour. A clear conversion also makes it easier to discuss overtime expectations, part-time schedules, and what a change in hours could do to total earnings.`
@@ -52,6 +54,14 @@ export default {
     {
       q: `What if I am paid biweekly or semimonthly?`,
       a: `This calculator does not have a separate payroll frequency field for those cases. A practical approach is to convert your paycheck into a weekly, monthly, or yearly amount first, then enter that figure with the matching Per setting. That keeps the comparison aligned with the calculator's conversion rules.`
+    },
+    {
+      q: "How do I convert salary to hourly pay?",
+      a: "Enter the amount, choose Year in the Per field, and the calculator will convert that annual figure into hourly pay using the Hours / week value on the page. The hourly result is found by dividing yearly pay by 52 weeks and then by weekly hours. Because of that, the same salary produces a different hourly figure if you assume a different regular schedule."
+    },
+    {
+      q: "How do I convert annual salary to monthly pay?",
+      a: "Use Per = Year if you already have an annual salary, and the calculator will show Monthly as the yearly amount divided by 12. That gives a simple gross monthly equivalent for planning and comparisons. It does not reflect tax withholding, benefits, or payroll timing, so it is best treated as a budgeting estimate rather than an exact paycheck forecast."
     }
   ],
   sources: [
