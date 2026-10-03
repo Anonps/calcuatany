@@ -1,0 +1,57 @@
+# Calcuatany
+
+> A site offering free online calculators across finance, health, math, dates, and unit conversions for browser use.
+
+## Main
+
+- [CalcuAtAny – Free Online Calculators](https://calcuatany.com/): Fast, accessible free calculators: financial, health, math, date and unit conversion. Everything runs in your browser
+
+## Company
+
+- [About CalcuAtAny](https://calcuatany.com/about/): CalcuAtAny offers free, fast and private online calculators for finance, health, math, dates and unit conversion, with plain-language explanations
+
+## More
+
+- [Date Add / Subtract](https://calcuatany.com/add-days/): Add days to a date or subtract days from a date to get the resulting calendar date and weekday, for deadlines, countdowns and planning
+- [Amortization Schedule Calculator Guide](https://calcuatany.com/amortization/): Use this amortization schedule calculator guide to understand payoff timing, total interest, and how extra monthly payments affect loan results
+- [BMI Calculator for Adults (kg/cm & lb/in)](https://calcuatany.com/bmi/): Calculate adult BMI from metric or US measurements, check the standard weight category, and see a healthy weight range for your height in one place
+- [Hours Worked Calculator](https://calcuatany.com/hours/): Calculate hours worked for a single shift: subtract break minutes from the hours between your start and end time for timesheets
+- [Fraction Calculator](https://calcuatany.com/fraction/): Add, subtract, multiply and divide fractions, with results simplified automatically, shown as decimals and as mixed numbers
+- [College GPA Calculator for 4.0 Scale Courses](https://calcuatany.com/gpa-calculator/): Use this college GPA calculator to estimate semester and cumulative GPA on an unweighted 4.0 scale with plus/minus grades and prior credits
+- [Compound Interest Calculator with Deposits](https://calcuatany.com/compound-interest/): Project savings growth with compound interest, monthly deposits, and flexible compounding so you can compare future-value scenarios clearly
+- [Date Difference Calculator](https://calcuatany.com/date-difference/): Find the number of days, weeks, work days and approximate months between two dates, with an exact calendar-day count
+- [Car Loan Payment Calculator](https://calcuatany.com/auto-loan/): Calculate a car payment from vehicle price, sales tax, down payment, trade-in value, rate, and term so you can estimate the amount financed
+- [Editorial Policy](https://calcuatany.com/editorial-policy/): How CalcuAtAny researches, writes, tests and updates its calculators and articles, and how advertising is kept separate from content
+- [Cookie Policy](https://calcuatany.com/cookie-policy/): What cookies and local storage CalcuAtAny and its future advertising partners use, and how you can accept, refuse or control them in your browser
+- [Disclaimer](https://calcuatany.com/disclaimer/): Important notice: CalcuAtAny calculators provide estimates for information only and are not financial, tax, legal or medical advice
+- [BMR Calculator and Mifflin St Jeor Guide](https://calcuatany.com/bmr/): Use this BMR calculator guide to understand Mifflin St Jeor results and estimate how many calories your body burns at rest each day at baseline
+- [Age Calculator](https://calcuatany.com/age/): Calculate your exact age in years, months and days from your date of birth, plus total days lived and the countdown to your next birthday
+- [Body Fat Percentage Calculator (Navy Method)](https://calcuatany.com/body-fat/): Estimate body fat percentage with the U.S. Navy method using height plus neck, waist, and hip measurements entered in centimeters accurately
+- [Discount Calculator](https://calcuatany.com/discount/): Work out the sale price, the amount saved and the final cost after a percentage discount. Free discount calculator for shopping and pricing
+- [Calorie Calculator: How Many Calories Should I Eat](https://calcuatany.com/calorie/): Estimate maintenance calories, BMR, and practical gain or loss targets using your age, sex, height, weight, and usual activity level each day
+- [Pregnancy Due Date Calculator](https://calcuatany.com/due-date/): Estimate your pregnancy due date from the first day of your last period, plus the current week of pregnancy and the second trimester start date
+- [Ideal Weight Calculator](https://calcuatany.com/ideal-weight/): Estimate a healthy ideal body weight range from your height and sex using the Devine, Robinson, Miller and Hamwi formulas
+- [How Much House Can I Afford Calculator Guide](https://calcuatany.com/house-affordability/): Use this home affordability calculator with down payment guide to estimate a budget using income, debts, taxes, insurance, and the 28/36 rule
+- [ROI Calculator](https://calcuatany.com/investment/): Calculate return on investment (ROI), total gain and annualized return from your initial amount, final value and holding period
+- [Random Number Generator](https://calcuatany.com/random/): Generate random numbers in any range: set a minimum, a maximum and how many to draw. Independent draws, so repeats can appear
+- [Loan Payment Calculator](https://calcuatany.com/loan/): Estimate a fixed-rate loan payment, total paid, and total interest for personal loans or other installment borrowing with equal monthly payments
+- [Inflation Calculator](https://calcuatany.com/inflation/): See how inflation changes the buying power of money over time. Compare prices today and in the future using your own annual inflation rate
+- [Pace Calculator](https://calcuatany.com/pace/): Running pace calculator: enter distance and time to get pace per km, pace per mile and speed in km/h for training and race planning
+- [Should I Refinance My Mortgage Calculator Guide](https://calcuatany.com/refinance/): Use this mortgage refinance calculator to compare payments, estimate break-even months, and weigh closing costs against interest changes today
+- [Hourly to Salary Calculator](https://calcuatany.com/salary/): Convert hourly pay to annual salary and compare the equivalent monthly, weekly, daily, and hourly amounts using your regular hours per week
+- [Percentage Calculator](https://calcuatany.com/percentage/): Solve common percentage problems quickly: find X percent of Y, convert X into a percent of Y, or measure percentage change from one value to another
+- [Mortgage Calculator with Taxes & Insurance](https://calcuatany.com/mortgage/): Estimate a monthly mortgage payment with principal, interest, property tax, and insurance so you can compare home-buying scenarios more realistically
+- [Password Generator](https://calcuatany.com/password/): Generate a strong random password in your browser and see its entropy. Nothing is sent to a server or stored by the site, and share links never contain it
+- [Retirement Savings Calculator](https://calcuatany.com/retirement/): Project retirement savings from your current balance, monthly contributions, retirement age, and expected return with a simple monthly model
+- [Right Triangle Calculator](https://calcuatany.com/triangle/): Right triangle calculator: enter the two legs, side a and side b, to get the hypotenuse, area, perimeter and the two acute angles
+- [Scientific Calculator](https://calcuatany.com/scientific/): Free scientific calculator with trigonometry, logarithms, powers, roots and constants. Works with keyboard or on-screen keypad input
+- [Sales Tax Calculator](https://calcuatany.com/sales-tax/): Calculate sales tax and the total price from any tax rate, or work backward from a total to find the pre-tax price and tax paid
+- [Average & Standard Deviation](https://calcuatany.com/statistics/): Statistics calculator for a list of numbers: mean, median, mode, count, sum, population and sample standard deviation, min and max
+- [Unit Converter](https://calcuatany.com/unit-converter/): Convert length, weight, volume, speed, data size and temperature between metric and US customary units with accurate results
+- [Tip Calculator](https://calcuatany.com/tip/): Calculate the tip amount, total bill and each person's share for any bill, tip percentage and number of diners. Split checks easily
+
+## Optional
+
+- [Contact Us](https://calcuatany.com/contact/): Contact CalcuAtAny to report a calculation error, suggest a new calculator, ask a privacy question or request a correction
+- [Privacy Policy](https://calcuatany.com/privacy/): How CalcuAtAny handles your data: calculations stay in your browser, how cookies and Google advertising work, and your choices and rights
+- [Terms of Use](https://calcuatany.com/terms/): The terms that apply when you use CalcuAtAny calculators and content, including disclaimers, acceptable use and limits of liability
