@@ -18,6 +18,22 @@ const img = new URL(image, Astro.site).href;
 <meta name="theme-color" content="#4f46e5">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
 <script is:inline>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+{/* Google Analytics 4 in Consent Mode v2. Every storage category is denied before the
+    tag loads, so no cookie is ever set and no consent banner is required - the tag
+    sends cookieless pings only. That matches what the privacy policy promises.
+    The Share feature puts a visitor's own inputs in the query string, so both the
+    page location and any same-site referrer are stripped before being reported.
+    Otherwise a mortgage rate or a salary would travel to Google as part of the URL,
+    which is exactly what the privacy policy says never happens. */}
+<script is:inline define:vars={{ gaId: 'G-BBKB21KM35' }}>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted'});
+const clean=u=>{try{const x=new URL(u,location.href);return x.origin+x.pathname}catch{return''}};
+gtag('set',{page_location:clean(location.href)});
+const r=document.referrer;
+gtag('set',{page_referrer:r&&new URL(r,location.href).origin===location.origin?clean(r):r});
+gtag('js',new Date());gtag('config',gaId);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BBKB21KM35"></script>
 <slot name="head" />
 </head>
 <body>
