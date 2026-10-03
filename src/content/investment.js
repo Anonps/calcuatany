@@ -1,7 +1,7 @@
 export default {
-  desc: "Calculate return on investment (ROI), total gain and annualized return from your initial amount, final value and holding period.",
+  desc: "ROI calculator: get the total return, the profit and the annualized return on an investment from your initial amount, final value and years held.",
   intro: [
-    `An investment return calculator helps you summarize how an asset or portfolio performed between a starting value and an ending value. This page reports both total return and annualized return. Total return answers the simple question of how much the investment gained or lost overall, while annualized return translates that change into an average yearly growth rate over the holding period.`,
+    `The ROI calculator returns three figures from an initial amount, a final value and a number of years held: total return, profit in currency, and annualized return. Total return is ROI = (Final − Initial) / Initial, shown as a percentage. Annualized return is the compound annual growth rate, (Final / Initial)^(1 / years) − 1, which spreads the same gain evenly across each year of the holding period. The final value may be lower than the initial amount, in which case both returns are negative.`,
     `That difference is important because a 40% gain over four years is not the same as a 40% gain in one year. Investors, business owners, and anyone reviewing past results can use the calculator to compare outcomes on a more consistent basis, especially when different investments were held for different lengths of time.`
   ],
   steps: [

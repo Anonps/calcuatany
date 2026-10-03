@@ -1,8 +1,8 @@
 export default {
   title: "Hourly to Salary Calculator",
-  desc: "Convert hourly pay to annual salary and compare the equivalent monthly, weekly, daily, and hourly amounts using your regular hours per week.",
+  desc: "Salary calculator: convert hourly, weekly, monthly or yearly pay into the equivalent figures for every other period using your hours per week.",
   intro: [
-    `A salary calculator converts one pay format into the others people usually compare when they evaluate work: hourly, weekly, monthly, and yearly income. In this calculator, the core rule is the same one shown on the page: yearly pay equals hourly pay multiplied by Hours / week and then multiplied by 52. If you enter a weekly, monthly, or yearly amount instead, the calculator converts from that starting point and shows the equivalent values in the other time periods.`,
+    `The salary calculator returns the yearly, monthly, weekly, daily and hourly equivalents of one pay amount, whichever of those four periods you enter it in. An hourly rate becomes yearly pay as Yearly = Hourly × Hours per week × 52; a weekly rate is multiplied by 52, a monthly rate by 12, and a yearly rate is taken as given. The yearly figure is then divided by 12 for monthly, by 52 for weekly, by 260 for daily, which assumes 52 weeks of 5 days, and by 52 and then by hours per week for hourly.`,
     `This is useful for employees comparing job offers, freelancers checking whether a quoted rate meets a yearly target, managers building budgets, and anyone translating a paycheck into a bigger picture. Looking at income in more than one unit helps with planning because rent is monthly, many employers quote annual pay, and some side work is paid by the hour. A clear conversion also makes it easier to discuss overtime expectations, part-time schedules, and what a change in hours could do to total earnings.`
   ],
   steps: [

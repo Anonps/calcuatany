@@ -1,7 +1,7 @@
 ﻿export default {
-  desc: "Generate random numbers in any range: set a minimum, a maximum and how many to draw. Independent draws, so repeats can appear.",
+  desc: "Random number generator: draw whole numbers between a minimum and a maximum, using crypto.getRandomValues for each independent draw.",
   "intro": [
-    "This random number generator picks whole numbers between your chosen Minimum and Maximum and can return several results at once. It is useful for classroom activities, games, raffles inside a small group, quick simulations, test data, and any situation where you need a fair-looking integer selection without doing the math by hand.",
+    "The random number generator returns a list of whole numbers drawn from the inclusive range between your Minimum and Maximum. Each value is computed as x = ceil(min) + floor(u × span), where min and max are your two bounds, span = floor(max) − ceil(min) + 1 is the number of integers available, and u is a 32-bit value from crypto.getRandomValues divided by 2^32. Because the span is built from the ceiling of the minimum and the floor of the maximum, a decimal bound such as 2.5 will not appear in the output. Both ends of the range are eligible, and each draw is independent, so repeats are possible.",
     "On this site, the numbers come from the browser's crypto.getRandomValues function rather than an older Math.random style generator. That matters because crypto-based randomness is designed to be less predictable. Even so, practical randomness is not the same as certified randomness, so it helps to understand what the tool does well, what the range means, and when you should use a more formal process."
   ],
   "steps": [

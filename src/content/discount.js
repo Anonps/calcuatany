@@ -1,7 +1,7 @@
 export default {
-  desc: "Work out the sale price, the amount saved and the final cost after a percentage discount. Free discount calculator for shopping and pricing.",
+  desc: "Discount calculator: work out the sale price and how much you save when a percentage discount is applied to the original price.",
   intro: [
-    `A discount calculator shows how much a percentage reduction actually changes a listed price. In this tool, the formula is exactly the one printed on the page: Final equals Price multiplied by 1 minus the discount percentage. That gives you the sale price, while a second line shows how much you save in dollars. The result is simple, but it is surprisingly useful because percentage-off promotions are easy to misread when you are moving quickly or comparing several offers.`,
+    `A discount calculator returns two numbers: the sale price you pay and the amount you save. Both come from one formula, Final = Price × (1 − d%), where Price is the original price and d is the discount percentage. The saving is the same sum taken off the other way, Price × d. Enter the discount as a percentage from 0 to 100, so 35 means 35% off and not 0.35. Use it when a promotion is written as a percentage rather than a cash amount.`,
     `Shoppers use discount math to decide whether a sale is meaningful, buyers use it to compare supplier quotes, and sellers use it when checking promotions before publishing them. Converting a percent into a concrete dollar amount helps you judge tradeoffs more clearly. For example, a modest discount on a large purchase can save more money than a dramatic sounding discount on a low-priced item, so the calculator helps bring the decision back to numbers instead of marketing language.`
   ],
   steps: [

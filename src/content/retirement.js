@@ -1,8 +1,8 @@
 export default {
   title: "Retirement Savings Calculator",
-  desc: "Project retirement savings from your current balance, monthly contributions, retirement age, and expected return with a simple monthly model.",
+  desc: "Retirement calculator: project the savings balance at your retirement age from your current savings, monthly contributions and expected return.",
   intro: [
-    `A retirement calculator projects how much your savings could grow by the time you stop working, given your current age, target retirement age, savings already set aside, monthly contributions, and an expected return. This version converts the annual return assumption into a monthly growth rate and then applies monthly compounding through the entire savings period.`,
+    `The retirement calculator returns the savings balance projected for your retirement age, built from your current savings, a monthly contribution and one assumed annual return held constant throughout. The balance is FV = S·(1+i)^N + PMT·[((1+i)^N − 1)/i], where S is the current savings, PMT is the monthly contribution, N = 12 × (retirement age − current age) is the number of monthly periods, and i = (1 + r/100)^(1/12) − 1 is the monthly rate derived from the annual return r. Retirement age must be greater than current age or the calculator returns an error.`,
     `People use retirement calculators to see whether their current saving pace is in the right range, not to predict the future with certainty. That distinction matters. The tool can help you frame tradeoffs such as saving more, retiring later, or adjusting expectations, while keeping the result grounded in simple math you can inspect and change.`
   ],
   steps: [

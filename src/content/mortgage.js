@@ -1,6 +1,6 @@
 export default {
   title: "Mortgage Calculator with Taxes & Insurance",
-  desc: "Calculate the full monthly mortgage payment including principal and interest, property tax, homeowners insurance, PMI and HOA dues, with an amortization schedule.",
+  desc: "Calculate the full monthly mortgage payment including principal and interest, property tax, insurance, PMI and HOA dues, with an amortization schedule.",
   intro: [
     `The monthly mortgage payment is the sum of five parts: principal and interest, property tax divided by twelve, homeowners insurance divided by twelve, private mortgage insurance (PMI), and HOA dues. Principal and interest are calculated as M = P·r / (1 − (1+r)^−n), where P is the loan amount after the down payment, r is the monthly interest rate (the annual rate divided by twelve) and n is the total number of payments. The remaining four are recurring monthly charges added to that figure.`,
     `PMI is the part most calculators leave out. It is required by the lender whenever the down payment is below 20% of the purchase price, is usually priced between 0.3% and 1.5% of the loan amount per year, and is normally charged in monthly instalments until the loan reaches 78% of the original value. A buyer who puts 5% down on a $300,000 home with a $285,000 loan at a 0.6% PMI rate pays about $143 extra every month, which changes which homes they can afford. Setting the PMI rate to zero in this calculator turns it off, which is what you would do if you are exempt, such as with a VA loan.`,

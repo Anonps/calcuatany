@@ -1,7 +1,7 @@
 ﻿export default {
-  desc: "Add days to a date or subtract days from a date to get the resulting calendar date and weekday, for deadlines, countdowns and planning.",
+  desc: "Add days to a date: get the resulting calendar date and its weekday. Enter a whole number of days, positive or negative, for deadlines and countdowns.",
   "intro": [
-    "The add-days calculator shifts a calendar date forward or backward by a whole number of days and returns the resulting date and weekday. It is handy for delivery estimates, renewal checks, countdown planning, reminders, travel, subscription timing, and any routine schedule problem where you know the start date and the number of days to move.",
+    "Adding days to a date, or subtracting them, returns the resulting calendar date and the name of its weekday. The calculation is Result = Start date + Days, where a positive number of days moves forward, zero leaves the date unchanged, and a negative number moves backward, with the offset applied in UTC days so month lengths, leap years and year boundaries are handled for you. The day count accepts whole numbers from −100,000 to 100,000. Weekends and public holidays are treated as ordinary days, so the result is a plain calendar shift rather than a business-day count.",
     "This tool uses UTC-based date math, which avoids daylight-saving quirks that can affect date calculations done with local times. Because it operates on dates rather than clock times, it is especially useful when you want a clean answer such as what date is 30 days after a contract starts or what date was 10 days before a filing deadline."
   ],
   "steps": [

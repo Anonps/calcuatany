@@ -1,8 +1,8 @@
 export default {
   title: "Body Fat Percentage Calculator (Navy Method)",
-  desc: "Estimate body fat percentage with the U.S. Navy method using height plus neck, waist, and hip measurements entered in centimeters accurately.",
+  desc: "Body fat calculator using the U.S. Navy method to estimate body fat percentage from height, neck, waist and hip measurements in centimetres.",
   intro: [
-    `A body fat calculator estimates body fat percentage from body measurements rather than from weight alone. This tool uses the U.S. Navy method exactly as implemented in the site code. For men, the formula is 495 divided by 1.0324 minus 0.19077 times log10 of Waist minus Neck plus 0.15456 times log10 of Height, then minus 450. For women, the formula is 495 divided by 1.29579 minus 0.35004 times log10 of Waist plus Hip minus Neck plus 0.221 times log10 of Height, then minus 450.`,
+    `This body fat calculator returns a single estimated body fat percentage, to one decimal place, from your U.S. Navy circumference measurements. For men: BF% = 495 / (1.0324 − 0.19077·log10(waist − neck) + 0.15456·log10(height)) − 450. For women the same 495 and −450 constants apply with the hip term included: BF% = 495 / (1.29579 − 0.35004·log10(waist + hip − neck) + 0.221·log10(height)) − 450. Every measurement is entered in centimetres and log10 is base ten. The calculator reports no category or reference range, only the percentage.`,
     `People use body fat estimates when BMI feels too blunt, when they want to track changes in body composition, or when they need a simple home method that does not require specialized equipment. That said, this is still an estimate, and it depends heavily on measurement technique. Small differences in tape placement, posture, tension, or breathing can move the result enough to matter. The number can be informative, but it should not be treated as a diagnosis or as a substitute for professional assessment when health decisions are important.`
   ],
   steps: [

@@ -1,8 +1,8 @@
 export default {
   title: "Percentage Calculator",
-  desc: "Solve common percentage problems quickly: find X percent of Y, convert X into a percent of Y, or measure percentage change from one value to another.",
+  desc: "Percentage calculator for three problems at once: X percent of Y, X as a percentage of Y, and the percentage change from X to Y.",
   intro: [
-    "A percentage calculator helps you translate between parts, wholes, and rates of change without rewriting the same formulas every time. This calculator solves three common problems from the same two inputs, X and Y. It shows X percent of Y, it shows X as a percent of Y, and it shows the percentage change from X to Y. That makes it handy for shopping, business reports, schoolwork, budgeting, discounts, commissions, and quick comparisons where absolute numbers alone are not enough.",
+    "A percentage calculator answers three questions from the same two inputs, X and Y. X% of Y is X/100 × Y, so 15% of 200 is 30. The second result, X as a percentage of Y, is X/Y × 100, and it shows a dash instead of a number when Y is zero. The third, percentage change from X to Y, is (Y − X)/|X| × 100, which measures the move against the size of the starting value and returns a dash when X is zero. Because the change is taken from X alone rather than from the larger of the two numbers, a rise can exceed 100%.",
     "Percentages matter because they put numbers on a common scale of one hundred. Saying a value increased by 20 percent tells a different story than saying it increased by 20 units, especially when the starting size changes. A compact calculator is useful because even simple percentage questions are easy to mix up in conversation. Are you finding part of a whole, converting a fraction to a rate, or measuring change from an original amount? This tool answers all three with a single pair of inputs, so you can see which framing matches the question you actually mean."
   ],
   steps: [

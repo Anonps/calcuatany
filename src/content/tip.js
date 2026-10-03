@@ -1,7 +1,7 @@
 export default {
-  desc: "Calculate the tip amount, total bill and each person's share for any bill, tip percentage and number of diners. Split checks easily.",
+  desc: "Tip calculator: split a bill between people and see the tip amount, the total bill and the per person share for any tip rate.",
   intro: [
-    `A tip calculator answers two practical questions very quickly: how much gratuity a given percentage produces, and how much each person owes when a group splits the bill evenly. The formula in this tool is simple and transparent: Total equals Bill multiplied by 1 plus the tip percentage. From there, the calculator shows the Tip amount, the Total bill, and the Per person share so you can use the result right away at a table, on delivery, or when reimbursing someone.`,
+    `A tip calculator returns what each person owes when a bill is split evenly, along with the tip amount, the total bill and the tip per person. The tip is Bill × t, where t is the tip percentage from 0 to 100, so 18 means 18%. The total is the bill plus that tip, and the per person figure divides it by the number of people, from 1 to 100. Nothing else is applied: the bill you enter is used exactly as given, and the split is always equal.`,
     `This kind of calculation is useful anytime people want clarity before they pay. Diners use it to avoid mental math at the end of a meal, travelers use it when tipping customs vary by destination, and groups use it to split a shared expense without awkward guesswork. A clear tip estimate can also help with budgeting because a percentage that feels small on a menu price can noticeably increase the final amount once several items, drinks, or fees are included.`
   ],
   steps: [

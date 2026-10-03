@@ -1,8 +1,8 @@
 export default {
   title: "Loan Payment Calculator",
-  desc: "Estimate a fixed-rate loan payment, total paid, and total interest for personal loans or other installment borrowing with equal monthly payments.",
+  desc: "Loan payment calculator: monthly payment, total paid and total interest on any fixed-rate loan, from the loan amount, annual rate and term.",
   intro: [
-    `A loan calculator helps you estimate the payment on a fixed-rate installment loan such as a personal loan, small business loan, or other borrowing with equal monthly payments. This version uses the loan amount, annual interest rate, and term in years, converts the term to whole months, and then applies the standard amortizing payment formula.`,
+    `The monthly payment on a fixed-rate loan is M = P·r / (1 − (1+r)^−n), where P is the amount borrowed, r is the annual interest rate divided by 1,200 to give the monthly rate, and n is the number of monthly payments. The term in years is converted to months and rounded before the formula runs, and the calculator then returns the monthly payment, the total paid across the term, and the total interest, which is the total paid minus the amount borrowed. When the annual rate is zero the formula reduces to P ÷ n.`,
     `That matters because the monthly payment is only part of the story. Borrowers also need to know how much interest accumulates across the entire repayment schedule and how many payments they are committing to. A clear estimate can help with budgeting, comparing offers, and deciding whether to shorten the term or borrow less.`
   ],
   steps: [

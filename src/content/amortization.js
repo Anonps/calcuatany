@@ -1,8 +1,8 @@
 export default {
   title: `Amortization Schedule Calculator Guide`,
-  desc: `Use this amortization schedule calculator guide to understand payoff timing, total interest, and how extra monthly payments affect loan results.`,
+  desc: `Amortization schedule calculator showing the year-by-year split of principal and interest on a fixed-rate loan and what extra payments save.`,
   intro: [
-    `An amortization schedule calculator shows how a fixed-rate loan balance changes over time as each payment is split between interest and principal. This calculator uses the loan amount, annual interest rate, term in years, and any extra monthly payment to produce a scheduled payment, total interest, payoff time, and a year-by-year table. That table turns an abstract loan quote into something easier to inspect because you can see how the balance falls at different stages of repayment.`,
+    `An amortization schedule is the year-by-year table showing how much of each loan payment goes to interest, how much reduces principal, and what balance is left. The calculator walks the loan a month at a time with Balance(k) = Balance(k−1)·(1+r) − Payment, where r is the annual interest rate divided by 1,200, so each month the balance grows by that month's interest and the scheduled payment, plus any extra, comes off. It returns the principal and interest, total interest, total paid, the payoff time, and a year-by-year table in which the interest column falls as the balance falls.`,
     `People commonly use a loan amortization calculator when comparing mortgages, refinancing, or deciding whether extra payments are worth the tradeoff. Early in a long loan, a large share of each scheduled payment goes to interest because the balance is still high. Later, more of the payment goes to principal, which helps borrowers compare terms more realistically and judge whether faster payoff fits their cash flow.`
   ],
   steps: [

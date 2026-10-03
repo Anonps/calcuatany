@@ -1,8 +1,8 @@
 export default {
   title: `How Much House Can I Afford Calculator Guide`,
-  desc: `Use this home affordability calculator with down payment guide to estimate a budget using income, debts, taxes, insurance, and the 28/36 rule.`,
+  desc: `How much house can I afford calculator: works back from income, debts and the 28/36 rule to a price, with tax and insurance included.`,
   intro: [
-    `A house affordability calculator estimates a purchase price by working backward from the monthly housing payment your income can reasonably support. This calculator uses annual gross income, monthly debt payments, down payment, interest rate, loan term, property tax rate, and annual insurance. It applies a simple underwriting-style limit where the maximum housing payment is the lower of 28% of gross monthly income or 36% of gross monthly income minus other monthly debts. That approach is often summarized as the 28/36 rule.`,
+    `The affordable home price is the highest purchase price your income supports once the 28/36 guideline, your down payment, and the tax and insurance on the house are accounted for. The maximum monthly housing payment is the lower of 28% of gross monthly income and 36% of gross monthly income minus your other monthly debts, so the guideline binds whichever is smaller. The calculator then inverts M = P·r / (1 − (1+r)^−n), where r is the annual rate divided by 1,200 and n is the term in months, to turn that payment into a loan amount and adds the down payment back to reach a price.`,
     `The result is useful because home shopping decisions are often made in terms of listing price, while lenders and budgets operate in terms of monthly payment. A home affordability calculator with down payment helps connect those views and reminds buyers that taxes, insurance, and existing debts can shrink the budget quickly.`
   ],
   steps: [

@@ -1,7 +1,7 @@
 export default {
-  desc: "Estimate your pregnancy due date from the first day of your last period, plus the current week of pregnancy and the second trimester start date.",
+  desc: "Due date calculator: adds 280 days to the first day of your last period to give an estimated due date, plus weeks elapsed and the second trimester start.",
   intro: [
-    "A due date calculator estimates when a pregnancy may reach 40 weeks by counting forward from the First day of last period. In this calculator, the main result follows a simple rule: due date equals LMP plus 280 days. That is the familiar Naegele-style estimate used for a quick timeline. The tool also shows Current progress based on the days between the entered date and today, along with the date when Trimester 2 starts.",
+    "The pregnancy due date calculator returns an estimated due date by adding 280 days to the first day of your last period: due date = LMP + 280 days, where LMP is the date you enter. That single date drives every output on the page. Current progress counts the whole days from that date to today and displays them as weeks and remaining days, and shows a dash instead if the date is still ahead of you. Trimester 2 starts is set at LMP + 91 days. Enter one date and the calculator gives you all three.",
     "This estimate is helpful for planning appointments, understanding gestational age, and putting common milestones on a calendar. It is still only an estimate. Menstrual cycles vary, ovulation does not happen on the same day for everyone, conception may occur earlier or later than expected, and dating can change after an ultrasound. Only about 4 to 5 percent of babies are born on the estimated due date, so the output should be read as a planning marker rather than a promise. For personal guidance, a clinician is the right source."
   ],
   steps: [

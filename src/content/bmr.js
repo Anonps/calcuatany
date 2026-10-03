@@ -1,8 +1,8 @@
 export default {
   title: `BMR Calculator and Mifflin St Jeor Guide`,
-  desc: `Use this BMR calculator guide to understand Mifflin St Jeor results and estimate how many calories your body burns at rest each day at baseline.`,
+  desc: `BMR calculator using the Mifflin-St Jeor formula to estimate calories burned at rest, with a Harris-Benedict comparison and activity figures.`,
   intro: [
-    `A BMR calculator estimates basal metabolic rate, which is the energy your body uses at rest to support basic functions such as breathing, circulation, temperature regulation, and cellular activity. This calculator uses the Mifflin–St Jeor equation for the main result, based on sex, age, height in centimeters, and weight in kilograms. It also shows the Revised Harris–Benedict estimate plus two simple activity-based reference rows.`,
+    `This BMR calculator returns your basal metabolic rate: the calories the Mifflin–St Jeor equation estimates you burn at rest, as BMR = 10W + 6.25H − 5A + s, where W is weight in kilograms, H is height in centimetres, A is age in years, and s is 5 for men or −161 for women. The main figure is given in kcal per day rounded to a whole number, with the Revised Harris–Benedict estimate shown alongside it for comparison, plus the Mifflin–St Jeor figure multiplied by 1.2 for a sedentary activity level and by 1.55 for a moderate one.`,
     `That makes the tool useful as a starting point for meal planning, weight-management discussions, or understanding the phrase how many calories does my body burn at rest. Still, BMR is not the same thing as everything you burn in a typical day. Walking, exercise, digestion, work activity, and day-to-day movement all sit on top of resting energy needs, so the estimate is a baseline rather than a personal rule.`
   ],
   steps: [

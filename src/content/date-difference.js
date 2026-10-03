@@ -1,7 +1,7 @@
 ﻿export default {
-  desc: "Find the number of days, weeks, work days and approximate months between two dates, with an exact calendar-day count.",
+  desc: "Date difference calculator: find the number of days, weeks and Monday-to-Friday work days between two dates, plus an approximate month count.",
   "intro": [
-    "The date difference calculator measures the distance between two calendar dates and reports the gap in Days, Weeks, Work days, and approximate months. It is useful for project planning, booking windows, lead times, countdowns, school terms, payroll checks, and any situation where you want a clean elapsed-date answer without manually counting a calendar.",
+    "A date difference calculator returns the number of days between two dates, and adds three other views of the same interval: whole weeks with the leftover days, the number of Monday to Friday days inside it, and an approximate month count. The main figure is the absolute gap between the two dates, Days = |end − start|, computed in UTC so leap days and month lengths are included automatically and swapping the two dates does not change the result. Weeks are shown as complete seven-day blocks plus the remainder, work days exclude Saturdays and Sundays only, and Approx. months divides the total by 30.4375.",
     "This tool works directly with dates, so leap years and month lengths are automatically included in the day count. That is often more reliable than mental month-and-day borrowing. Instead of trying to express the interval as a custom mix of months and days, the calculator first finds the exact total number of days, then derives the supporting summaries from that one consistent measure."
   ],
   "steps": [

@@ -1,7 +1,7 @@
 export default {
-  desc: "Right triangle calculator: enter the two legs, side a and side b, to get the hypotenuse, area, perimeter and the two acute angles.",
+  desc: "Right triangle calculator: enter the two legs, side a and side b, to get the hypotenuse, area, perimeter and both acute angles in degrees.",
   intro: [
-    "A right triangle calculator is a compact way to move from two side lengths to the measurements people usually care about next. In this calculator, you enter Side a and Side b, which are the two legs that meet at the right angle. The tool then computes the Hypotenuse c as the main result, along with Area, Perimeter, and the two acute angles. That makes it useful for classroom geometry, drafting, construction layout, screens and ramps, and any practical problem where a right triangle appears as a hidden shape inside a larger design.",
+    "A right triangle calculator takes the two legs that meet at the right angle, side a and side b, and returns the hypotenuse c, the area, the perimeter and both acute angles. The hypotenuse is c = √(a² + b²), the area is a × b / 2, and the perimeter is a + b + c. Angle A comes from the two-argument arctangent atan2(a, b) converted to degrees, and Angle B is 90 minus Angle A, so the two always sum to exactly 90°. Both legs run from 0.000001 to 1 billion, since a triangle side cannot be zero or negative.",
     "Right triangles are special because their geometry is tightly connected. Once the two legs are known, everything else can be derived directly. The Pythagorean theorem gives the hypotenuse, basic area geometry gives the area, and trigonometry gives the acute angles. A good calculator does those steps instantly and consistently, which is especially helpful when you want to check manual work or compare several designs quickly. This tool is built specifically for right triangles, so it focuses on the measurements that follow from that assumption."
   ],
   steps: [

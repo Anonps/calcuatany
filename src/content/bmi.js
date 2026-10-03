@@ -1,8 +1,8 @@
 export default {
   title: "BMI Calculator for Adults (kg/cm & lb/in)",
-  desc: "Calculate adult BMI from metric or US measurements, check the standard weight category, and see a healthy weight range for your height in one place.",
+  desc: "BMI calculator works out body mass index from metric or US height and weight, labels the adult category and shows the weight range for your height.",
   intro: [
-    `A BMI calculator estimates body mass index, which is a ratio of weight to height used as a quick screening measure for adult weight status. The formula in this calculator is exactly the one shown on the page: BMI equals kilograms divided by meters squared. If you choose metric units, the tool converts Height from centimeters to meters and uses Weight in kilograms. If you choose US units, it first converts Height from inches to meters and Weight from pounds to kilograms, then applies the same BMI formula.`,
+    `Body Mass Index is weight in kilograms divided by height in metres squared: BMI = kg / m². This calculator returns the BMI to one decimal place, the category it falls into, and the weight range for your height that corresponds to a BMI of 18.5 to 24.9. It applies four adult cut-offs: under 18.5 is labelled Underweight, 18.5 up to 25 Normal, 25 up to 30 Overweight, and 30 or above Obese. Enter metric or US units; with US units, height is multiplied by 0.0254 to turn inches into metres and weight by 0.45359237 to turn pounds into kilograms before the division.`,
     `People use BMI as a simple starting point because it is fast, standardized, and easy to compare over time. Clinicians, public health researchers, employers running wellness programs, and individuals tracking broad trends may all look at BMI. Still, BMI is only one indicator. It can be useful for screening, but it does not measure body fat directly, it does not describe fitness, and it should be interpreted together with other factors and with a qualified professional when health decisions are involved.`
   ],
   steps: [

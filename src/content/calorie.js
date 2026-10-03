@@ -1,8 +1,8 @@
 export default {
   title: "Calorie Calculator: How Many Calories Should I Eat",
-  desc: "Estimate maintenance calories, BMR, and practical gain or loss targets using your age, sex, height, weight, and usual activity level each day.",
+  desc: "Calorie calculator using the Mifflin–St Jeor equation: returns daily maintenance calories, BMR, and 500 kcal loss or gain targets from your inputs.",
   intro: [
-    `A calorie calculator estimates how much energy an adult may need in a day to maintain current body weight, then shows simple higher and lower reference targets. This tool uses the Mifflin–St Jeor equation exactly as implemented in the site code: BMR equals 10 times Weight plus 6.25 times Height minus 5 times Age plus a sex adjustment, where the adjustment is plus 5 for males and minus 161 for females. The calculator then multiplies BMR by the selected Activity factor to estimate maintenance calories.`,
+    `The calorie calculator returns an estimated daily maintenance intake in kilocalories. It runs in two steps: a basal metabolic rate, BMR = 10W + 6.25H − 5A + s, where W is weight in kilograms, H is height in centimetres, A is age in years and s is a sex constant of +5 for males or −161 for females. That BMR is multiplied by an activity factor — 1.2 sedentary, 1.375 light, 1.55 moderate or 1.725 very active. The result sits alongside the BMR itself, maintenance minus 500 kcal for a roughly 0.5 kg per week loss, and maintenance plus 500 kcal for a gain.`,
     `People use this estimate when setting a starting point for meal planning, training, or weight management discussions. It translates age, body size, sex, and activity into one practical number. It is still an estimate, not a prescription. Real calorie needs can differ because of body composition, medications, illness, adaptive changes, measurement error, or activity patterns that do not fit neatly into a single category. For medical or nutrition decisions, a qualified professional is the right source of advice.`
   ],
   steps: [

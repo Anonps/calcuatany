@@ -1,8 +1,8 @@
 export default {
   title: "Car Loan Payment Calculator",
-  desc: "Calculate a car payment from vehicle price, sales tax, down payment, trade-in value, rate, and term so you can estimate the amount financed.",
+  desc: "Car loan payment calculator: works out the monthly payment on a vehicle after sales tax, down payment and trade-in, with total interest and cost.",
   intro: [
-    `An auto loan calculator estimates the monthly payment on a vehicle purchase after you account for the transaction structure, not just the sticker price. This one starts with "Vehicle price", applies "Sales tax", then subtracts both "Down payment" and "Trade-in value" to reach the amount financed before calculating the loan payment.`,
+    `The monthly payment on a car loan is M = (P·(1+tax) − down − trade)·r / (1 − (1+r)^−n), where P is the agreed vehicle price before tax, tax is the sales tax rate, down is the down payment, trade is the trade-in value, r is the annual interest rate divided by 1,200, and n is the term in months. The amount financed is the taxed price less the down payment and trade-in; if that reaches zero or below the calculator reports that there is nothing to finance. It also returns total interest over the term, and total cost with the down payment and trade-in added back.`,
     `That setup is helpful because car buying decisions often mix cash, tax, trade equity, and financing into one negotiation. Seeing each piece in the open can help you separate the car you want from the loan you can comfortably carry, and it can reveal when a lower monthly payment is coming from a longer term rather than a better deal.`
   ],
   steps: [

@@ -1,8 +1,8 @@
 export default {
   title: "Compound Interest Calculator with Deposits",
-  desc: "Project savings growth with compound interest, monthly deposits, and flexible compounding so you can compare future-value scenarios clearly.",
+  desc: "Compound interest calculator: find the future value of an initial amount plus monthly deposits, with monthly, annual, quarterly or daily compounding.",
   intro: [
-    `A compound interest calculator shows how money can grow when earnings stay invested and regular deposits continue over time. On this page, you enter an initial amount, a monthly deposit, an annual rate, a number of years, and a compounding setting. The calculator then converts the annual rate and chosen compounding frequency into an effective monthly growth rate and simulates the balance month by month.`,
+    `The compound interest calculator returns the future value of a starting balance plus a fixed deposit added every month, compounded over the years you enter. The balance is A = P·(1+i)^(12t) + PMT·[((1+i)^(12t) − 1)/i], where P is the initial amount, PMT is the monthly deposit, t is the years invested and i is the effective monthly rate, i = (1 + r/k)^(k/12) − 1, derived from the annual rate r and the compounding frequency k: 12 for monthly, 1 for annual, 4 for quarterly or 365 for daily. The deposit is added after each month's growth, and the result is split into contributions and interest.`,
     `That detail matters because many savers contribute every month, not once a year. Seeing contributions and growth side by side helps students, households, and long-term savers understand how time, consistency, and return assumptions interact. It is especially useful when you want to answer practical questions such as whether saving more or starting earlier will move the goal faster.`
   ],
   steps: [

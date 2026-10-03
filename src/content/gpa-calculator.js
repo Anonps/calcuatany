@@ -1,8 +1,8 @@
 export default {
   title: `College GPA Calculator for 4.0 Scale Courses`,
-  desc: `Use this college GPA calculator to estimate semester and cumulative GPA on an unweighted 4.0 scale with plus/minus grades and prior credits.`,
+  desc: `GPA calculator: work out semester and cumulative GPA on an unweighted 4.0 scale from course letter grades and credits.`,
   intro: [
-    `A GPA calculator estimates grade point average from course grades and credits. This one uses a standard unweighted 4.0 scale with plus and minus grades, so it multiplies each entered grade value by the matching credits, adds the quality points, and divides by the total credits entered for the term. If you also enter a previous GPA and previous earned credits, it produces a quick cumulative estimate.`,
+    `A GPA calculator returns your semester GPA from up to six courses, and a cumulative GPA if you add your previous record. Semester GPA = Σ(grade points × credits) ÷ Σ credits, using the unweighted 4.0 scale the page lists: A is 4.0, A− 3.7, B+ 3.3, B 3.0, B− 2.7, C+ 2.3, C 2.0, C− 1.7, D+ 1.3, D 1.0 and F 0.0. Courses set to the none option are skipped, credits run from 0 to 10, and at least one must be non-zero or the calculator reports an error.`,
     `That makes it useful for college students checking a semester result and for anyone learning how to calculate GPA without doing the weighted average by hand. It is important to read the tool honestly, though. This is not a weighted high school GPA calculator. It does not add honors, AP, IB, or school-specific bonus points.`
   ],
   steps: [

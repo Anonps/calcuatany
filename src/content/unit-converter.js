@@ -1,7 +1,7 @@
 ﻿export default {
-  desc: "Convert length, weight, volume, speed, data size and temperature between metric and US customary units with accurate results.",
+  desc: "Unit converter for length, weight, volume, speed, data size and temperature, using fixed base-unit factors or the Kelvin scale, shown to 8 decimal places.",
   "intro": [
-    "The unit converter changes a value from one unit to another across several everyday measurement categories: length, weight, volume, speed, data, and temperature. It is useful for cooking, travel, study, product specs, shipping, science homework, and general problem solving whenever a number is correct but expressed in the wrong unit system.",
+    "The unit converter returns your value restated in another unit, across six categories: length, weight, volume, speed, data size and temperature. Five convert by one multiplication: result = value × (from factor ÷ to factor), where each factor is the size of that unit in the category's base — metres, kilograms, litres, metres per second and bytes respectively. Data units are decimal, so 1 KB is 1,000 B rather than 1,024. Temperature is the exception, routed through kelvin with 273.15 added for Celsius and the 32-degree offset applied for Fahrenheit. Results display to 8 decimal places.",
     "Most categories convert through a base-unit factor. In other words, the calculator maps the input unit to a standard base amount and then maps that amount into the target unit. Temperature is the main exception because Celsius, Fahrenheit, and Kelvin do not differ by multiplication alone. The converter handles those formulas separately while keeping the interface simple."
   ],
   "steps": [

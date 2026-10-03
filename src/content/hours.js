@@ -1,7 +1,7 @@
 ﻿export default {
-  desc: "Calculate hours worked for a single shift: subtract break minutes from the hours between your start and end time for timesheets.",
+  desc: "Hours worked calculator: total the hours between a start and end time, roll over past midnight and subtract break minutes.",
   "intro": [
-    "The hours worked calculator measures the elapsed time between a Start time and an End time, then subtracts an unpaid or off-the-clock break entered in minutes. It is useful for shift workers, freelancers, supervisors, students, and anyone who needs a fast check of daily work time before writing it into a timesheet or invoice.",
+    "An hours worked calculator returns the hours in one shift, breaks subtracted, in two formats: hours and minutes, and decimal hours. Both times are converted to minutes past midnight and subtracted, then the break is removed. If the end time is earlier than the start time, the calculator adds 1,440 minutes, treating the shift as crossing midnight into the next day. If the break is longer than the shift itself, it returns an error rather than a negative total. The break field accepts 0 to 1,440 minutes.",
     "Time arithmetic can be deceptively tricky when a shift crosses midnight or when breaks are recorded separately. This calculator handles both of those common issues. If the End time is earlier than the Start time, it assumes the shift rolled overnight into the next day. It then subtracts Break (minutes) and shows both a clock-style answer and decimal hours."
   ],
   "steps": [

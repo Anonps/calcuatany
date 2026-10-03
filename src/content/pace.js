@@ -1,7 +1,7 @@
 export default {
-  desc: "Running pace calculator: enter distance and time to get pace per km, pace per mile and speed in km/h for training and race planning.",
+  desc: "Pace calculator: divide your elapsed time by distance in km for pace per km, pace per mile and average speed in km/h, rounded to whole seconds.",
   intro: [
-    "A pace calculator turns distance and elapsed time into training numbers you can actually use. In this version, the key outputs are Pace per km, Pace per mile, and Speed. Runners, walkers, rowers on erg-style workouts, and coaches all use pace because raw finishing time does not tell the whole story. Pace lets you compare efforts across different route lengths, check whether a workout stayed easy or hard enough, and estimate what a goal time requires from one split to the next.",
+    "The pace calculator returns your average pace per kilometre, pace per mile, and average speed in km/h from a distance and a finishing time. Total time is assembled as t = H×3600 + M×60 + S, where H, M and S are the hours, minutes and seconds fields, then divided by the distance in kilometres: pace = t / d. Pace per mile is that figure multiplied by 1.609344, and speed is the same pair reversed, d / t × 3600. A total time of zero returns an error instead of a number, and each pace is displayed rounded to whole seconds.",
     "What makes pace useful is that it translates effort into a repeatable unit. If you know how fast one kilometer should feel, you can organize intervals, tempo runs, recovery jogs, and race strategy more clearly. This calculator is intentionally simple: it uses Distance plus Hours, Minutes, and Seconds, then expresses your result in ways people commonly read on watches and training plans. It is a math tool rather than a performance prediction model, so it helps most when you combine it with context such as terrain, weather, fatigue, and heart rate."
   ],
   steps: [

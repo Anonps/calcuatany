@@ -1,8 +1,8 @@
 export default {
   title: `Should I Refinance My Mortgage Calculator Guide`,
-  desc: `Use this mortgage refinance calculator to compare payments, estimate break-even months, and weigh closing costs against interest changes today.`,
+  desc: `Refinance calculator comparing your current mortgage payment with a new one, giving the break-even month and the lifetime change after closing costs.`,
   intro: [
-    `A mortgage refinance calculator compares the loan you have now with a possible replacement loan. This one uses your remaining balance, current rate, and years left, then compares them with a new rate, new term, and estimated closing costs. It shows monthly savings or increase, a refinance break-even estimate when payment savings exist, the interest cost of each forward-looking option, and a lifetime change figure that includes closing costs.`,
+    `The refinance break-even point is the number of months it takes for monthly savings on a new loan to cover its closing costs. The calculator works out two payments on the same balance, M = P·r / (1 − (1+r)^−n) where P is the current balance, r is the annual rate divided by 1,200 and n is the remaining months, using your current rate and years left for one and the new rate and term for the other. Break-even = closing costs ÷ monthly savings, rounded up to a whole month. Where the new payment is not lower, it reports no break-even at that payment.`,
     `That makes it useful for homeowners asking, should I refinance my mortgage, and for anyone who wants a quick refinance break-even calculator. But the output should be read carefully. Lower monthly payments can come from a lower rate, a longer term, or both. Resetting the term can ease cash flow while keeping you in debt longer.`
   ],
   steps: [

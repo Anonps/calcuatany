@@ -1,7 +1,7 @@
 ﻿export default {
-  desc: "Free scientific calculator with trigonometry, logarithms, powers, roots and constants. Works with keyboard or on-screen keypad input.",
+  desc: "Scientific calculator for sin, cos, tan, logs, roots, powers, percentages and constants, with a DEG or RAD angle mode toggle.",
   "intro": [
-    "The scientific calculator evaluates typed expressions and keypad input for common arithmetic, powers, roots, logarithms, percentages, and trigonometry. It is useful for students, engineers, technicians, finance learners, and anyone who needs more than a basic four-function calculator without opening a spreadsheet or a dedicated desktop app.",
+    "The scientific calculator evaluates a typed expression and returns its value, displayed to 10 decimal places. Before evaluation the expression is rewritten: π and e become constants, √ becomes sqrt, ^ becomes the ** operator, a number followed by % is divided by 100, and ln( and log( map to the natural and base-10 logarithms. Only twelve names are permitted in an expression — PI, e, sqrt, sin, cos, tan, asin, acos, atan, LN, LOG and abs — and anything else, along with a non-finite result, displays Error. The DEG and RAD toggle sets whether the trigonometric functions read and return angles in degrees or radians; degrees is the default.",
     "This version is intentionally compact, but it still supports everyday scientific work: sin, cos, tan, ln, log, sqrt, abs, pi, e, exponentiation with ^, and percentages with the percent sign. The DEG and RAD toggle changes how trigonometric functions interpret angles, and the expression parser follows normal operator precedence so you can enter realistic formulas instead of solving everything step by step."
   ],
   "steps": [

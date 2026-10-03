@@ -1,7 +1,7 @@
 ﻿export default {
-  desc: "Generate a strong random password in your browser and see its entropy. Nothing is sent to a server or stored by the site, and share links never contain it.",
+  desc: "Password generator: create a random password of 4 to 128 characters in your browser, with or without symbols, and see its entropy in bits.",
   "intro": [
-    "The password generator creates a random password in your browser using the Length setting and the Symbols option. It is useful when you want a fresh login password quickly without inventing one yourself, especially for new accounts, password resets, temporary credentials, or any situation where reuse would be risky.",
+    "A password generator returns a random password of the length you set, plus an entropy figure in bits. The password is built one character at a time from a fixed character set: 26 lowercase letters, 26 uppercase letters and 10 digits, giving 62 characters, or 81 when Symbols is set to Include, which adds 19 punctuation characters. Each character is chosen with the browser crypto random generator, so generation happens on your own device. Entropy is reported as length × log2(character set size), which is about 101 bits for a 16-character password with symbols and 95 bits without.",
     "A strong password is not just about mixed characters. What matters most is unpredictability, and one useful way to describe that is entropy. This calculator estimates entropy as length multiplied by log2 of the character set size. It also generates the password locally in the browser, which means the password is created on your device and is not sent anywhere by the page during generation."
   ],
   "steps": [
