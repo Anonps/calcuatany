@@ -25,7 +25,7 @@ const CATS=[
  {id:'math',n:['Math'],i:'📐'},{id:'other',n:['Date, Time & Other'],i:'🧰'}];
 const num=(id,en,d,u,min,max,step)=>({id,t:'number',l:[en],d,u,min,max,step:step||'any'});
 const sel=(id,en,o,d)=>({id,t:'select',l:[en],o,d:d??o[0][0]});
-const dat=(id,en,d)=>({id,t:'date',l:[en],d});
+const dat=(id,en,d,off)=>({id,t:'date',l:[en],d,off});
 const txt=(id,en,d)=>({id,t:'text',l:[en],d});
 const f2=n=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
 const f0=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:0}):'—';
@@ -50,7 +50,7 @@ const CONV={
  speed:{n:['Speed'],u:{ms:['m/s',1],kmh:['km/h',.2777777778],mph:['mph',.44704],kn:['Knot',.5144444444]}},
  data:{n:['Data size'],u:{B:['Byte',1],KB:['Kilobyte',1e3],MB:['Megabyte',1e6],GB:['Gigabyte',1e9],TB:['Terabyte',1e12]}},
  temp:{n:['Temperature'],u:{C:['Celsius'],F:['Fahrenheit'],K:['Kelvin']}}};
-const convOpts=c=>Object.entries(CONV[c].u).map(([k,v])=>[k,v[0],v[1]]);
+const convOpts=c=>Object.entries(CONV[c]?.u ?? {}).map(([k,v])=>[k,v[0],v[1]]);
 const GR=[['4','A (4.0)'],['3.7','A- (3.7)'],['3.3','B+ (3.3)'],['3','B (3.0)'],['2.7','B- (2.7)'],['2.3','C+ (2.3)'],['2','C (2.0)'],['1.7','C- (1.7)'],['1.3','D+ (1.3)'],['1','D (1.0)'],['0','F (0.0)'],['x','— none —']];
 const CALCS=[
 {id:'mortgage',c:'financial',i:'🏠',pop:1,n:['Mortgage Calculator'],d:['Estimate your monthly mortgage payment including taxes and insurance.'],f:'M = P·r / (1 − (1+r)^−n)',
@@ -106,11 +106,11 @@ const CALCS=[
  run(v){const x=Math.max(0,v.h/2.54-60),m=v.s==='m';const r=[m?50+2.3*x:45.5+2.3*x,m?52+1.9*x:49+1.7*x,m?56.2+1.41*x:53.1+1.36*x,m?48+2.7*x:45.4+2.2*x];
   return{main:[['Devine'],fN(r[0],1)+' kg'],rows:[R('Robinson',fN(r[1],1)+' kg'),R('Miller',fN(r[2],1)+' kg'),R('Hamwi',fN(r[3],1)+' kg')]}}},
 {id:'due-date',c:'health',i:'🤰',n:['Pregnancy Due Date Calculator'],d:['Estimate a due date from your last menstrual period.'],f:'Due date = LMP + 280 days',
- fields:[dat('lmp','First day of last period',iso(new Date(Date.now()-70*864e5)))],
+ fields:[dat('lmp','First day of last period',iso(new Date(Date.now()-70*864e5)),-70)],
  run(v){const l=D(v.lmp),due=new Date(l.getTime()+280*864e5),d=Math.floor((Date.now()-l.getTime())/864e5);return{main:[['Estimated due date'],iso(due)],rows:[R(['Current progress'],d>=0?`${Math.floor(d/7)}w ${d%7}d`:'—'),R(['Trimester 2 starts'],iso(new Date(l.getTime()+91*864e5)))]}}},
 {id:'pace',c:'health',i:'🏃',n:['Pace Calculator'],d:['Running pace and speed from distance and time.'],f:'Pace = time / distance',
  fields:[num('d','Distance',10,'km',.01,1000),num('h','Hours',0,'',0,99,1),num('m','Minutes',50,'',0,59,1),num('s','Seconds',0,'',0,59,1)],
- run(v){const t=v.h*3600+v.m*60+v.s;if(t<=0)return{error:['Enter a time']};const p=t/v.d,mm=x=>`${Math.floor(x/60)}:${String(Math.round(x%60)).padStart(2,'0')}`;return{main:[['Pace per km'],mm(p)],rows:[R(['Pace per mile'],mm(p*1.609344)),R(['Speed'],fN(v.d/t*3600,2)+' km/h')]}}},
+ run(v){const t=v.h*3600+v.m*60+v.s;if(t<=0)return{error:['Enter a time']};const p=t/v.d,mm=x=>{const r=Math.round(x);return `${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`};return{main:[['Pace per km'],mm(p)],rows:[R(['Pace per mile'],mm(p*1.609344)),R(['Speed'],fN(v.d/t*3600,2)+' km/h')]}}},
 {id:'percentage',c:'math',i:'％',pop:1,n:['Percentage Calculator'],d:['Three common percentage problems solved at once.'],f:'X% of Y = X/100 × Y',
  fields:[num('x','X',15,'',-1e12,1e12),num('y','Y',200,'',-1e12,1e12)],
  run(v){return{main:[[`${fN(v.x)}% of ${fN(v.y)}`],fN(v.x/100*v.y)],rows:[R([`${fN(v.x)} is what % of ${fN(v.y)}`],v.y?fN(v.x/v.y*100,4)+'%':'—'),R([`Change from ${fN(v.x)} to ${fN(v.y)}`],v.x?fN((v.y-v.x)/Math.abs(v.x)*100,4)+'%':'—')]}}},
@@ -122,7 +122,7 @@ const CALCS=[
 {id:'statistics',c:'math',i:'📊',n:['Average & Standard Deviation'],d:['Mean, median, mode and spread for a list of numbers.'],f:'σ = √(Σ(x − μ)² / N)',
  fields:[txt('list','Numbers (comma or space separated)','4, 8, 15, 16, 23, 42')],
  run(v){const a=v.list.split(/[\s,;]+/).filter(Boolean).map(Number);if(!a.length||a.some(x=>!Number.isFinite(x)))return{error:T('invalid')?[UI.invalid[0],UI.invalid[1]]:0};
-  const n=a.length,s=a.reduce((p,c)=>p+c,0),m=s/n,srt=[...a].sort((x,y)=>x-y),med=n%2?srt[(n-1)/2]:(srt[n/2-1]+srt[n/2])/2,ss=a.reduce((p,c)=>p+(c-m)**2,0),cnt={};a.forEach(x=>cnt[x]=(cnt[x]||0)+1);const mx=Math.max(...Object.values(cnt)),mode=mx>1?Object.keys(cnt).filter(k=>cnt[k]===mx).join(', '):'—';
+  const n=a.length,s=a.reduce((p,c)=>p+c,0),m=s/n,srt=[...a].sort((x,y)=>x-y),med=n%2?srt[(n-1)/2]:(srt[n/2-1]+srt[n/2])/2,ss=a.reduce((p,c)=>p+(c-m)**2,0),cnt={};a.forEach(x=>cnt[x]=(cnt[x]||0)+1);const mx=Object.values(cnt).reduce((p,c)=>c>p?c:p,0),mode=mx>1?Object.keys(cnt).filter(k=>cnt[k]===mx).join(', '):'—';
   return{main:[['Mean'],fN(m)],rows:[R(['Median'],fN(med)),R(['Mode'],mode),R(['Count'],n),R(['Sum'],fN(s)),R(['Std dev (population)'],fN(Math.sqrt(ss/n))),R(['Std dev (sample)'],n>1?fN(Math.sqrt(ss/(n-1))):'—'),R(['Min / Max'],`${fN(srt[0])} / ${fN(srt[n-1])}`)]}}},
 {id:'triangle',c:'math',i:'△',n:['Right Triangle Calculator'],d:['Hypotenuse, area and angles from the two legs.'],f:'c = √(a² + b²)',
  fields:[num('a','Side a',3,'',.000001,1e9),num('b','Side b',4,'',.000001,1e9)],
@@ -132,17 +132,17 @@ const CALCS=[
  run(v){if(v.max<v.min)return{error:['Max must be ≥ min']};const span=Math.floor(v.max)-Math.ceil(v.min)+1,out=[],b=new Uint32Array(1);for(let i=0;i<v.n;i++){crypto.getRandomValues(b);out.push(Math.ceil(v.min)+Math.floor(b[0]/4294967296*span))}return{main:[['Numbers'],out.join(', ')]}}},
 {id:'scientific',c:'math',i:'🔬',pop:1,n:['Scientific Calculator'],d:['Full-featured scientific calculator with keyboard input.'],f:'sin, cos, tan, log, ln, √, ^, π, e',sci:1,fields:[]},
 {id:'age',c:'other',i:'🎂',pop:1,n:['Age Calculator'],d:['Exact age in years, months and days.'],f:'Age = today − birth date',
- fields:[dat('b','Date of birth','1995-06-15'),dat('t','Age at date',today())],
+ fields:[dat('b','Date of birth','1995-06-15'),dat('t','Age at date',today(),0)],
  run(v){const b=D(v.b),t=D(v.t);if(t<b)return{error:['Date must be after birth']};let y=t.getUTCFullYear()-b.getUTCFullYear(),m=t.getUTCMonth()-b.getUTCMonth(),d=t.getUTCDate()-b.getUTCDate();
   if(d<0){m--;d+=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),0)).getUTCDate()}if(m<0){y--;m+=12}
   let nb=new Date(Date.UTC(t.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate()));if(nb<=t)nb=new Date(Date.UTC(t.getUTCFullYear()+1,b.getUTCMonth(),b.getUTCDate()));
   return{main:[['Age'],`${y} years ${m} months ${d} days`],rows:[R(['Total days'],f0((t-b)/864e5)),R(['Total weeks'],f0((t-b)/6048e5)),R(['Next birthday in'],f0((nb-t)/864e5)+(' days'))]}}},
 {id:'date-difference',c:'other',i:'📅',n:['Date Difference Calculator'],d:['Days, weeks and workdays between two dates.'],f:'Days = |end − start|',
- fields:[dat('s','Start date',today()),dat('e','End date',iso(new Date(Date.now()+90*864e5)))],
+ fields:[dat('s','Start date',today(),0),dat('e','End date',iso(new Date(Date.now()+90*864e5)),90)],
  run(v){let a=D(v.s),b=D(v.e);if(b<a)[a,b]=[b,a];const days=Math.round((b-a)/864e5);let wd=0;for(let i=0;i<days;i++){const w=new Date(a.getTime()+i*864e5).getUTCDay();if(w&&w!==6)wd++}
   return{main:[['Days'],f0(days)],rows:[R(['Weeks'],`${Math.floor(days/7)} + ${days%7}`),R(['Work days (Mon–Fri)'],f0(wd)),R(['Approx. months'],fN(days/30.4375,1))]}}},
 {id:'add-days',c:'other',i:'➕',n:['Date Add / Subtract'],d:['Add or subtract days from a date.'],f:'Result = date ± days',
- fields:[dat('s','Start date',today()),num('n','Days (negative to subtract)',30,'',-100000,100000,1)],
+ fields:[dat('s','Start date',today(),0),num('n','Days (negative to subtract)',30,'',-100000,100000,1)],
  run(v){const r=new Date(D(v.s).getTime()+v.n*864e5);return{main:[['Resulting date'],iso(r)],rows:[R(['Weekday'],r.toLocaleDateString('en',{weekday:'long',timeZone:'UTC'}))]}}},
 {id:'hours',c:'other',i:'⏱️',n:['Hours Worked Calculator'],d:['Total hours between start and end time, minus breaks.'],f:'Hours = end − start − break',
  fields:[{id:'s',t:'time',l:['Start time'],d:'09:00'},{id:'e',t:'time',l:['End time'],d:'17:30'},num('br','Break (minutes)',30,'',0,1440,1)],

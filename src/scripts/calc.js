@@ -67,9 +67,11 @@ function tool() {
     if (!c.conv) return;
     const cat = $('[data-k=cat]', form).value;
     if (curCat === cat) return;
+    const first = curCat === null || curCat === undefined;
     curCat = cat;
     const o = convOpts(cat);
-    ['from', 'to'].forEach((k, j) => { const s = $(`[data-k=${k}]`, form); s.replaceChildren(...o.map(x => el('option', { value: x[0] }, x[1]))); s.value = o[Math.min(j, o.length - 1)][0]; });
+    if (!Array.isArray(o) || !o.length) return;
+    ['from', 'to'].forEach((k, j) => { const s = $(`[data-k=${k}]`, form), keep = first && s.value; s.replaceChildren(...o.map(x => el('option', { value: x[0] }, x[1]))); s.value = keep && o.some(x => x[0] === keep) ? keep : o[Math.min(j, o.length - 1)][0]; });
   };
   const upd = () => {
     sync();
@@ -90,6 +92,7 @@ function tool() {
     hist.append(el('b', {}, 'Recent results'), el('ul', {}, h.map(x => el('li', {}, el('span', {}, new Date(x.ts).toLocaleString('en')), el('b', {}, x.r)))),
       el('button', { class: 'btn sm', type: 'button', style: 'margin-top:.6rem', onclick: () => { LS.set('hist', LS.get('hist', []).filter(x => x.id !== id)); drawHist(); } }, 'Clear'));
   };
+  fields.forEach(({ i }) => { if (i.dataset.off) { const d = new Date(Date.now() + Number(i.dataset.off) * 864e5); i.value = d.toISOString().slice(0, 10); } });
   const defaults = {}; fields.forEach(({ i, id: k }) => defaults[k] = i.value);
   fields.forEach(({ i, id: k }) => { if (params.has(k)) i.value = params.get(k); i.addEventListener('input', upd); });
   sync(); fields.forEach(({ i, id: k }) => { if (params.has(k)) i.value = params.get(k); });

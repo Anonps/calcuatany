@@ -5,7 +5,7 @@ export const convFields = () => [
   sel('from', 'From', convOpts('length')),
   sel('to', 'To', convOpts('length'), 'ft')];
 export function convRun(v) {
-  const U = CONV[v.cat].u;
+  const U = CONV[v.cat]?.u ?? {};
   if (!U[v.from] || !U[v.to]) return { error: 'Pick units' };
   let r;
   if (v.cat === 'temp') {

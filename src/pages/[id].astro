@@ -50,7 +50,7 @@ const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'Web
                   <div class="in">
                     {f.t === 'select'
                       ? <select id={`f-${f.id}`} data-k={f.id}>{f.o.map(o => <option value={o[0]} selected={String(o[0]) === String(f.d)}>{o[1]}</option>)}</select>
-                      : <input id={`f-${f.id}`} data-k={f.id} type={f.t === 'number' ? 'text' : f.t} inputmode={f.t === 'number' ? 'decimal' : undefined} enterkeyhint="done" autocomplete="off" spellcheck="false" value={f.d} aria-describedby={`e-${f.id}`} />}
+                      : <input id={`f-${f.id}`} data-k={f.id} data-off={f.off != null ? String(f.off) : undefined} type={f.t === 'number' ? 'text' : f.t} inputmode={f.t === 'number' ? 'decimal' : undefined} enterkeyhint="done" autocomplete="off" spellcheck="false" value={f.d} aria-describedby={`e-${f.id}`} />}
                     {f.u ? <span class="u">{unit(f.u)}</span> : null}
                   </div>
                   <div class="msg" id={`e-${f.id}`} role="alert"></div>

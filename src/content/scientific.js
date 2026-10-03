@@ -9,7 +9,7 @@
     "Choose the angle mode with the DEG or RAD button before evaluating trigonometric functions. In DEG mode, sin(30) means sine of 30 degrees. In RAD mode, sin(30) means sine of 30 radians.",
     "Use parentheses when you want to control grouping. The calculator otherwise follows standard precedence, so powers happen before multiplication and division, which happen before addition and subtraction.",
     "Press = to evaluate, or just keep typing because the result updates as valid input is entered. Use C to clear the whole expression and ⌫ to remove the last character.",
-    "If you want to reuse a formula later, use Share to copy a link to the page. Reset is not shown on this calculator, so clearing is done with C inside the keypad."
+    "If you want to reuse a formula later, bookmark the page. This calculator has no Share or Reset buttons, so clear the display with C on the keypad."
   ],
   "example": {
     "title": "Example: mixing trig and powers",

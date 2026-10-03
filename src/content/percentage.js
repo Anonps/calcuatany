@@ -64,7 +64,9 @@ export default {
       a: "This calculator does not use a separate average-based percentage difference formula. Instead, it gives you two nearby views: X is what percent of Y and Change from X to Y. If you want to compare one number as a share of the other, use the first row. If you want relative increase or decrease from a starting number, use the change row."
     }
   ],
-  sources: [],
+  sources: [
+    { name: `Math is Fun`, url: `https://www.mathsisfun.com/percentage.html` }
+  ],
   reviewed: "2026-10-02",
   topic: "general",
 };

@@ -55,7 +55,9 @@ export default {
       a: "The calculator rounds the final display for readability. If you keep more decimal places during manual work, you may see a tiny difference before rounding."
     }
   ],
-  sources: [],
+  sources: [
+    { name: `Math is Fun`, url: `https://www.mathsisfun.com/geometry/triangle.html` }
+  ],
   reviewed: "2026-10-02",
   topic: "general",
 };

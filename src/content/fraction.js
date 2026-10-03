@@ -55,7 +55,9 @@ export default {
       a: "A denominator tells you how many equal parts make one whole. Zero parts cannot define a valid fraction, so the operation would be mathematically undefined."
     }
   ],
-  sources: [],
+  sources: [
+    { name: `Math is Fun`, url: `https://www.mathsisfun.com/fractions.html` }
+  ],
   reviewed: "2026-10-02",
   topic: "general",
 };

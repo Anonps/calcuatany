@@ -55,7 +55,10 @@ export default {
       a: "No. It reports the arithmetic result only. A good pace depends on your age, training history, workout goal, terrain, weather, and how the effort felt."
     }
   ],
-  sources: [],
+  sources: [
+    { name: `World Athletics`, url: `https://worldathletics.org/` },
+    { name: `Centers for Disease Control and Prevention: Physical Activity`, url: `https://www.cdc.gov/physical-activity-basics/` }
+  ],
   reviewed: "2026-10-02",
   topic: "health",
 };
