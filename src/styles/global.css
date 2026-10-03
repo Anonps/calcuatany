@@ -65,7 +65,7 @@ h1.t{margin:.1rem 0 .3rem;font-size:clamp(1.6rem,1.2rem + 1.8vw,2.3rem);letter-s
 .in .u{padding:0 .8rem;color:var(--muted);font-size:.85rem;background:var(--surface2);align-self:stretch;display:grid;place-items:center}
 .f.err .in{border-color:var(--danger)}.msg{color:var(--danger);font-size:.8rem;min-height:1.1em;margin-top:.2rem}
 .actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem}
-.result{margin-top:1.4rem;border-radius:20px;padding:1.3rem;color:var(--primary-contrast);background:linear-gradient(135deg,var(--primary),color-mix(in srgb,var(--primary) 45%,var(--primary2)));transition:opacity .2s}
+.result{margin-top:1.4rem;border-radius:20px;padding:1.3rem;color:var(--primary-contrast);background:linear-gradient(135deg,var(--primary),color-mix(in srgb,var(--primary) 72%,var(--primary2)));transition:opacity .2s}
 .result small{opacity:.85}.result .big{font-size:clamp(1.8rem,1.2rem + 2.5vw,2.8rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;overflow-wrap:anywhere}
 .rows{margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.6rem}
 .rows div{background:rgba(255,255,255,.14);border-radius:12px;padding:.6rem .8rem}
@@ -151,6 +151,12 @@ footer a{margin-inline-end:1rem}
 
 @media print{
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* Force the light palette whatever theme the reader is in. Resetting the custom
+   properties fixes every themed element at once, including ones no print rule
+   below names - previously a dark-mode reader got a dark page canvas and a dark
+   amortisation box with black text on it. */
+:root,[data-theme=dark]{--bg:#fff;--surface:#fff;--surface2:#f3f3f3;--text:#000;--muted:#444;--primary:#0b3d6e;--primary2:#0b3d6e;--primary-contrast:#000;--border:#ccc;--shadow:none}
+html{background:#fff!important}
 .titlebar{text-align:center}.titlebar h1{width:100%;text-align:center;color:#0b3d6e!important;font-size:1.7rem}
 .layout{display:block!important}.colmain{max-width:760px;margin:0 auto}
 .panel{display:grid!important;grid-template-columns:1fr 1fr;gap:1rem 1.6rem;border:0!important;padding:0!important}
@@ -158,7 +164,7 @@ footer a{margin-inline-end:1rem}
 .panel .form{grid-column:1;grid-row:1/span 2;background:#f3f3f3;border:1px solid #ccc;padding:.6rem;display:block}
 .panel .form .f{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:.25rem 0}
 .panel .form label{font-size:.9rem}.panel .form .in{display:flex;align-items:center;gap:.2rem}
-.panel .form input,.panel .form select{width:7rem;min-height:0;padding:.15rem .3rem;border:1px solid #2f5f8f;border-radius:3px;font-size:.9rem;background:#fff;color:#000}
+.panel .form input,.panel .form select{flex:0 0 7rem;width:7rem;min-width:7rem;min-height:0;padding:.15rem .3rem;border:1px solid #2f5f8f;border-radius:3px;font-size:.9rem;background:#fff;color:#000;text-align:right}
 .panel .form .msg{display:none}
 .result{grid-column:2;grid-row:1;background:#fff!important;padding:0!important;color:#000!important}
 .result>small{display:inline-block;background:#4b8a24;color:#fff!important;font-size:1.3rem;padding:.35rem .3rem .35rem .8rem;margin:0}
@@ -170,7 +176,7 @@ footer a{margin-inline-end:1rem}
 .chart{max-width:none}.chart figcaption{text-align:center;font-size:1.05rem}
 .chart:not(.wide){grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:center}
 .chart.wide{grid-column:2;grid-row:3;color:#000}
-.panel details{grid-column:1;grid-row:3;color:#000}
+.panel details{grid-column:1;grid-row:3;color:#000;background:#fff!important}
 .panel details>summary{display:none}
 .panel details::before{content:"Amortization schedule";display:block;text-align:center;font-weight:700;font-size:1.1rem;color:#0b3d6e;margin-bottom:.4rem}
 .panel details table{width:100%;border-collapse:collapse;font-size:.8rem}
