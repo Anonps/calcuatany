@@ -63,12 +63,12 @@ const CALCS=[
 {id:'auto-loan',c:'financial',i:'🚗',n:['Auto Loan Calculator'],d:['Work out monthly car payments after down payment, trade-in and tax.'],f:'M = (P·(1+tax) − down − trade)·r / (1 − (1+r)^−n)',
  fields:[num('price','Vehicle price',30000,'$',1,1e8),num('down','Down payment',3000,'$',0,1e8),num('trade','Trade-in value',0,'$',0,1e8),num('tax','Sales tax',7,'%',0,30),num('rate','Interest rate',6,'%',0,60),num('months','Term',60,['months'],1,120,1)],
  run(v){const P=v.price*(1+v.tax/100)-v.down-v.trade;if(P<=0)return{error:['Nothing to finance']};const m=pmt(P,v.rate,v.months);return{main:[['Monthly payment'],'$'+f2(m)],rows:[R(['Amount financed'],'$'+f2(P)),R(['Total interest'],'$'+f2(m*v.months-P)),R(['Total cost'],'$'+f2(m*v.months+v.down+v.trade))],table:amort(P,v.rate,v.months),chart:loanChart(P,v.rate,v.months)}}},
-{id:'compound-interest',c:'financial',i:'📈',pop:1,n:['Compound Interest Calculator'],d:['See how savings grow with compounding and regular deposits.'],f:'A = P(1+r/k)^(kt) + PMT·[((1+r/k)^(kt) − 1)/(r/k)]',
+{id:'compound-interest',c:'financial',i:'📈',pop:1,n:['Compound Interest Calculator'],d:['See how savings grow with compounding and regular deposits.'],f:'A = P·(1+i)^(12t) + PMT·[((1+i)^(12t) − 1)/i]  (i = (1 + r/k)^(k/12) − 1, the monthly rate; PMT is added every month)',
  fields:[num('p','Initial amount',10000,'$',0,1e10),num('pmt','Monthly deposit',200,'$',0,1e8),num('rate','Annual rate',7,'%',0,100),num('years','Years',20,['yrs'],1,100,1),sel('k','Compounding',[[12,'Monthly'],[1,'Annually'],[4,'Quarterly'],[365,'Daily']])],
  run(v){const rows=[];let b=v.p,dep=v.p;const k=+v.k,mr=Math.pow(1+v.rate/100/k,k/12)-1;
   for(let y=1;y<=v.years;y++){for(let m=0;m<12;m++){b=b*(1+mr)+v.pmt}dep+=v.pmt*12;rows.push([y,f2(dep),f2(b-dep),f2(b)])}
   return{main:[['Future value'],'$'+f2(b)],rows:[R(T('contrib'),'$'+f2(dep)),R(T('interest'),'$'+f2(b-dep))],table:{head:[T('year'),T('contrib'),T('interest'),T('balance')],rows},chart:{donut:[['Contributions',dep,'#2f7de1'],['Interest earned',b-dep,'#7fb800']],line:{xl:'Year',series:[['Balance','#2f7de1',[v.p,...rows.map(r=>+r[3].replace(/,/g,''))]],['Contributions','#b00020',[v.p,...rows.map(r=>+r[1].replace(/,/g,''))]]]}}}}},
-{id:'retirement',c:'financial',i:'🌴',n:['Retirement Calculator'],d:['Project your savings balance at retirement age.'],f:'FV = S(1+r)^t + PMT·12·((1+r)^t − 1)/r',
+{id:'retirement',c:'financial',i:'🌴',n:['Retirement Calculator'],d:['Project your savings balance at retirement age.'],f:'FV = S(1+i)^N + PMT·[((1+i)^N − 1)/i]  (i = (1 + r/100)^(1/12) − 1 monthly rate, N = 12 × years)',
  fields:[num('age','Current age',30,'',16,90,1),num('ret','Retirement age',65,'',17,100,1),num('sav','Current savings',25000,'$',0,1e10),num('pmt','Monthly contribution',500,'$',0,1e8),num('rate','Expected return',6,'%',0,30)],
  run(v){const y=v.ret-v.age;if(y<=0)return{error:['Retirement age must exceed current age']};let b=v.sav;const mr=Math.pow(1+v.rate/100,1/12)-1;for(let i=0;i<y*12;i++)b=b*(1+mr)+v.pmt;
   return{main:[['Savings at retirement'],'$'+f2(b)],rows:[R(['Years to go'],y),R(T('contrib'),'$'+f2(v.sav+v.pmt*12*y)),R(['Growth'],'$'+f2(b-v.sav-v.pmt*12*y))],chart:{donut:[['Contributions',v.sav+v.pmt*12*y,'#2f7de1'],['Growth',b-v.sav-v.pmt*12*y,'#7fb800']]}}}},
@@ -103,7 +103,7 @@ const CALCS=[
   if(!Number.isFinite(bf))return{error:['Check measurements']};return{main:[['Body fat'],fN(bf,1)+'%']}}},
 {id:'ideal-weight',c:'health',i:'🎯',n:['Ideal Weight Calculator'],d:['Ideal body weight by four common formulas.'],f:'Devine: 50 + 2.3 × (inches over 60)',
  fields:[sel('s','Sex',[['m','Male'],['f','Female']]),num('h','Height',175,'cm',120,250)],
- run(v){const x=Math.max(0,v.h/2.54-60),m=v.s==='m';const r=[m?50+2.3*x:45.5+2.3*x,m?52+1.9*x:49+1.7*x,m?56.2+1.41*x:53.1+1.36*x,m?48+2.7*x:45.4+2.2*x];
+ run(v){const x=Math.max(0,v.h/2.54-60),m=v.s==='m';const r=[m?50+2.3*x:45.5+2.3*x,m?52+1.9*x:49+1.7*x,m?56.2+1.41*x:53.1+1.36*x,m?48+2.7*x:45.5+2.2*x];
   return{main:[['Devine'],fN(r[0],1)+' kg'],rows:[R('Robinson',fN(r[1],1)+' kg'),R('Miller',fN(r[2],1)+' kg'),R('Hamwi',fN(r[3],1)+' kg')]}}},
 {id:'due-date',c:'health',i:'🤰',n:['Pregnancy Due Date Calculator'],d:['Estimate a due date from your last menstrual period.'],f:'Due date = LMP + 280 days',
  fields:[dat('lmp','First day of last period',iso(new Date(Date.now()-70*864e5)),-70)],
@@ -118,7 +118,7 @@ const CALCS=[
  fields:[num('a','Numerator 1',1,'',-1e6,1e6,1),num('b','Denominator 1',2,'',-1e6,1e6,1),sel('op','Operation',[['+','Add'],['-','Subtract'],['*','Multiply'],['/','Divide']]),num('c','Numerator 2',1,'',-1e6,1e6,1),num('d','Denominator 2',3,'',-1e6,1e6,1)],
  run(v){if(!v.b||!v.d)return{error:['Denominator cannot be zero']};let n,d;
   if(v.op==='+'){n=v.a*v.d+v.c*v.b;d=v.b*v.d}else if(v.op==='-'){n=v.a*v.d-v.c*v.b;d=v.b*v.d}else if(v.op==='*'){n=v.a*v.c;d=v.b*v.d}else{if(!v.c)return{error:['Cannot divide by zero']};n=v.a*v.d;d=v.b*v.c}
-  const g=frac(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d}return{main:[['Result'],d===1?String(n):`${n}/${d}`],rows:[R(['Decimal'],fN(n/d,6)),R(['Mixed number'],d===1?String(n):`${n<0?'-':''}${Math.trunc(Math.abs(n)/d)||''} ${Math.abs(n)%d}/${d}`.trim())]}}},
+  const g=frac(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d}const w=Math.trunc(Math.abs(n)/d);return{main:[['Result'],d===1?String(n):`${n}/${d}`],rows:[R(['Decimal'],fN(n/d,6)),R(['Mixed number'],d===1?String(n):`${n<0?'-':''}${w?w+' ':''}${Math.abs(n)%d}/${d}`)]}}},
 {id:'statistics',c:'math',i:'📊',n:['Average & Standard Deviation'],d:['Mean, median, mode and spread for a list of numbers.'],f:'σ = √(Σ(x − μ)² / N)',
  fields:[txt('list','Numbers (comma or space separated)','4, 8, 15, 16, 23, 42')],
  run(v){const a=v.list.split(/[\s,;]+/).filter(Boolean).map(Number);if(!a.length||a.some(x=>!Number.isFinite(x)))return{error:T('invalid')?[UI.invalid[0],UI.invalid[1]]:0};

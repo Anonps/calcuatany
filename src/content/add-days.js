@@ -1,5 +1,5 @@
 ﻿export default {
-  desc: "Add or subtract days, weeks, months or years from any date. Find the exact calendar date and weekday for deadlines, due dates and planning.",
+  desc: "Add days to a date or subtract days from a date to get the resulting calendar date and weekday, for deadlines, countdowns and planning.",
   "intro": [
     "The add-days calculator shifts a calendar date forward or backward by a whole number of days and returns the resulting date and weekday. It is handy for delivery estimates, renewal checks, countdown planning, reminders, travel, subscription timing, and any routine schedule problem where you know the start date and the number of days to move.",
     "This tool uses UTC-based date math, which avoids daylight-saving quirks that can affect date calculations done with local times. Because it operates on dates rather than clock times, it is especially useful when you want a clean answer such as what date is 30 days after a contract starts or what date was 10 days before a filing deadline."

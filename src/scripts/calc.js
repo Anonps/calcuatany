@@ -33,6 +33,8 @@ function lineChart(d) {
   return el('figure', { class: 'chart wide' }, el('figcaption', {}, d.xl ? 'Over time (' + d.xl.toLowerCase() + 's)' : ''), svg, legend(d.series.map(s => [s[0], s[1]])));
 }
 const L = x => (Array.isArray(x) ? x[0] : x);
+const commaNum = v => /^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(v) ? v.replace(/,/g, '') : v.replace(',', '.');
+const isoLocal = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1800); };
 
@@ -46,6 +48,8 @@ function tool() {
   if (c.conv) { meta.val = { t: 'number', min: -1e15, max: 1e15 }; }
   const params = new URLSearchParams(location.search);
   let last = null, curCat = null;
+  const priv = id === 'password';
+  if (priv) LS.set('hist', LS.get('hist', []).filter(x => x.id !== id));
 
   const read = () => {
     const v = {}; let ok = true;
@@ -53,7 +57,7 @@ function tool() {
       const f = meta[k] || { t: i.tagName === 'SELECT' ? 'select' : i.type };
       let val = i.value, msg = '';
       if (f.t === 'number') {
-        const n = Number(/^\s*-?\d{1,3}(,\d{3})+(\.\d+)?\s*$/.test(val) ? val.replace(/,/g, '') : val.trim().replace(',', '.'));
+        const n = Number(commaNum(val.trim()));
         if (val.trim() === '' || !Number.isFinite(n)) msg = T('invalid');
         else if ((f.min != null && n < f.min) || (f.max != null && n > f.max)) msg = T('range');
         val = n;
@@ -92,15 +96,15 @@ function tool() {
     hist.append(el('b', {}, 'Recent results'), el('ul', {}, h.map(x => el('li', {}, el('span', {}, new Date(x.ts).toLocaleString('en')), el('b', {}, x.r)))),
       el('button', { class: 'btn sm', type: 'button', style: 'margin-top:.6rem', onclick: () => { LS.set('hist', LS.get('hist', []).filter(x => x.id !== id)); drawHist(); } }, 'Clear'));
   };
-  fields.forEach(({ i }) => { if (i.dataset.off) { const d = new Date(Date.now() + Number(i.dataset.off) * 864e5); i.value = d.toISOString().slice(0, 10); } });
+  fields.forEach(({ i }) => { if (i.dataset.off) { const t = new Date(); i.value = isoLocal(new Date(t.getFullYear(), t.getMonth(), t.getDate() + Number(i.dataset.off))); } });
   const defaults = {}; fields.forEach(({ i, id: k }) => defaults[k] = i.value);
   fields.forEach(({ i, id: k }) => { if (params.has(k)) i.value = params.get(k); i.addEventListener('input', upd); });
   sync(); fields.forEach(({ i, id: k }) => { if (params.has(k)) i.value = params.get(k); });
 
-  $('#save').onclick = () => { if (!last) return; const h = LS.get('hist', []); h.unshift({ id, r: last.main[1], ts: Date.now() }); LS.set('hist', h.slice(0, 20)); toast('Saved'); drawHist(); };
+  $('#save').onclick = () => { if (!last) return; if (priv) { toast('Passwords are not saved'); return; } const h = LS.get('hist', []); h.unshift({ id, r: last.main[1], ts: Date.now() }); LS.set('hist', h.slice(0, 20)); toast('Saved'); drawHist(); };
   $('#share').onclick = async () => {
-    const p = new URLSearchParams(); fields.forEach(({ i, id: k }) => p.set(k, i.value));
-    const u = location.origin + location.pathname + '?' + p;
+    const p = new URLSearchParams(); if (!priv) fields.forEach(({ i, id: k }) => p.set(k, i.value));
+    const u = location.origin + location.pathname + (p.toString() ? '?' + p : '');
     try { if (navigator.share) await navigator.share({ title: document.title, url: u }); else { await navigator.clipboard.writeText(u); toast('Link copied'); } } catch {}
   };
   $('#reset').onclick = () => { fields.forEach(({ i, id: k }) => i.value = defaults[k]); curCat = null; upd(); };
@@ -117,6 +121,8 @@ function sci(panel) {
   const ev = () => {
     let s = disp.value.replace(/\s/g, ''); if (!s) { big.textContent = '0'; return; }
     if (!/^[0-9+\-*/^().,%a-z\u03c0\u221a]*$/i.test(s)) return err();
+    s = s.replace(/-?\d+(?:,\d+)+(?:\.\d+)?/g, commaNum);
+    if (s.includes(',')) return err();
     s = s.replace(/π/g, 'PI').replace(/√/g, 'sqrt').replace(/\^/g, '**').replace(/(\d+(?:\.\d+)?)%/g, '($1/100)').replace(/\bln\(/g, 'LN(').replace(/\blog\(/g, 'LOG(');
     const ids = s.match(/[a-z]+/gi) || [];
     if (ids.some(x => !['PI', 'e', 'sqrt', 'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'LN', 'LOG', 'abs'].includes(x))) return err();

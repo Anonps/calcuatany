@@ -1,5 +1,5 @@
 export default {
-  desc: "Estimate your baby's due date from your last menstrual period or cycle length, with current week of pregnancy and trimester milestones.",
+  desc: "Estimate your pregnancy due date from the first day of your last period, plus the current week of pregnancy and the second trimester start date.",
   intro: [
     "A due date calculator estimates when a pregnancy may reach 40 weeks by counting forward from the First day of last period. In this calculator, the main result follows a simple rule: due date equals LMP plus 280 days. That is the familiar Naegele-style estimate used for a quick timeline. The tool also shows Current progress based on the days between the entered date and today, along with the date when Trimester 2 starts.",
     "This estimate is helpful for planning appointments, understanding gestational age, and putting common milestones on a calendar. It is still only an estimate. Menstrual cycles vary, ovulation does not happen on the same day for everyone, conception may occur earlier or later than expected, and dating can change after an ultrasound. Only about 4 to 5 percent of babies are born on the estimated due date, so the output should be read as a planning marker rather than a promise. For personal guidance, a clinician is the right source."
@@ -14,8 +14,8 @@ export default {
   example: {
     title: "Example: LMP on 2026-01-15",
     text: [
-      "Suppose the First day of last period is 2026-01-15. With that input, the calculator shows an Estimated due date of 2026-10-22. It also shows Current progress as 37w 1d and Trimester 2 starts as 2026-04-16.",
-      "The due-date math is straightforward: the calculator adds 280 days to 2026-01-15, which lands on 2026-10-22. For the milestone row, it adds 91 days to the same starting date to get 2026-04-16. Current progress is computed separately from the number of days between the entered LMP and today, then converted into whole weeks and leftover days, which is why the example reads 37w 1d."
+      "Suppose the First day of last period is 2026-01-15. With that input, the calculator shows an Estimated due date of 2026-10-22 and Trimester 2 starts as 2026-04-16. Both of those dates are fixed by the input, so they do not change from one visit to the next.",
+      "The due-date math is straightforward: the calculator adds 280 days to 2026-01-15, which lands on 2026-10-22. For the milestone row, it adds 91 days to the same starting date to get 2026-04-16. Current progress is the one row that is not fixed. It is measured from the entered LMP to the day you view the page and then converted into whole weeks and leftover days, so its value grows as time passes. With an LMP of 2026-01-15 it reads as a figure in the high thirties in weeks at the time of writing, and it will be a different, larger number whenever you look at it later."
     ]
   },
   interpret: [

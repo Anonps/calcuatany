@@ -19,12 +19,12 @@ a{color:var(--primary);text-decoration:none}
 header.top{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.6) blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--border)}
 .bar{display:flex;align-items:center;gap:.75rem;height:64px}
 .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;color:var(--text)}
-.logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--primary2));display:grid;place-items:center;color:#fff;font-style:normal;box-shadow:0 6px 16px -4px var(--primary)}
+.logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--primary2));display:grid;place-items:center;color:var(--primary-contrast);font-style:normal;box-shadow:0 6px 16px -4px var(--primary)}
 .sp{flex:1}
 .btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;min-height:40px;min-width:40px;padding:0 .9rem;font:inherit;font-weight:600;cursor:pointer;transition:transform .18s var(--ease),box-shadow .18s,background .18s}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 .btn:active{transform:translateY(0) scale(.98)}
-.btn.primary{background:linear-gradient(135deg,var(--primary),color-mix(in srgb,var(--primary) 60%,var(--primary2)));color:#fff;border:0}
+.btn.primary{background:linear-gradient(135deg,var(--primary),color-mix(in srgb,var(--primary) 60%,var(--primary2)));color:var(--primary-contrast);border:0}
 .btn.sm{min-height:34px;font-size:.85rem;padding:0 .7rem}
 
 .hero{padding:3.2rem 0 1.6rem;text-align:center}

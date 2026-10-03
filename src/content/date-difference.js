@@ -1,5 +1,5 @@
 ﻿export default {
-  desc: "Find the exact number of days, weeks, months and years between two dates. Handy for project timelines, countdowns and planning ahead.",
+  desc: "Find the number of days, weeks, work days and approximate months between two dates, with an exact calendar-day count.",
   "intro": [
     "The date difference calculator measures the distance between two calendar dates and reports the gap in Days, Weeks, Work days, and approximate months. It is useful for project planning, booking windows, lead times, countdowns, school terms, payroll checks, and any situation where you want a clean elapsed-date answer without manually counting a calendar.",
     "This tool works directly with dates, so leap years and month lengths are automatically included in the day count. That is often more reliable than mental month-and-day borrowing. Instead of trying to express the interval as a custom mix of months and days, the calculator first finds the exact total number of days, then derives the supporting summaries from that one consistent measure."

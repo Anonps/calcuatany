@@ -62,7 +62,7 @@ export default {
     },
     {
       q: "Is this calculator the same as a TDEE calculator?",
-      a: "Yes, in practical terms the main maintenance calories result serves the same role people often mean by TDEE. The calculator first estimates BMR with the Mifflin?St Jeor equation, then multiplies it by your chosen activity factor to estimate daily maintenance needs. Because the activity setting matters a lot, it is often smart to compare two nearby options if your routine sits between categories."
+      a: "Yes, in practical terms the main maintenance calories result serves the same role people often mean by TDEE. The calculator first estimates BMR with the Mifflin–St Jeor equation, then multiplies it by your chosen activity factor to estimate daily maintenance needs. Because the activity setting matters a lot, it is often smart to compare two nearby options if your routine sits between categories."
     }
   ],
   sources: [

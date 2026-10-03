@@ -1,7 +1,13 @@
+# Cache-Control is intentionally omitted. This site is fully prerendered and
+# astro.config.mjs sets build.inlineStylesheets to "always", so there are no
+# content-hashed asset URLs: every path is stable and its content changes on
+# deploy. A long-lived immutable rule would serve stale files after a deploy.
+# Cloudflare Pages already sends "public, max-age=0, must-revalidate", which
+# revalidates on every request. Offline support comes from the network-first
+# service worker, not the HTTP cache.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-

@@ -21,7 +21,7 @@ const mods = import.meta.glob('../content/*.js', { eager: true });
 const art = c ? mods[`../content/${id}.js`]?.default : null;
 const unit = u => (Array.isArray(u) ? u[0] : u);
 const faqLd = art && JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: art.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
-const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', name: c.n[0], description: c.d[0], applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
+const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', name: c.n[0], description: art?.desc ?? c.d[0], applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
 ---
 {kind === 'legal' ? (
   <Base title={legal[id].title} description={legal[id].desc} path={`/${id}/`}>
@@ -87,7 +87,7 @@ const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'Web
             <p class="upd">Last reviewed: {art.reviewed}. See our <a href="/editorial-policy/">editorial policy</a>.</p>
           </>) : (<>
             <h2>How to use</h2>
-            <p>Enter your values and the result updates instantly. Nothing is sent to a server.</p>
+            <p>Enter your values and the result updates instantly. Calculations run in your browser and the values are not sent to a server.</p>
             <h2>Formula</h2><p><code>{c.f}</code></p>
           </>)}
           <h2>Related calculators</h2>

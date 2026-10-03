@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { CATS } from '../lib/calcs.js';
+---
+<Base title="Page not found" description="The page you asked for does not exist on CalcuAtAny. Browse the calculators by category: financial, health, math, and date, time and other tools." path="/404.html">
+  <article class="panel" style="margin:1.5rem 0">
+    <h1 class="t">Page not found</h1>
+    <p class="lead">There is no page at this address. It may have been moved or renamed, or the link that brought you here may be out of date.</p>
+    <div class="actions"><a class="btn primary" href="/">Go to the homepage</a></div>
+    <h2 class="sect">Browse by category</h2>
+    <div class="grid">
+      {CATS.map(c => (
+        <a class="card" href={`/category/${c.id}/`}>
+          <span class="ico" aria-hidden="true">{c.i}</span>
+          <span><b>{c.n[0]}</b><small>Calculators</small></span>
+        </a>))}
+    </div>
+    <p class="disc">If a link on this site brought you here, please <a href="/contact/">tell us</a> so we can fix it.</p>
+  </article>
+</Base>
