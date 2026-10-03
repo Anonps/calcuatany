@@ -1,15 +1,18 @@
-import { defineConfig } from 'astro/config';
+﻿import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 
 // Latest commit date per source file, gathered in a single git call.
-// A plain filesystem mtime would be wrong: on a fresh clone or in CI every
-// file gets the checkout time, so every URL would claim to be brand new on
-// every deploy and Google would have no signal worth recrawling on.
+//
+// There is deliberately no filesystem-mtime fallback. Cloudflare Pages builds
+// from a shallow clone with no history, so git only knows the one commit it
+// checked out and every file falls back to the checkout time - which stamps the
+// whole site as changed on every deploy and tells Google a page is new when it
+// is not. When the real date is unknowable the honest answer is to omit lastmod
+// rather than invent one.
 const committed = (() => {
   const m = new Map();
   try {
@@ -21,7 +24,7 @@ const committed = (() => {
       const f = line.trim().replace(/\\/g, '/');
       if (f && date && !m.has(f)) m.set(f, date);   // git log is newest-first
     }
-  } catch { /* no git available: fall through to mtime */ }
+  } catch { /* no git: emit no lastmod at all */ }
   return m;
 })();
 
@@ -38,9 +41,6 @@ const sources = path =>
 const lastmod = path => {
   const files = sources(path);
   for (const f of files) { const d = committed.get(f); if (d) return d; }
-  for (const f of files) {
-    try { return statSync(ROOT + f).mtime.toISOString(); } catch { /* try next */ }
-  }
   return undefined;
 };
 
