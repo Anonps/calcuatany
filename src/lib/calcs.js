@@ -38,10 +38,10 @@ const R=(l,v)=>[l,v];
 function loanChart(P,apr,n,extra=0,taxIns=0){const r=apr/1200,m=pmt(P,apr,n);let b=P,ci=0,cp=0,bal=[P],int=[0],pay=[0];
  for(let i=1;i<=n&&b>0.005;i++){const it=b*r;let pr=m-it+extra;if(pr>b)pr=b;b-=pr;ci+=it;cp+=pr+it;bal.push(b);int.push(ci);pay.push(cp)}
  const parts=[['Principal',P,'#2f7de1'],['Interest',ci,'#7fb800']];if(taxIns>0)parts.push(['Taxes & insurance',taxIns,'#f5a623']);
- return{donut:parts,line:{xl:'Month',series:[['Balance','#2f7de1',bal],['Interest paid','#7fb800',int],['Total paid','#b00020',pay]]}}}function amort(P,apr,months){const r=apr/1200,m=pmt(P,apr,months);let b=P,rows=[],yi=0,yp=0;
- for(let i=1;i<=months;i++){const it=b*r,pr=m-it;b=Math.max(0,b-pr);yi+=it;yp+=pr;
-  if(i%12===0||i===months)rows.push([Math.ceil(i/12),f2(yp),f2(yi),f2(b)]),yi=0,yp=0}
- return{head:[T('year'),'Principal',T('interest'),T('balance')],rows}}
+ return{donut:parts,interest:ci,line:{xl:'Month',series:[['Balance','#2f7de1',bal],['Interest paid','#7fb800',int],['Total paid','#b00020',pay]]}}}function amort(P,apr,months,extra=0){const r=apr/1200,m=pmt(P,apr,months);let b=P,rows=[],yi=0,yp=0,k=months;
+ for(let i=1;i<=months&&b>0.005;i++){const it=b*r;let pr=m+extra-it;if(pr>b)pr=b;b=Math.max(0,b-pr);k=i;yi+=it;yp+=pr;
+  if(i%12===0||b<=0.005)rows.push([Math.ceil(i/12),f2(yp),f2(yi),f2(b)]),yi=0,yp=0}
+ return{head:[T('year'),'Principal',T('interest'),T('balance')],rows,months:k}}
 const frac=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
 const CONV={
  length:{n:['Length'],u:{m:['Meter',1],km:['Kilometer',1000],cm:['Centimeter',.01],mm:['Millimeter',.001],mi:['Mile',1609.344],yd:['Yard',.9144],ft:['Foot',.3048],in:['Inch',.0254]}},
@@ -53,10 +53,16 @@ const CONV={
 const convOpts=c=>Object.entries(CONV[c]?.u ?? {}).map(([k,v])=>[k,v[0],v[1]]);
 const GR=[['4','A (4.0)'],['3.7','A- (3.7)'],['3.3','B+ (3.3)'],['3','B (3.0)'],['2.7','B- (2.7)'],['2.3','C+ (2.3)'],['2','C (2.0)'],['1.7','C- (1.7)'],['1.3','D+ (1.3)'],['1','D (1.0)'],['0','F (0.0)'],['x','— none —']];
 const CALCS=[
-{id:'mortgage',c:'financial',i:'🏠',pop:1,n:['Mortgage Calculator'],d:['Estimate your monthly mortgage payment including taxes and insurance.'],f:'M = P·r / (1 − (1+r)^−n)',
- fields:[num('price','Home price',300000,'$',1,1e9),num('down','Down payment',60000,'$',0,1e9),num('years','Loan term',30,['yrs'],1,50),num('rate','Interest rate',6.5,'%',0,50),num('tax','Property tax / year',3600,'$',0,1e8),num('ins','Insurance / year',1200,'$',0,1e8)],
+{id:'mortgage',c:'financial',i:'🏠',pop:1,n:['Mortgage Calculator'],d:['Estimate the full monthly mortgage payment including principal and interest, property tax, homeowners insurance, PMI and HOA dues.'],f:'Total monthly = P&I + tax ÷ 12 + insurance ÷ 12 + PMI + HOA   ·   P&I = P·r / (1 − (1+r)^−n)',
+ fields:[num('price','Home price',300000,'$',1,1e9),num('down','Down payment',60000,'$',0,1e9),num('years','Loan term',30,['yrs'],1,50),num('rate','Interest rate',6.5,'%',0,50),num('tax','Property tax / year',3600,'$',0,1e8),num('ins','Insurance / year',1200,'$',0,1e8),num('hoa','HOA dues / month',0,'$',0,1e5),num('pmi','PMI rate / year',0.6,'%',0,5,0.01),num('extra','Extra monthly payment',0,'$',0,1e5)],
  run(v){const P=v.price-v.down;if(P<=0)return{error:['Down payment must be less than price']};const n=v.years*12,m=pmt(P,v.rate,n),t=v.tax/12,i=v.ins/12;
-  return{main:[['Monthly payment'],'$'+f2(m+t+i)],rows:[R(['Principal & interest'],'$'+f2(m)),R(['Tax'],'$'+f2(t)),R(['Insurance'],'$'+f2(i)),R(['Loan amount'],'$'+f2(P)),R(['Total interest'],'$'+f2(m*n-P))],table:amort(P,v.rate,n),chart:loanChart(P,v.rate,n,0,(t+i)*n)}}},
+  const dp=v.price>0?v.down/v.price:0,pmi=dp<0.2?P*v.pmi/100/12:0,total=m+t+i+pmi+v.hoa;
+  const am=amort(P,v.rate,n,v.extra),k=am.months||n,ch=loanChart(P,v.rate,n,v.extra,total*k);
+  const rows=[R(['Principal & interest'],'$'+f2(m)),R(['Property tax'],'$'+f2(t)),R(['Insurance'],'$'+f2(i))];
+  if(pmi>0)rows.push(R(['PMI'],'$'+f2(pmi)));
+  if(v.hoa>0)rows.push(R(['HOA dues'],'$'+f2(v.hoa)));
+  rows.push(R(['Loan amount'],'$'+f2(P)),R(['Down payment'],fN(dp*100,1)+'%'),R(['Total interest'],'$'+f2(ch.interest)),R(['Payments'],k),R(['Total of all payments'],'$'+f2(total*k)));
+  return{main:[['Monthly payment'],'$'+f2(total)],rows,table:am,chart:ch}}},
 {id:'loan',c:'financial',i:'🏦',pop:1,n:['Loan Calculator'],d:['Calculate payments and total interest on any fixed-rate loan.'],f:'M = P·r / (1 − (1+r)^−n)',
  fields:[num('amt','Loan amount',20000,'$',1,1e9),num('rate','Interest rate',7,'%',0,60),num('years','Term',5,['yrs'],.1,50)],
  run(v){const n=Math.round(v.years*12),m=pmt(v.amt,v.rate,n);return{main:[['Monthly payment'],'$'+f2(m)],rows:[R(['Total paid'],'$'+f2(m*n)),R(['Total interest'],'$'+f2(m*n-v.amt)),R(['Payments'],n)],table:amort(v.amt,v.rate,n),chart:loanChart(v.amt,v.rate,n)}}},
