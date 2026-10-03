@@ -149,6 +149,18 @@ footer a{margin-inline-end:1rem}
 .titlebar{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem}.printbtn{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .9rem;border:1px solid var(--bd,#cfd6e4);border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:.95rem;cursor:pointer}.printbtn:hover{text-decoration:underline}@media print{header,footer,.side,.rail,.ad,.actions,.printbtn,.cats,#hist,.hist,nav,.drawer,.adslot{display:none!important}body{background:#fff!important;color:#000!important}.layout{display:block!important}.panel,.result{box-shadow:none!important;background:#fff!important;color:#000!important}.result .big,.result small,.result b{color:#000!important}details:not([open])>*:not(summary){display:block!important}.charts{break-inside:avoid}}
 .printfoot{display:none}@media print{.article,.crumbs,.lead,.actions,.hist,#hist,.rail,.side,.colmain>.ad,.printbtn,header,footer{display:none!important}.printfoot{display:block!important;text-align:center;margin-top:1.5rem;font-weight:700;color:#000}.titlebar{display:block}}
 
+/* Results-only view at ?print=1. On screen this is a plain, narrow page holding
+   the result, the charts and the schedule - nothing to fill in - so the reader can
+   see exactly what they are about to print before pressing Ctrl+P. */
+[data-print] .layout{display:block!important;max-width:820px;margin:0 auto;padding:1.5rem 1rem 3rem}
+[data-print] .side,[data-print] .crumbs,[data-print] .lead,[data-print] .printbtn,[data-print] .panel .form,[data-print] .actions,[data-print] .hist,[data-print] #hist,[data-print] .article,[data-print] .disc,[data-print] .related,[data-print] .colmain>.ad,[data-print] header,[data-print] footer{display:none!important}
+[data-print] .colmain{max-width:none;margin:0}
+[data-print] .panel{display:block!important;border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
+[data-print] .panel #out{display:block}
+[data-print] .printfoot{display:block!important;text-align:center;margin-top:1.6rem;font-weight:700}
+[data-print] .donut{width:190px;height:190px;margin:0 auto}
+@media print{.panel .form{display:none!important}.panel{display:block!important}.panel #out{display:block}.donut{margin:0 auto}}
+
 @media print{
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 /* Force the light palette whatever theme the reader is in. Resetting the custom

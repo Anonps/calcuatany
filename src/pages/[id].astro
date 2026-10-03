@@ -34,6 +34,9 @@ const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'Web
 ) : (
   <Base title={art?.title ?? c.n[0]} description={art?.desc ?? c.d[0]} path={`/${id}/`}>
     <script slot="head" type="application/ld+json" set:html={ld}></script>
+    {/* The site is prerendered, so the query string does not exist at build time -
+        the ?print=1 view has to be detected in the browser. This runs before paint. */}
+    <script is:inline slot="head">if(/[?&]print=1(?:&|$)/.test(location.search)){document.documentElement.setAttribute('data-print','1');var m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.appendChild(m)}</script>
     {faqLd ? <script slot="head" type="application/ld+json" set:html={faqLd}></script> : null}
     <div class="layout" data-calc={id}>
       <Sidebar cur={id} />
@@ -97,7 +100,7 @@ const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'Web
       </div>
       
     </div>
-    <script>import '../scripts/calc.js';document.getElementById('print')?.addEventListener('click',()=>window.print());addEventListener('beforeprint',()=>document.querySelectorAll('#out details').forEach(d=>d.open=true));</script>
+    <script>import '../scripts/calc.js';document.getElementById('print')?.addEventListener('click',()=>{const p=new URLSearchParams(location.search);p.set('print','1');location.href=location.pathname+'?'+p});addEventListener('beforeprint',()=>document.querySelectorAll('#out details').forEach(d=>d.open=true));</script>
   </Base>
 )}
 
