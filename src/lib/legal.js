@@ -135,7 +135,7 @@ export const legal = {
 
   'cookie-policy': {
     title: 'Cookie Policy',
-    desc: 'What cookies and local storage CalcuAtAny and its advertising partners use, and how you can control them.',
+    desc: 'What cookies and local storage CalcuAtAny and its future advertising partners use, and how you can accept, refuse or control them in your browser.',
     updated: UPDATED,
     sections: [
       { h: 'What are cookies', p: [

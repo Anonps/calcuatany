@@ -1,5 +1,5 @@
 export default {
-  title: "Compound Interest Calculator with Monthly Contributions",
+  title: "Compound Interest Calculator with Deposits",
   desc: "Project savings growth with compound interest, monthly deposits, and flexible compounding so you can compare future-value scenarios clearly.",
   intro: [
     `A compound interest calculator shows how money can grow when earnings stay invested and regular deposits continue over time. On this page, you enter an initial amount, a monthly deposit, an annual rate, a number of years, and a compounding setting. The calculator then converts the annual rate and chosen compounding frequency into an effective monthly growth rate and simulates the balance month by month.`,
