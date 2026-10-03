@@ -58,7 +58,7 @@ const ld = c && JSON.stringify({ '@context': 'https://schema.org', '@type': 'Web
             </div>
             <div class="actions">
               {c.gen ? <button class="btn primary" id="regen" type="button">Generate again</button> : null}
-              <button class={c.gen ? 'btn' : 'btn primary'} id="save" type="button">Save</button>
+              <button class={c.gen ? 'btn' : 'btn primary'} id="save" type="button">{c.id === 'password' ? 'Copy' : 'Save'}</button>
               <button class="btn" id="share" type="button">Share</button>
               <button class="btn" id="reset" type="button">Reset</button>
             </div>

@@ -101,7 +101,11 @@ function tool() {
   fields.forEach(({ i, id: k }) => { if (params.has(k)) i.value = params.get(k); i.addEventListener('input', upd); });
   sync(); fields.forEach(({ i, id: k }) => { if (params.has(k)) i.value = params.get(k); });
 
-  $('#save').onclick = () => { if (!last) return; if (priv) { toast('Passwords are not saved'); return; } const h = LS.get('hist', []); h.unshift({ id, r: last.main[1], ts: Date.now() }); LS.set('hist', h.slice(0, 20)); toast('Saved'); drawHist(); };
+  const copyText = async s => {
+    try { await navigator.clipboard.writeText(s); toast('Password copied'); }
+    catch { const t = el('textarea', { style: 'position:fixed;opacity:0' }); t.value = s; document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} t.remove(); toast(ok ? 'Password copied' : 'Copy failed'); }
+  };
+  $('#save').onclick = () => { if (!last) return; if (priv) { copyText(last.main[1]); return; } const h = LS.get('hist', []); h.unshift({ id, r: last.main[1], ts: Date.now() }); LS.set('hist', h.slice(0, 20)); toast('Saved'); drawHist(); };
   $('#share').onclick = async () => {
     const p = new URLSearchParams(); if (!priv) fields.forEach(({ i, id: k }) => p.set(k, i.value));
     const u = location.origin + location.pathname + (p.toString() ? '?' + p : '');
