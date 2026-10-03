@@ -1,0 +1,18 @@
+# Keep line endings identical no matter who builds the site.
+#
+# Windows sets core.autocrlf=true by default, which rewrites LF to CRLF when
+# files are checked out. Everything in this repo is stored as LF, so a Windows
+# build reads a working tree whose endings differ from what was committed and
+# from what the other contributors test. Pinning eol=lf makes the bytes on
+# disk match the bytes in git for everyone.
+* text=auto eol=lf
+
+# Never touch these.
+*.woff2 binary
+*.woff binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
