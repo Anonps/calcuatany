@@ -1,5 +1,5 @@
 ﻿export default {
-  desc: "Generate a strong random password in your browser and see its entropy. Nothing is sent to a server, stored, or placed in a share link.",
+  desc: "Generate a strong random password in your browser and see its entropy. Nothing is sent to a server or stored by the site, and share links never contain it.",
   "intro": [
     "The password generator creates a random password in your browser using the Length setting and the Symbols option. It is useful when you want a fresh login password quickly without inventing one yourself, especially for new accounts, password resets, temporary credentials, or any situation where reuse would be risky.",
     "A strong password is not just about mixed characters. What matters most is unpredictability, and one useful way to describe that is entropy. This calculator estimates entropy as length multiplied by log2 of the character set size. It also generates the password locally in the browser, which means the password is created on your device and is not sent anywhere by the page during generation."
@@ -9,7 +9,7 @@
     "Set Symbols to Include or Exclude depending on where the password will be used. Some older systems restrict symbols, while modern systems usually allow them.",
     "Click Generate again to create a new password with the current settings. The main Password output changes instantly, and the Entropy row updates to reflect the chosen length and character set size.",
     "Use the displayed password by copying it into the account you are creating or updating. For real accounts, a password manager is the safest place to store it rather than memorizing many random strings.",
-    "Move the password into a password manager rather than saving it here. Save deliberately refuses to store a generated password, and Share copies only the page address with no password in it, so the secret never enters your browser history, your clipboard, or a shared link."
+    "Use the Copy button to put the password on your clipboard, then paste it straight into your password manager or the account you are creating. The site never writes a generated password to your browser history, and Share copies only the page address with no password in it."
   ],
   "example": {
     "title": "Example: estimating entropy without fixing the actual password",
@@ -25,7 +25,7 @@
   ],
   "assumptions": [
     "The entropy estimate uses the formula length times log2 of the character set size. That is a useful idealized model, but it assumes every position is chosen independently and uniformly from the full available set.",
-    "Generation happens locally in the browser using crypto-based randomness, and the page does not send the password anywhere as part of generation. The page also refuses to store a generated password in your browser history and never writes it into a share link, so the main remaining risks are leaving it visible on screen or copying it into something that syncs.",
+    "Generation happens locally in the browser using crypto-based randomness, and the page does not send the password anywhere as part of generation. The site never stores a generated password in your browser history and never writes it into a share link. The Copy button places it on your system clipboard, so anything that reads or syncs the clipboard, such as a clipboard manager, will also see it.",
     "Including symbols raises the character set size, but compatibility depends on the site or system where the password will be used. Some services restrict which symbols are allowed.",
     "This tool creates random passwords, not passphrases, account recovery plans, or multi-factor authentication. Strong account security also depends on safe storage, unique passwords, and two-factor authentication where available."
   ],
@@ -51,8 +51,8 @@
       "a": "Yes, when the service offers it. Two-factor authentication adds another barrier if a password is stolen, guessed elsewhere, or captured by phishing."
     },
     {
-      "q": "What happens if I press Save or Share on a generated password?",
-      "a": "Save will not store it. This calculator is treated as private, so pressing Save shows a notice that passwords are not saved, and any password previously stored here is cleared when you open the page. Share copies only the page address, with no password included in the link."
+      "q": "What does the Copy button do with my password?",
+      "a": "It puts the password currently on screen onto your clipboard, and nothing else. The site does not record it, does not keep it in your browser history, and does not include it in a share link. Because it does reach your clipboard, be aware that a clipboard manager or cloud clipboard sync on your device will also see it, so paste it into your password manager and clear it if you want to be careful."
     }
   ],
   "sources": [
