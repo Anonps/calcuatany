@@ -65,9 +65,9 @@ export default {
     }
   ],
   sources: [
-    { name: `Investor.gov`, url: `https://www.investor.gov/` },
-    { name: `Internal Revenue Service`, url: `https://www.irs.gov/` },
-    { name: `Federal Reserve`, url: `https://www.federalreserve.gov/` }
+    { name: `IRS: Retirement plans`, url: `https://www.irs.gov/retirement-plans` },
+  
+  
   ],
   reviewed: `2026-10-02`,
   topic: `finance`,

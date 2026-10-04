@@ -65,8 +65,8 @@ export default {
     }
   ],
   sources: [
-    { name: `U.S. Bureau of Labor Statistics`, url: `https://www.bls.gov/` },
-    { name: `Internal Revenue Service`, url: `https://www.irs.gov/` }
+    { name: `BLS: Current Population Survey`, url: `https://www.bls.gov/cps/` },
+  
   ],
   reviewed: `2026-10-02`,
   topic: `finance`

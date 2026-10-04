@@ -65,8 +65,8 @@ export default {
     }
   ],
   sources: [
-    { name: `Consumer Financial Protection Bureau`, url: `https://www.consumerfinance.gov/` },
-    { name: `Federal Reserve`, url: `https://www.federalreserve.gov/` }
+    { name: `CFPB: How do I get an auto loan?`, url: `https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-an-auto-loan-en-1467/` },
+  
   ],
   reviewed: `2026-10-02`,
   topic: `finance`,

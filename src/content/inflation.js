@@ -56,8 +56,8 @@ export default {
     }
   ],
   sources: [
-    { name: `U.S. Bureau of Labor Statistics`, url: `https://www.bls.gov/` },
-    { name: `Federal Reserve`, url: `https://www.federalreserve.gov/` }
+    { name: `BLS: Consumer Price Index`, url: `https://www.bls.gov/cpi/` },
+  
   ],
   reviewed: `2026-10-02`,
   topic: `finance`,

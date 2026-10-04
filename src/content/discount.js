@@ -56,7 +56,7 @@ export default {
     }
   ],
   sources: [
-    { name: `Consumer Financial Protection Bureau`, url: `https://www.consumerfinance.gov/` }
+  
   ],
   reviewed: `2026-10-02`,
   topic: `finance`

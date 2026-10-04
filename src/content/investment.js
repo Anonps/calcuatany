@@ -56,8 +56,8 @@ export default {
     }
   ],
   sources: [
-    { name: `Investor.gov`, url: `https://www.investor.gov/` },
-    { name: `Consumer Financial Protection Bureau`, url: `https://www.consumerfinance.gov/` }
+    { name: `FINRA: Investing Basics`, url: `https://www.finra.org/investors/investing/investing-basics` },
+  
   ],
   reviewed: `2026-10-02`,
   topic: `finance`,

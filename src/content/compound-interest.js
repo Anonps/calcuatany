@@ -65,8 +65,8 @@ export default {
     }
   ],
   sources: [
-    { name: `Investor.gov`, url: `https://www.investor.gov/` },
-    { name: `Federal Reserve`, url: `https://www.federalreserve.gov/` }
+    { name: `CFPB: What is compound interest?`, url: `https://www.consumerfinance.gov/ask-cfpb/what-is-compound-interest-en-1961/` },
+  
   ],
   reviewed: `2026-10-02`,
   topic: `finance`,

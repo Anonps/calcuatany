@@ -56,8 +56,8 @@ export default {
     }
   ],
   sources: [
-    { name: `Internal Revenue Service`, url: `https://www.irs.gov/` },
-    { name: `Consumer Financial Protection Bureau`, url: `https://www.consumerfinance.gov/` }
+  
+  
   ],
   reviewed: `2026-10-02`,
   topic: `finance`

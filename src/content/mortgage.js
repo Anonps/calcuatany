@@ -10,7 +10,9 @@ export default {
     `Enter the home's "Home price" and your planned "Down payment". The calculator subtracts down payment from price to get the loan amount actually financed.`,
     `Set "Loan term" in years and "Interest rate" as the annual percentage rate used for the fixed payment formula. Longer terms lower the monthly payment but usually increase total interest.`,
     `Fill in "Property tax / year" and "Insurance / year" with annual estimates, not monthly figures. The calculator divides each by 12 and adds them after the mortgage payment is calculated.`,
-    `Review "Monthly payment" first, then compare "Principal & interest", "Tax", and "Insurance" in the detail rows. This shows how much of the housing cost comes from the loan versus ownership expenses.`,
+    `Add "HOA dues / month" if the property has them, and leave "PMI rate / year" at its default. PMI is charged only when your down payment is under 20% of the price, and it drops out of the figures once you reach that level or set the rate to zero.`,
+    `Read "Monthly payment" for the all-in figure, then compare the detail rows: "Principal & interest", "Property tax", "Insurance", and any PMI or HOA rows. This shows how much of the housing cost is the loan itself versus recurring ownership expenses.`,
+    `Add an "Extra monthly payment" to see the effect of paying more than the minimum. The interest total falls and "Payments" drops below the full term, which makes the saving easy to compare against the amount you are paying extra.`,
     `Use "Loan amount" and "Total interest" to understand the bigger picture. If you want to test a different scenario, change just one field at a time so you can see which input moves the result most.`
   ],
   example: {
@@ -28,8 +30,9 @@ export default {
   assumptions: [
     `This calculator assumes a fixed interest rate for the entire loan term. It does not model adjustable-rate mortgages, teaser rates, or refinancing later.`,
     `Property tax and insurance are simply divided by 12 and added to the payment. The calculation does not model escrow shortages, changing tax assessments, or premium increases over time.`,
-    `PMI, HOA dues, flood insurance, maintenance, and closing costs are not included. For many buyers, those items materially affect affordability.`,
-    `The output focuses on scheduled payments only. It does not account for extra principal payments, late fees, or the exact day-count conventions a lender may use.`
+    `PMI is applied automatically only when the down payment is below 20% of the price, and it is priced at the PMI rate you enter. Setting that rate to zero models a lender exemption such as a VA loan.`,
+    `HOA dues are entered as a monthly amount and added as-is, because dues are quoted monthly. It does not include flood insurance, maintenance, or closing costs.`,
+    `The output focuses on scheduled payments only. It does not account for late fees, day-count conventions a lender may use, or a changing PMI rate if your insurer reprices it.`
   ],
   faqs: [
     {
@@ -66,9 +69,9 @@ export default {
     }
   ],
   sources: [
-    { name: `Consumer Financial Protection Bureau`, url: `https://www.consumerfinance.gov/` },
-    { name: `Federal Reserve`, url: `https://www.federalreserve.gov/` },
-    { name: `Investor.gov`, url: `https://www.investor.gov/` }
+    { name: `CFPB: What is a mortgage?`, url: `https://www.consumerfinance.gov/ask-cfpb/what-is-a-mortgage-en-101/` },
+    { name: `CFPB: How do I get a mortgage?`, url: `https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-a-mortgage-en-2105/` },
+  
   ],
   reviewed: `2026-10-02`,
   topic: `finance`,

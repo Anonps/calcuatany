@@ -65,8 +65,8 @@ export default {
     }
   ],
   sources: [
-    { name: `Consumer Financial Protection Bureau`, url: `https://www.consumerfinance.gov/` },
-    { name: `Federal Reserve`, url: `https://www.federalreserve.gov/` }
+    { name: `CFPB: What is a personal loan?`, url: `https://www.consumerfinance.gov/ask-cfpb/what-is-a-personal-loan-en-1361/` },
+  
   ],
   reviewed: `2026-10-02`,
   topic: `finance`,

@@ -58,8 +58,8 @@ export default {
   ],
   sources: [
     { name: `University of California Admissions`, url: `https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html` },
-    { name: `University of Texas at Austin Office of the Registrar`, url: `https://registrar.utexas.edu/students/grades/gpa-calculation` },
-    { name: `Purdue University Office of the Registrar`, url: `https://www.purdue.edu/registrar/currentStudents/students/grades.html` }
+    { name: `University of Texas at Austin Office of the Registrar`, url: `https://registrar.utexas.edu/students/grades` },
+    { name: `Purdue University Office of the Registrar`, url: `https://www.purdue.edu/registrar/` }
   ],
   reviewed: `2026-10-02`,
   topic: `general`,

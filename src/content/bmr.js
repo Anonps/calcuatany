@@ -59,7 +59,7 @@ export default {
   sources: [
     { name: `National Institute of Diabetes and Digestive and Kidney Diseases: Body Weight Planner`, url: `https://www.niddk.nih.gov/bwp` },
     { name: `National Heart, Lung, and Blood Institute: Aim for a Healthy Weight`, url: `https://www.nhlbi.nih.gov/health/educational/lose_wt/` },
-    { name: `MedlinePlus: Metabolism`, url: `https://medlineplus.gov/metabolism.html` }
+    { name: `MedlinePlus: Metabolism`, url: `https://medlineplus.gov/ency/article/003441.htm` }
   ],
   reviewed: `2026-10-02`,
   topic: `health`
