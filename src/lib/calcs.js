@@ -195,6 +195,50 @@ const CALCS=[
  fields:[num('bal','Current loan balance',250000,'$',1,1e9),num('r1','Current interest rate',7,'%',0,50),num('y1','Years remaining',27,['yrs'],1,50),num('r2','New interest rate',5.75,'%',0,50),num('y2','New loan term',30,['yrs'],1,50),num('cc','Closing costs',5000,'$',0,1e7)],
  run(v){const n1=Math.round(v.y1*12),n2=Math.round(v.y2*12),p1=pmt(v.bal,v.r1,n1),p2=pmt(v.bal,v.r2,n2),sv=p1-p2,i1=p1*n1-v.bal,i2=p2*n2-v.bal;
   return{main:[['Monthly savings'],(sv>=0?'$':'-$')+f2(Math.abs(sv))],rows:[R(['Current payment'],'$'+f2(p1)),R(['New payment'],'$'+f2(p2)),R(['Break-even'],sv>0?Math.ceil(v.cc/sv)+' months':'Never at this payment'),R(['Interest, current loan'],'$'+f2(i1)),R(['Interest, new loan'],'$'+f2(i2)),R(['Lifetime change (incl. costs)'],(i1-i2-v.cc>=0?'saves $':'costs $')+f2(Math.abs(i1-i2-v.cc)))]}}},
+{id:'apr',c:'financial',i:'📊',pop:1,n:['APR Calculator'],d:['Find the annual percentage rate on a loan once origination fees and closing costs are included.'],f:'APR = the rate r at which the net amount received still pays for every instalment',
+ fields:[num('amt','Loan amount',250000,'$',1000,1e9),num('years','Loan term',30,['yrs'],1,50),num('rate','Interest rate',6,'%',0,50),num('fees','Fees and closing costs',5000,'$',0,1e7)],
+ run(v){const n=Math.round(v.years*12),m=pmt(v.amt,v.rate,n),net=v.amt-v.fees;
+  if(net<=0)return{error:['Fees cannot be greater than the loan amount']};
+  const apr=solveRate(net,m,n)*100,tot=m*n;
+  return{main:[['APR'],fN(apr,3)+'%'],rows:[R(['Interest rate (note rate)'],fN(v.rate,3)+'%'),R(['APR premium'],fN(apr-v.rate,3)+'%'),R(['Monthly payment'],'$'+f2(m)),R(['Amount actually received'],'$'+f2(net)),R(['Fees and closing costs'],'$'+f2(v.fees)),R(['Total of all payments'],'$'+f2(tot)),R(['Total interest'],'$'+f2(tot-v.amt))],table:amort(v.amt,v.rate,n)}}},
+{id:'dti',c:'financial',i:'⚖️',pop:1,n:['Debt to Income Ratio'],d:['Work out your debt-to-income ratio and see how a lender would judge your borrowing capacity.'],f:'DTI = (monthly housing costs + other monthly debts) ÷ gross monthly income',
+ fields:[num('inc','Gross monthly income',6000,'$',500,1e6),num('housing','Housing costs / month',2400,'$',0,1e7),num('other','Other monthly debts',800,'$',0,1e7)],
+ run(v){const t=v.housing+v.other,d=v.inc>0?t/v.inc:0,over=k=>d<=k?'Within':'$'+f0(Math.max(0,v.inc*k-t))+' over';
+  return{main:[['DTI ratio'],fN(d*100,1)+'%'],rows:[R(['Gross monthly income'],'$'+f0(v.inc)),R(['Housing costs'],'$'+f0(v.housing)),R(['Other debts'],'$'+f0(v.other)),R(['Total monthly debts'],'$'+f0(t)),
+   R(['Guideline 28%'],over(.28)),R(['Upper limit 36%'],over(.36)),R(['Absolute maximum 43%'],over(.43))]}}},
+{id:'pmi',c:'financial',i:'🛡️',pop:1,n:['PMI Calculator'],d:['Estimate private mortgage insurance, and the month you can ask the lender to remove it.'],f:'PMI = loan × annual rate ÷ 12, payable until the balance reaches 78% of the original price',
+ fields:[num('price','Home price',350000,'$',20000,1e9),num('down','Down payment',17500,'$',0,1e9),num('rate','Interest rate',6.5,'%',0,50),num('years','Loan term',30,['yrs'],1,50),num('pmi','PMI rate / year',0.6,'%',0,5,0.01)],
+ run(v){const L=v.price-v.down;if(L<=0)return{error:['Down payment must be less than the home price']};
+  const n=v.years*12,need=v.down/v.price<0.2,m=pmt(L,v.rate,n),tgt=v.price*0.78;
+  let b=L,k=0;while(b>tgt&&k<n){b=Math.max(0,b-(m-b*v.rate/1200));k++}
+  const mi=need?L*v.pmi/100/12:0;
+  return{main:[['Monthly PMI'],'$'+f2(mi)],rows:[R(['Loan amount'],'$'+f0(L)),R(['Down payment share'],fN(v.down/v.price*100,1)+'%'),R(['PMI required'],need?'Yes — under 20% down':'No — 20% or more'),R(['Removal target (78% of price)'],'$'+f0(tgt)),R(['Months to reach it'],k?k+' of '+n:'Already reached'),R(['Total PMI paid'],'$'+f2(mi*k)),R(['Cancellation point'],fN(tgt/L*100,1)+'% LTV')]}}},
+{id:'payoff',c:'financial',i:'🎯',pop:1,n:['Loan Payoff Calculator'],d:['See how much faster an extra monthly payment clears a balance, and how much interest it saves.'],f:'Balance(t) = Balance(t−1)·(1 + r/12) − payment',
+ fields:[num('bal','Current balance',20000,'$',1,1e8),num('rate','Annual interest rate',12,'%',0,60,0.1),num('min','Minimum monthly payment',500,'$',1,1e7),num('extra','Extra monthly payment',0,'$',0,1e7)],
+ run(v){const walk=(x)=>{const i=v.rate/1200;let b=v.bal,k=0,it=0;
+   while(b>0.005&&k<1200){const ii=b*i,pr=Math.min(b,v.min+x-ii);b-=pr;it+=ii;k++}return{k,i:it}};
+  const base=walk(0),extra=v.extra>0?walk(v.extra):null;
+  const rows=[R(['Minimum payment'],'$'+f2(v.min)),R(['Total payment'],'$'+f2(v.min+v.extra)),R(['Months to pay off'],String(base.k)),R(['Total interest'],'$'+f2(base.i)),R(['Total paid'],'$'+f2(v.bal+base.i))];
+  if(extra)rows.push(R(['Months with extra payment'],String(extra.k)),R(['Months saved'],String(base.k-extra.k)),R(['Interest with extra'],'$'+f2(extra.i)),R(['Interest saved'],'$'+f2(base.i-extra.i)));
+  return{main:[['Months to pay off'],String(base.k)],rows:rows}}},
+{id:'rent-vs-buy',c:'financial',i:'🏘️',pop:1,n:['Rent vs Buy Calculator'],d:['Compare what owning costs each month against rent, and how long the down payment takes to earn back.'],f:'Break-even months = down payment ÷ (monthly rent − monthly principal paid by the mortgage)',
+ fields:[num('price','Home price',320000,'$',20000,1e9),num('down','Down payment',64000,'$',0,1e9),num('rate','Interest rate',6.5,'%',0,50),num('years','Loan term',30,['yrs'],1,50),num('tax','Property tax / year',5000,'$',0,1e8),num('ins','Insurance / year',1500,'$',0,1e8),num('hoa','HOA dues / month',0,'$',0,1e5),num('rent','Monthly rent',2500,'$',0,1e6)],
+ run(v){const L=v.price-v.down;if(L<=0)return{error:['Down payment must be less than the home price']};
+  const n=v.years*12,pi=pmt(L,v.rate,n),tax=v.tax/12,ins=v.ins/12,total=pi+tax+ins+v.hoa;
+  const principal=pi-L*v.rate/1200/n,edge=v.rent-principal;
+  const rows=[R(['Loan amount'],'$'+f0(L)),R(['Principal & interest'],'$'+f2(pi)),R(['Property tax / month'],'$'+f2(tax)),R(['Insurance / month'],'$'+f2(ins))];
+  if(v.hoa>0)rows.push(R(['HOA dues'],'$'+f2(v.hoa)));
+  rows.push(R(['Total monthly cost to own'],'$'+f2(total)),R(['Monthly rent'],'$'+f2(v.rent)),R(['Monthly difference'],(total>=v.rent?'costs $':'saves $')+f2(Math.abs(total-v.rent))),
+   R(['Principal paid each month'],'$'+f2(principal)),R(['Down payment'],'$'+f0(v.down)),
+   R(['Break-even'],edge>0?Math.ceil(v.down/edge)+' months':'Rent is not recovering the down payment here'));
+  return{main:[['Monthly cost to own'],'$'+f2(total)],rows:rows}}},
+{id:'savings-goal',c:'financial',i:'🐖',pop:1,n:['Savings Goal Calculator'],d:['Work out the monthly saving needed to reach a target, or how long a fixed saving takes.'],f:'FV = P·(1+i)^n + d·((1+i)^n − 1)/i',
+ fields:[num('goal','Target amount',100000,'$',100,1e9),num('cur','Already saved',10000,'$',0,1e9),num('rate','Annual return',6,'%',0,50,0.1),num('years','Years to goal',5,['','yrs'],0.5,60,0.5),num('mo','Saving each month',0,'$',0,1e7)],
+ run(v){const i=v.rate/100/12,n=Math.round(v.years*12),g=(Math.pow(1+i,n)-1)/i,base=v.cur*Math.pow(1+i,n);
+  const rows=[R(['Target amount'],'$'+f0(v.goal)),R(['Already saved'],'$'+f0(v.cur)),R(['From savings alone'],'$'+f0(base)),R(['Growth over the period'],'$'+f2(base-v.cur))];
+  if(n>0&&g>0){const need=(v.goal-base)/g;rows.push(R(['Required each month'],need<=0?'Goal already met':'$'+f2(need)))}
+  if(v.mo>0){const miss=v.goal-v.cur,kk=n>0&&g>0?(v.goal-base)/v.mo:0;rows.push(R(['At your monthly amount'],'$'+f2(v.mo)),R(['Months to goal'],kk<=0?'Already on track':Math.ceil(kk)))}
+  return{main:[['Required each month'],g>0?(v.goal-base)/g>0?'$'+f2((v.goal-base)/g):'Goal already met':'—'],rows:rows}}},
 ];
 const byId=Object.fromEntries(CALCS.map(c=>[c.id,c]));
 
