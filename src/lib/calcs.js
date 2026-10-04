@@ -42,6 +42,20 @@ function loanChart(P,apr,n,extra=0,taxIns=0){const r=apr/1200,m=pmt(P,apr,n);let
  for(let i=1;i<=months&&b>0.005;i++){const it=b*r;let pr=m+extra-it;if(pr>b)pr=b;b=Math.max(0,b-pr);k=i;yi+=it;yp+=pr;
   if(i%12===0||b<=0.005)rows.push([Math.ceil(i/12),f2(yp),f2(yi),f2(b)]),yi=0,yp=0}
  return{head:[T('year'),'Principal',T('interest'),T('balance')],rows,months:k}}
+// Solve for the annual rate that makes a level payment match a target.
+// The payment rises monotonically with the rate, so bisection is stable and needs
+// no Newton step guard. APR and savings-goal both invert a closed-form payment
+// equation, which cannot be solved for the rate directly.
+const solveRate=(amt,pay,n,hi=2.99)=>{if(!(amt>0&&n>0))return 0;
+  const f=r=>pmt(amt,r*100,n)-pay;
+  if(f(0)>=0)return 0;
+  let lo=0;
+  for(let i=0;i<100&&f(hi)<0;i++)hi*=2;
+  for(let i=0;i<100;i++){const m=(lo+hi)/2;if(f(m)<0)lo=m;else hi=m}
+  return (lo+hi)/2};
+// Future value of a starting balance plus a repeated deposit, at an annual rate
+// compounded n times per year over t years.
+const fvSeries=(p,pmt_,r,t,n)=>{const i=r/n;let v=p*(1+i)**(n*t),g=(Math.pow(1+i,n*t)-1)/i;return v+pmt_*g};
 const frac=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
 const CONV={
  length:{n:['Length'],u:{m:['Meter',1],km:['Kilometer',1000],cm:['Centimeter',.01],mm:['Millimeter',.001],mi:['Mile',1609.344],yd:['Yard',.9144],ft:['Foot',.3048],in:['Inch',.0254]}},

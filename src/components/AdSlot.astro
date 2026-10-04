@@ -1,3 +1,21 @@
 ---
-// Intentionally renders nothing until AdSense is approved and a publisher ID is available.
+// Ad placement. Renders nothing at all until a publisher ID exists, so the page
+// carries no empty "Advertisement" box before AdSense is switched on.
+//
+// Ad units are created in the AdSense dashboard and their IDs pasted into
+// ADSENSE in astro.config.mjs. Until both are present this component emits
+// nothing rather than an empty labelled box.
+const { ADSENSE } = await import('../lib/adsense.js');
+const slot = ADSENSE.slotId;
 ---
+{slot && (
+  <aside class="ad" aria-label="Advertisement">
+    <ins class="adsbygoogle"
+      style="display:block"
+      data-ad-client={ADSENSE.publisherId}
+      data-ad-slot={slot}
+      data-ad-format="auto"
+      data-full-width-responsive="true" />
+    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </aside>
+)}

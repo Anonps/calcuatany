@@ -4,6 +4,7 @@ const { title, description, path = '/', image = '/og/default.jpg' } = Astro.prop
 const full = path === '/' ? title : `${title} – CalcuAtAny`;
 const url = new URL(path, Astro.site).href;
 const img = new URL(image, Astro.site).href;
+import { adsenseOn, ADSENSE } from '../lib/adsense.js';
 ---
 <!doctype html>
 <html lang="en">
@@ -34,6 +35,11 @@ const r=document.referrer;
 gtag('set',{page_referrer:r&&new URL(r,location.href).origin===location.origin?clean(r):r});
 gtag('js',new Date());gtag('config',gaId);</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BBKB21KM35"></script>
+{/* AdSense loads only once a publisher ID is configured. Before that the tag is
+    absent entirely, so the site stays free of ad markup while it has no ads. */}
+{adsenseOn && (
+  <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.publisherId}`} crossorigin="anonymous"></script>
+)}
 <slot name="head" />
 </head>
 <body>
