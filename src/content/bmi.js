@@ -65,9 +65,9 @@ export default {
     }
   ],
   sources: [
-    { name: `Centers for Disease Control and Prevention`, url: `https://www.cdc.gov/` },
-    { name: `National Heart, Lung, and Blood Institute`, url: `https://www.nhlbi.nih.gov/` },
-    { name: `World Health Organization`, url: `https://www.who.int/` }
+    { name: `CDC: Adult BMI Categories`, url: `https://www.cdc.gov/bmi/` },
+    { name: `NHLBI: Body Mass Index`, url: `https://www.nhlbi.nih.gov/health/educational/lose_wt/body_mass_index` },
+    { name: `WHO: Obesity and Overweight`, url: `https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight` }
   ],
   reviewed: `2026-10-02`,
   topic: `health`

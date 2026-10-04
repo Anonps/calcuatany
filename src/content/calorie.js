@@ -66,9 +66,9 @@ export default {
     }
   ],
   sources: [
-    { name: `National Institutes of Health`, url: `https://www.nih.gov/` },
-    { name: `Centers for Disease Control and Prevention`, url: `https://www.cdc.gov/` },
-    { name: `World Health Organization`, url: `https://www.who.int/` }
+    { name: `NIDDK: Adult Overweight and Obesity`, url: `https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity` },
+    { name: `CDC: Healthy Weight`, url: `https://www.cdc.gov/healthy-weight-growth/` },
+    { name: `WHO: Obesity and Overweight`, url: `https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight` }
   ],
   reviewed: `2026-10-02`,
   topic: `health`

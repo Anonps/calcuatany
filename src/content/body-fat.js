@@ -65,8 +65,8 @@ export default {
     }
   ],
   sources: [
-    { name: `National Institutes of Health`, url: `https://www.nih.gov/` },
-    { name: `Centers for Disease Control and Prevention`, url: `https://www.cdc.gov/` }
+    { name: `NHLBI: Body Mass Index`, url: `https://www.nhlbi.nih.gov/health/educational/lose_wt/body_mass_index` },
+  
   ],
   reviewed: `2026-10-02`,
   topic: `health`

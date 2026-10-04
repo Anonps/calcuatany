@@ -56,7 +56,7 @@ export default {
     }
   ],
   sources: [
-    { name: `World Athletics`, url: `https://worldathletics.org/` },
+    
     { name: `Centers for Disease Control and Prevention: Physical Activity`, url: `https://www.cdc.gov/physical-activity-basics/` }
   ],
   reviewed: "2026-10-02",

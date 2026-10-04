@@ -57,8 +57,8 @@ export default {
     }
   ],
   sources: [
-    { name: "American College of Obstetricians and Gynecologists", url: "https://www.acog.org/" },
-    { name: "National Institutes of Health", url: "https://www.nih.gov/" }
+    { name: "American College of Obstetricians and Gynecologists: Due Date", url: "https://www.acog.org/womens-health/faqs/pregnancy-due-date" },
+  
   ],
   reviewed: "2026-10-02",
   topic: "health",

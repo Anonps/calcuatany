@@ -56,7 +56,7 @@ export default {
     }
   ],
   sources: [
-    { name: "National Institute of Standards and Technology", url: "https://www.nist.gov/" }
+    { name: "NIST/SEMATECH e-Handbook of Statistical Methods", url: "https://www.itl.nist.gov/div898/handbook/" }
   ],
   reviewed: "2026-10-02",
   topic: "general",

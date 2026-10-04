@@ -57,8 +57,7 @@ export default {
     }
   ],
   sources: [
-    { name: "National Institutes of Health", url: "https://www.nih.gov/" },
-    { name: "World Health Organization", url: "https://www.who.int/" }
+  { name: "The origin of the \"ideal\" body weight equations, Ann Pharmacother", url: "https://pubmed.ncbi.nlm.nih.gov/10981254/" }
   ],
   reviewed: "2026-10-02",
   topic: "health",
