@@ -239,6 +239,20 @@ const CALCS=[
   if(n>0&&g>0){const need=(v.goal-base)/g;rows.push(R(['Required each month'],need<=0?'Goal already met':'$'+f2(need)))}
   if(v.mo>0){const miss=v.goal-v.cur,kk=n>0&&g>0?(v.goal-base)/v.mo:0;rows.push(R(['At your monthly amount'],'$'+f2(v.mo)),R(['Months to goal'],kk<=0?'Already on track':Math.ceil(kk)))}
   return{main:[['Required each month'],g>0?(v.goal-base)/g>0?'$'+f2((v.goal-base)/g):'Goal already met':'—'],rows:rows}}},
+{id:'z-score',c:'math',i:'📉',n:['Z-Score Calculator'],d:['Convert a single value into a z-score and see how many standard deviations it sits from the mean.'],f:'z = (x − μ) / σ, where μ is the mean and σ is the standard deviation',
+ fields:[num('x','Value',11,'',0,1e9),num('mu','Mean',5,'',0,1e9),num('sd','Standard deviation',2,'',0.0001,1e9)],
+ run(v){if(v.sd<=0)return{error:['The standard deviation must be greater than zero']};
+  const z=(v.x-v.mu)/v.sd,a=Math.abs(z),band=a===0?'exactly on the mean':a<1?'within 1 standard deviation of the mean':a<2?'between 1 and 2 standard deviations':a<3?'between 2 and 3 standard deviations':'more than 3 standard deviations';
+  return{main:[['Z-score'],(z>=0?'+':'')+fN(z,4)],rows:[R(['Value'],fN(v.x,4)),R(['Mean'],fN(v.mu,4)),R(['Standard deviation'],fN(v.sd,4)),R(['Distance from mean'],fN(a,4)+' σ'),R(['Position'],(z>0?'above the mean':'below the mean')+', '+band),R(['Direction'],z>0?'higher than typical':z<0?'lower than typical':'equal to the mean')]}}},
+{id:'standard-error',c:'math',i:'🧮',n:['Standard Error Calculator'],d:['Work out the standard error of a sample mean or a sample proportion, and the margin of error it implies.'],f:'SE = s / √n for a mean, and SE(p) = √(p(1−p)/n) for a proportion',
+ fields:[num('sd','Sample standard deviation',4.2,'',0.0001,1e9),num('n','Sample size',30,'',1,1e9),num('p','Observed proportion',0.42,'',0,1,0.001),num('np','Sample size for proportion',100,'',1,1e9)],
+ run(v){const n=Math.round(v.n),np=Math.round(v.np),se=v.sd/Math.sqrt(n),sep=Math.sqrt(v.p*(1-v.p)/np);
+  return{main:[['Standard error of the mean'],fN(se,4)],rows:[R(['Sample standard deviation'],fN(v.sd,4)),R(['Sample size'],String(n)),R(['Standard error of the mean'],fN(se,4)),
+   R(['Margin of error at ±2 SE'],fN(2*se,4)),R(['Observed proportion'],fN(v.p*100,2)+'%'),R(['Sample size for proportion'],String(np)),R(['Standard error of the proportion'],fN(sep*100,2)+'%'),R(['Margin of error at ±2 SE'],fN(2*sep*100,2)+'%')]}}},
+{id:'t-calculator',c:'math',i:'📐',pop:1,n:['T-Test Calculator'],d:['Run a one-sample Student t-test: is the observed sample mean significantly different from a stated value?'],f:'t = (x̄ − μ₀) / (s / √n), with n − 1 degrees of freedom',
+ fields:[num('m','Sample mean',72,'',0,1e9),num('mu','Hypothesised mean',70,'',0,1e9),num('s','Sample standard deviation',10,'',0.0001,1e9),num('n','Sample size',24,'',2,1e6)],
+ run(v){const n=Math.round(v.n),se=v.s/Math.sqrt(n),t=(v.m-v.mu)/se,df=n-1,a=Math.abs(t);
+  return{main:[['T statistic'],(t>=0?'+':'')+fN(t,4)],rows:[R(['Sample mean'],fN(v.m,4)),R(['Hypothesised mean'],fN(v.mu,4)),R(['Difference'],(v.m-v.mu>=0?'+':'')+fN(v.m-v.mu,4)),R(['Standard error'],fN(se,4)),R(['Degrees of freedom'],String(df)),R(['Magnitude'],'|t| = '+fN(a,4)),R(['Direction'],t>0?'sample mean above the hypothesised value':'sample mean below the hypothesised value'),R(['Reference values'],'|t| > 1.96 exceeds the usual 5% threshold; |t| > 2.58 the 1% threshold')]}}},
 ];
 const byId=Object.fromEntries(CALCS.map(c=>[c.id,c]));
 
