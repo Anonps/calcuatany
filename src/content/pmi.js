@@ -1,6 +1,6 @@
 export default {
   title: "PMI Calculator - Private Mortgage Insurance Cost",
-  desc: "Estimate private mortgage insurance, how much it costs each month, and the month you can ask the lender to remove it.",
+  desc: "Estimate private mortgage insurance on a home loan, how much it costs each month, and when you can ask the lender to remove it.",
   intro: [
     `Private mortgage insurance is a monthly premium that most lenders require when the down payment is less than 20% of the purchase price. It protects the lender, not the borrower, and it is charged until the outstanding balance reaches 78% of the original home price. The premium is calculated as the loan amount multiplied by the annual PMI rate, divided by twelve.`,
     `The cost is easy to underestimate. On a $350,000 home with $17,500 down, the loan is $332,500 and a typical 0.6% annual rate adds $166.25 to every monthly payment. Because it continues until the balance falls to 78% of the price, a borrower with a 5% down payment can pay it for more than eleven years — roughly $22,400 in total on that loan.`

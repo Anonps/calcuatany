@@ -1,6 +1,6 @@
 export default {
   title: "Savings Goal Calculator",
-  desc: "Work out how much to save each month to reach a target amount, or how long a fixed monthly saving takes to get there.",
+  desc: "Work out how much to save each month to reach a target amount, or how many months a fixed monthly saving needs to get there.",
   intro: [
     `A savings goal calculator answers one of two questions: how much do I need to put aside each month to reach a target by a chosen date, and how long will it take to get there at the amount I am already saving. The projection is the future value of what you have now plus a series of regular deposits, written as FV = P·(1+i)^n + d·((1+i)^n − 1)/i, where P is the current balance, d is the monthly deposit, i is the monthly return and n is the number of months.`,
     `The formula can be rearranged to solve for the deposit directly, because only the term grows with time: the required monthly amount is the target less what the current balance becomes, divided by an annuity factor. On a goal of $100,000 in five years starting from $10,000 at a 6% annual return, the balance grows to $13,489 on its own and the remaining $86,511 spread over sixty months requires about $1,239.95 a month.`

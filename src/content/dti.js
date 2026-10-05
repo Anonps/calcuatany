@@ -1,6 +1,6 @@
 export default {
   title: "Debt to Income Ratio Calculator",
-  desc: "Calculate your debt-to-income ratio and see how lenders judge borrowing capacity using the 28%, 36% and 43% thresholds.",
+  desc: "Calculate your debt-to-income ratio and see how lenders judge your borrowing capacity against the 28, 36 and 43 per cent thresholds.",
   intro: [
     `The debt-to-income ratio is the share of your gross monthly income that goes to monthly debt payments. It is calculated as housing costs plus all other monthly debts, divided by gross income before tax, expressed as a percentage. Most mortgage lenders treat 28% as a comfort guideline, 36% as a workable upper limit, and 43% as the absolute ceiling set by qualified mortgage rules in the United States.`,
     `A ratio is judged in two directions. A ratio that is too low means the lender thinks you could support more debt, and a ratio above the ceiling means the loan is unlikely to be approved regardless of your credit score. Gross income is used rather than take-home pay, which is why a household can feel financially comfortable and still be told it has too much debt.`
