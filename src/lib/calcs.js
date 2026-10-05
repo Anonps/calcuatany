@@ -4,7 +4,7 @@ const lang='en';
 const L=x=>Array.isArray(x)?x[0]:x;
 const UI={
  tagline:['Every calculator you need, in one beautiful place'],
- heroSub:['Financial, health, math, date and conversion tools — fast, private and free. Everything runs in your browser.'],
+ heroSub:['Mortgage, loan, tax and investment calculators, plus health, math, date and conversion tools — fast, private and free. Everything runs in your browser.'],
  search:['Search calculators…'],all:['All'],popular:['Popular calculators'],
  home:['Home'],result:['Result'],save:['Save to history'],share:['Share'],reset:['Reset'],
  history:['Recent results'],clear:['Clear'],copied:['Link copied'],saved:['Saved'],
@@ -253,6 +253,44 @@ const CALCS=[
  fields:[num('m','Sample mean',72,'',0,1e9),num('mu','Hypothesised mean',70,'',0,1e9),num('s','Sample standard deviation',10,'',0.0001,1e9),num('n','Sample size',24,'',2,1e6)],
  run(v){const n=Math.round(v.n),se=v.s/Math.sqrt(n),t=(v.m-v.mu)/se,df=n-1,a=Math.abs(t);
   return{main:[['T statistic'],(t>=0?'+':'')+fN(t,4)],rows:[R(['Sample mean'],fN(v.m,4)),R(['Hypothesised mean'],fN(v.mu,4)),R(['Difference'],(v.m-v.mu>=0?'+':'')+fN(v.m-v.mu,4)),R(['Standard error'],fN(se,4)),R(['Degrees of freedom'],String(df)),R(['Magnitude'],'|t| = '+fN(a,4)),R(['Direction'],t>0?'sample mean above the hypothesised value':'sample mean below the hypothesised value'),R(['Reference values'],'|t| > 1.96 exceeds the usual 5% threshold; |t| > 2.58 the 1% threshold')]}}},
+{id:'capital-gains-tax',c:'financial',i:'🏛️',pop:1,n:['Capital Gains Tax Calculator'],d:['Work out the tax on a capital gain or loss, applying the short-term or long-term rate to the amount held.'],f:'Taxable gain = sale price − basis − annual exempt amount',
+ fields:[num('price','Sale price',50000,'$',0,1e9),num('basis','Cost basis',35000,'$',0,1e9),num('months','Months held',24,['mths'],0,600),num('exempt','Annual exempt amount',0,'$',0,1e6),num('str','Short-term rate',37,'%',0,60),num('ltr','Long-term rate',15,'%',0,60)],
+ run(v){const gain=v.price-v.basis,held=v.months>=12,lt=held?'Long-term':'Short-term',rate=held?v.ltr:v.str;
+  if(gain<=0)return{main:[['Result','Capital loss']],rows:[R(['Sale price'],'$'+f0(v.price)),R(['Cost basis'],'$'+f0(v.basis)),R(['Capital loss'],'$'+f0(-gain)),R(['Months held'],String(Math.round(v.months))),R(['Treatment'],lt)]};
+  const taxable=Math.max(0,gain-v.exempt),tax=taxable*rate/100;
+  return{main:[['Capital gains tax'],'$'+f2(tax)],rows:[R(['Sale price'],'$'+f0(v.price)),R(['Cost basis'],'$'+f0(v.basis)),R(['Gross gain'],'$'+f0(gain)),R(['Less exempt amount'],'$'+f0(v.exempt)),R(['Taxable gain'],'$'+f0(taxable)),R(['Months held'],String(Math.round(v.months))+' — '+lt),R(['Rate applied'],fN(rate,2)+'%'),R(['Effective rate on the gain'],fN(tax/gain*100,2)+'%'),R(['Tax on the gross gain'],'$'+f2(tax+gain*0))]}}},
+{id:'rent-to-income',c:'financial',i:'🔑',pop:1,n:['Rent to Income Ratio Calculator'],d:['Compare your monthly rent against your gross income, the ratio lenders use to judge affordability.'],f:'Rent-to-income = monthly rent ÷ gross monthly income',
+ fields:[num('inc','Gross monthly income',5000,'$',500,1e6),num('rent','Monthly rent',2000,'$',0,1e6)],
+ run(v){const r=v.inc>0?v.rent/v.inc:0,verdict=r<=0.3?'Comfortable':r<=1/3?'Acceptable — the usual ceiling':'Stretched';
+  return{main:[['Rent to income'],fN(r*100,1)+'%'],rows:[R(['Gross monthly income'],'$'+f0(v.inc)),R(['Monthly rent'],'$'+f0(v.rent)),R(['Rent to income ratio'],fN(r*100,1)+'%'),R(['Rule of thumb'],verdict),
+   R(['Rent at 30% of income'],'$'+f0(v.inc*.3)),R(['Rent at one third of income'],'$'+f0(v.inc/3)),
+   R(['Maximum rent at this income'],'$'+f0(v.inc/3)),R(['Income needed for this rent'],'$'+f0(v.rent*3)),
+   R(['Annual rent'],'$'+f0(v.rent*12))]}}},
+{id:'debt-snowball',c:'financial',i:'🔢',pop:1,n:['Debt Snowball vs Avalanche'],d:['Compare paying off the smallest balance first against paying off the highest interest rate first.'],f:'Snowball orders by balance; avalanche orders by interest rate. Both apply the same monthly payment.',
+ fields:[num('b1','Debt 1 balance',3000,'$',1,1e7),num('r1','Debt 1 rate',24,'%',0,99,0.1),num('b2','Debt 2 balance',7000,'$',1,1e7),num('r2','Debt 2 rate',9,'%',0,99,0.1),num('pay','Monthly payment',500,'$',1,1e7)],
+ run(v){const sim=(order)=>{const d=order.map(x=>({...x}));let bal=d.reduce((s,x)=>s+x.b,0),it=0,k=0;
+   while(d.length&&k<1200){const t=d[0],i=t.r/1200,charge=t.b*i,pr=t.b-Math.min(t.b,Math.max(0,charge));
+    if(pr<=0){bal-=t.b;it+=charge;d.shift()}else{t.b=pr;it+=charge}k++}
+   return{k,i:it};};
+  const snow=v.b1<=v.b2?[{b:v.b1,r:v.r1},{b:v.b2,r:v.r2}]:[{b:v.b2,r:v.r2},{b:v.b1,r:v.r1}];
+  const aval=v.r1>=v.r2?[{b:v.b1,r:v.r1},{b:v.b2,r:v.r2}]:[{b:v.b2,r:v.r2},{b:v.b1,r:v.r1}];
+  const a=sim(snow),b=sim(aval),win=a.i<=b.i?'Snowball — smaller balance first':'Avalanche — higher rate first';
+  return{main:[['Cheaper method'],win],rows:[R(['Snowball: months'],String(a.k)),R(['Snowball: interest'],'$'+f2(a.i)),R(['Avalanche: months'],String(b.k)),R(['Avalanche: interest'],'$'+f2(b.i)),
+   R(['Months difference'],String(Math.abs(a.k-b.k))),R(['Interest difference'],'$'+f2(Math.abs(a.i-b.i)))]}}},
+{id:'cagr',c:'financial',i:'📈',pop:1,n:['CAGR Calculator'],d:['Calculate the compound annual growth rate between an initial and a final value.'],f:'CAGR = (final ÷ initial) ^ (1 ÷ years) − 1',
+ fields:[num('a','Initial value',10000,'$',0.01,1e12),num('b','Final value',25000,'$',0,1e12),num('y','Years',5,['','yrs'],0.1,100)],
+ run(v){const c=Math.pow(v.b/v.a,1/v.y)-1,total=Math.pow(v.b/v.a,1)-1;
+  return{main:[['CAGR'],fN(c*100,2)+'%'],rows:[R(['Initial value'],'$'+f0(v.a)),R(['Final value'],'$'+f0(v.b)),R(['Years'],fN(v.y,1)),R(['Overall growth'],fN(total*100,2)+'%'),R(['Annual growth rate'],fN(c*100,2)+'%'),R(['Rule of 72 estimate'],fN(72/(c*100),1)+' years to double')]}}},
+{id:'biweekly-mortgage',c:'financial',i:'📆',pop:1,n:['Biweekly Mortgage Calculator'],d:['See how paying half the monthly amount twice a week, thirteen times a year, cuts the term and the interest.'],f:'Bi-weekly payment = monthly payment ÷ 2 × 13 ÷ 12',
+ fields:[num('bal','Loan balance',300000,'$',1000,1e9),num('rate','Interest rate',6.5,'%',0,50),num('years','Remaining term',30,['yrs'],1,50)],
+ run(v){const n=v.years*12,m=pmt(v.bal,v.rate,n),bw=m*13/12;
+  const walk=(payment)=>{const r=v.rate/1200;let b=v.bal,k=0,it=0;while(b>0.005&&k<1200){const c=b*r,pr=Math.min(b,payment-c);b-=pr;it+=c;k++}return{k,i:it}};
+  const a=walk(m),b=walk(bw),inYear=n/12;
+  return{main:[['Months saved'],String(a.k-b.k)],rows:[R(['Monthly payment'],'$'+f2(m)),R(['Bi-weekly payment'],'$'+f2(bw)),R(['Total per year'],'$'+f2(m*12)),R(['Bi-weekly total per year'],'$'+f2(bw*26)),R(['Months to clear, monthly'],String(a.k)),R(['Months to clear, bi-weekly'],String(b.k)),R(['Months saved'],String(a.k-b.k)),R(['Years saved'],fN((a.k-b.k)/12,1)),R(['Interest, monthly schedule'],'$'+f2(a.i)),R(['Interest, bi-weekly schedule'],'$'+f2(b.i)),R(['Interest saved'],'$'+f2(a.i-b.i))]}}},
+{id:'rule-of-72',c:'financial',i:'⏱️',pop:1,n:['Rule of 72 Calculator'],d:['Find how long money takes to double at a given annual return, using the rule of 72 and the exact calculation.'],f:'Years to double = 72 ÷ annual rate, exact = ln(2) ÷ ln(1 + r)',
+ fields:[num('r','Annual return',7,'%',0.1,99,0.1),num('x','Amount',10000,'$',0,1e12)],
+ run(v){const r=v.r/100,approx=72/v.r,exact=Math.log(2)/Math.log(1+r);
+  return{main:[['Years to double'],fN(approx,1)],rows:[R(['Annual return'],fN(v.r,2)+'%'),R(['Rule of 72 estimate'],fN(approx,1)+' years'),R(['Exact years to double'],fN(exact,1)+' years'),R(['Amount doubles to'],'$'+f0(v.x*2)),R(['Gain over that time'],'$'+f0(v.x))]}}},
 ];
 const byId=Object.fromEntries(CALCS.map(c=>[c.id,c]));
 
