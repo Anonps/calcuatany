@@ -2,30 +2,60 @@
 import Base from '../layouts/Base.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { CALCS, CATS } from '../lib/calcs.js';
+const popular = CALCS.filter(c => c.pop).slice(0, 8);
 ---
-<Base title="CalcuAtAny – Free Online Calculators" description="Fast, accessible free calculators: financial, health, math, date and unit conversion. Everything runs in your browser." path="/">
+<Base title="CalcuAtAny – Free, Private Online Calculators" description="Free financial, health, math and date calculators with formulas, worked examples and clear assumptions. Your inputs stay in your browser." path="/">
 <section class="hero">
-  <h1>Every calculator you need, <span>in one place</span></h1>
-  <p>Mortgage, loan, tax and investment calculators, plus health, math, date and conversion tools — fast, private and free. Everything runs in your browser.</p>
-  <div class="search"><input type="search" id="q" placeholder="Search calculators…" aria-label="Search calculators"></div>
+  <p class="eyebrow">Fast, transparent and private by design</p>
+  <h1>Calculators that explain the answer — <span>without sending your numbers anywhere</span></h1>
+  <p>Calculate mortgages, loans, savings, health metrics and more. Every tool runs in your browser and includes the formula, a worked example and the assumptions behind the result.</p>
+  <div class="search"><input type="search" id="q" placeholder="Search calculators…" aria-label="Search calculators" autocomplete="off"></div>
 </section>
-<div class="cats" role="group" aria-label="Categories">
-  <button class="chip" data-c="all" aria-pressed="true">All</button>
-  {CATS.map(c => <button class="chip" data-c={c.id} aria-pressed="false">{c.n[0]}</button>)}
-</div>
-<div class="grid" id="grid" role="list">
-  {CALCS.map(c => (
-    <a class="card" role="listitem" href={`/${c.id}/`} data-c={c.c} data-s={(c.n[0] + ' ' + c.d[0]).toLowerCase()}>
-      <span class="ico" aria-hidden="true">{c.i}</span>
-      <span><b>{c.n[0]}</b><small>{CATS.find(x => x.id === c.c).n[0]}</small></span>
-    </a>))}
-</div>
-<p id="none" hidden>No calculators found</p>
+
+<section class="benefits" aria-label="Why use CalcuAtAny">
+  <div><strong>🔒 Private by design</strong><span>Your calculator inputs stay on your device.</span></div>
+  <div><strong>🔎 Transparent results</strong><span>See the formula, example and limitations.</span></div>
+  <div><strong>⚡ Fast and free</strong><span>No account, download or sign-up required.</span></div>
+</section>
+
+<section id="popular-section">
+  <h2 class="sect">Popular calculators</h2>
+  <div class="grid popular-grid">
+    {popular.map(c => (
+      <a class="card" href={`/${c.id}/`}>
+        <span class="ico" aria-hidden="true">{c.i}</span>
+        <span><b>{c.n[0]}</b><small>{c.d[0]}</small></span>
+      </a>))}
+  </div>
+</section>
+
+<section aria-labelledby="all-calculators">
+  <h2 class="sect" id="all-calculators">Browse all calculators</h2>
+  <div class="cats" role="group" aria-label="Filter calculators by category">
+    <button class="chip" data-c="all" aria-pressed="true">All</button>
+    {CATS.map(c => <button class="chip" data-c={c.id} aria-pressed="false">{c.n[0]}</button>)}
+  </div>
+  <div class="grid" id="grid" role="list">
+    {CALCS.map(c => (
+      <a class="card" role="listitem" href={`/${c.id}/`} data-c={c.c} data-s={(c.n[0] + ' ' + c.d[0]).toLowerCase()}>
+        <span class="ico" aria-hidden="true">{c.i}</span>
+        <span><b>{c.n[0]}</b><small>{CATS.find(x => x.id === c.c).n[0]}</small></span>
+      </a>))}
+  </div>
+  <p id="none" class="empty" hidden aria-live="polite"></p>
+</section>
+
+<section class="home-about article" aria-labelledby="how-it-works">
+  <h2 id="how-it-works">Useful numbers, with the method included</h2>
+  <p>A useful calculator should do more than display a number. Each CalcuAtAny tool documents how the result is produced, shows a worked example and explains the assumptions that may affect a real-world decision.</p>
+  <p>Calculations run locally in your browser. The values you enter are not sent to our server. Financial and health results are general estimates, not professional advice; use the cited sources and page limitations to decide when to consult a qualified professional.</p>
+  <p><a href="/about/">Learn how CalcuAtAny works</a> · <a href="/editorial-policy/">Read our editorial and testing standards</a></p>
+</section>
 <AdSlot />
 <script>
 const cards=[...document.querySelectorAll('#grid .card')],chips=[...document.querySelectorAll('.chip')],q=document.getElementById('q') as HTMLInputElement,none=document.getElementById('none')!;
-let cat='all';
-const draw=()=>{let n=0;cards.forEach(c=>{const ok=(cat==='all'||c.dataset.c===cat)&&c.dataset.s!.includes(q.value.toLowerCase());c.hidden=!ok;if(ok)n++});none.hidden=n>0;chips.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===cat)))};
-chips.forEach(b=>b.onclick=()=>{cat=b.dataset.c!;draw()});q.oninput=draw;
+let cat='all',searchTimer;
+const draw=()=>{let n=0;cards.forEach(c=>{const ok=(cat==='all'||c.dataset.c===cat)&&c.dataset.s!.includes(q.value.trim().toLowerCase());c.hidden=!ok;if(ok)n++});none.hidden=n>0;none.textContent=n?'':'No calculators match your search.';chips.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===cat)))};
+chips.forEach(b=>b.onclick=()=>{cat=b.dataset.c!;draw();window.gtag?.('event','category_filter',{calculator_category:cat})});q.oninput=()=>{draw();clearTimeout(searchTimer);if(q.value.trim())searchTimer=setTimeout(()=>window.gtag?.('event','site_search',{search_result_count:cards.filter(c=>!c.hidden).length}),800)};
 </script>
 </Base>

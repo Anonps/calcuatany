@@ -9,17 +9,17 @@ export default {
     `Enter the "Sample mean" — the average you actually observed.`,
     `Enter the "Hypothesised mean", which is the value the null hypothesis says the population mean equals. Choosing this before seeing the data is what keeps the test honest.`,
     `Enter the "Sample standard deviation", which measures the spread of your observations.`,
-    `Enter the "Sample size". It must be at least 2, since a standard deviation cannot be estimated from a single observation. Read the "T statistic" and "Degrees of freedom" as the two outputs that matter.`
+    `Enter the "Sample size". It must be at least 2, since a standard deviation cannot be estimated from a single observation. Read the two-sided p-value first, then use the t statistic, degrees of freedom and direction to understand how that probability was obtained.`
   ],
   example: {
     title: "Example: a sample mean of 72 tested against a hypothesised 70",
     text: [
       `Suppose a sample of 24 observations has a mean of 72, a standard deviation of 10, and the value being tested is 70. The standard error is 10 / √24, which is 2.0412.`,
-      `The difference between the sample mean and the hypothesised mean is 2, so the test statistic is 2 / 2.0412, which is 0.9798, with 23 degrees of freedom. A |t| of 0.98 is well inside the 1.96 reference value, so the sample is not far enough from 70 to be distinguished from ordinary sampling variation.`
+      `The difference between the sample mean and the hypothesised mean is 2, so the test statistic is 2 / 2.0412, which is 0.9798, with 23 degrees of freedom. The exact two-sided Student t p-value is about 0.3375, which is above 0.05, so this sample does not provide statistically significant evidence that the population mean differs from 70.`
     ]
   },
   interpret: [
-    `The reference values in the result give a quick reading. A |t| above 1.96 clears the conventional 5% threshold and above 2.58 the 1% threshold, both of which assume large samples.`,
+    `The two-sided p-value is calculated from the Student t distribution using the displayed degrees of freedom. A value below 0.05 is conventionally described as statistically significant at the 5% level, but that cutoff should not replace context, study design or effect size. Smaller samples require more extreme t statistics than large samples for the same p-value.`,
     `The sign matters less than the magnitude. What a t-test settles is whether the difference is larger than sampling variation alone would readily produce.`,
     `A significant result says the sample is unlikely to have come from a population with that mean. It does not say by how much the population mean differs, and it does not rule out a small real effect.`
   ],
@@ -31,7 +31,7 @@ export default {
   faqs: [
     { q: "What does a t-test actually test?", a: "It tests whether a sample mean differs from a value you stated in advance by more than ordinary sampling variation would explain. The result is a statistic and a set of degrees of freedom, not a yes or no." },
     { q: "How many degrees of freedom do I use?", a: "For a one-sample t-test it is n − 1, because one degree of freedom is spent estimating the mean. With 24 observations that is 23." },
-    { q: "What does |t| above 1.96 mean?", a: "That the result clears the conventional 5% threshold for a two-sided test when the sample is large. With smaller samples the threshold is larger, which is what the t distribution accounts for." },
+    { q: "How do I interpret the two-sided p-value?", a: "It is the probability, under the null hypothesis and model assumptions, of observing a t statistic at least as extreme in either direction. A p-value below 0.05 is often called statistically significant, but it is not the probability that the null hypothesis is true and it does not measure the size or importance of an effect." },
     { q: "Why use the t distribution instead of the normal one?", a: "Because the population standard deviation is not known and is estimated from the sample. That estimate adds uncertainty, and the t distribution is wider in the tails to reflect it." },
     { q: "Does a small t value mean the result is wrong?", a: "No. It means the sample mean is close to the value being tested, so the two cannot be distinguished with the sample you have. That is often a perfectly good outcome." },
     { q: "What if my data is not normally distributed?", a: "The one-sample t-test tolerates mild departures from normality well, especially with a reasonably large sample. With a small sample and strongly skewed data, a test that does not assume normality is safer." }

@@ -4,6 +4,13 @@ const { title, description, path = '/', image = '/og/default.jpg' } = Astro.prop
 const full = path === '/' ? title : `${title} – CalcuAtAny`;
 const url = new URL(path, Astro.site).href;
 const img = new URL(image, Astro.site).href;
+const siteLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': new URL('/#organization', Astro.site).href, name: 'CalcuAtAny', url: new URL('/', Astro.site).href, logo: new URL('/icon.svg', Astro.site).href, email: 'contact@calcuatany.com' },
+    { '@type': 'WebSite', '@id': new URL('/#website', Astro.site).href, url: new URL('/', Astro.site).href, name: 'CalcuAtAny', description: 'Free, private online calculators with formulas, examples and clear assumptions.', publisher: { '@id': new URL('/#organization', Astro.site).href }, inLanguage: 'en' }
+  ]
+});
 import { adsenseOn, ADSENSE } from '../lib/adsense.js';
 ---
 <!doctype html>
@@ -18,6 +25,7 @@ import { adsenseOn, ADSENSE } from '../lib/adsense.js';
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content={full}><meta name="twitter:description" content={description}><meta name="twitter:image" content={img}><meta name="twitter:image:alt" content={full}>
 <meta name="theme-color" content="#4f46e5">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script type="application/ld+json" set:html={siteLd}></script>
 <script is:inline>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
 {/* Google Analytics 4 in Consent Mode v2. Every storage category is denied before the
     tag loads, so no cookie is ever set and no consent banner is required - the tag
