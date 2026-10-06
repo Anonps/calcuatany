@@ -37,7 +37,7 @@ const iso=d=>d.toISOString().slice(0,10);
 const R=(l,v)=>[l,v];
 function loanChart(P,apr,n,extra=0,taxIns=0){const r=apr/1200,m=pmt(P,apr,n);let b=P,ci=0,cp=0,bal=[P],int=[0],pay=[0];
  for(let i=1;i<=n&&b>0.005;i++){const it=b*r;let pr=m-it+extra;if(pr>b)pr=b;b-=pr;ci+=it;cp+=pr+it;bal.push(b);int.push(ci);pay.push(cp)}
- const parts=[['Principal',P,'#2f7de1'],['Interest',ci,'#7fb800']];if(taxIns>0)parts.push(['Taxes & insurance',taxIns,'#f5a623']);
+ const parts=[['Principal',P,'#2f7de1'],['Interest',ci,'#7fb800']];if(taxIns>0)parts.push(['Taxes, insurance & other',taxIns,'#f5a623']);
  return{donut:parts,interest:ci,line:{xl:'Month',series:[['Balance','#2f7de1',bal],['Interest paid','#7fb800',int],['Total paid','#b00020',pay]]}}}function amort(P,apr,months,extra=0){const r=apr/1200,m=pmt(P,apr,months);let b=P,rows=[],yi=0,yp=0,k=months;
  for(let i=1;i<=months&&b>0.005;i++){const it=b*r;let pr=m+extra-it;if(pr>b)pr=b;b=Math.max(0,b-pr);k=i;yi+=it;yp+=pr;
   if(i%12===0||b<=0.005)rows.push([Math.ceil(i/12),f2(yp),f2(yi),f2(b)]),yi=0,yp=0}
@@ -57,6 +57,12 @@ const solveRate=(amt,pay,n,hi=2.99)=>{if(!(amt>0&&n>0))return 0;
 // compounded n times per year over t years.
 const fvSeries=(p,pmt_,r,t,n)=>{const i=r/n;let v=p*(1+i)**(n*t),g=(Math.pow(1+i,n*t)-1)/i;return v+pmt_*g};
 const frac=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+// Regularized incomplete beta for an exact two-sided Student t p-value. The
+// continued fraction is stable across the calculator's supported sample sizes.
+const logGamma=z=>{const p=[.9999999999998099,676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*z))-logGamma(1-z);z-=1;let x=p[0];for(let i=1;i<p.length;i++)x+=p[i]/(z+i);const t=z+7.5;return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(t)-t+Math.log(x)};
+const betaFraction=(a,b,x)=>{const MAX=200,EPS=3e-14,TINY=1e-300;let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<TINY)d=TINY;d=1/d;let h=d;for(let m=1;m<=MAX;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<TINY)d=TINY;c=1+aa/c;if(Math.abs(c)<TINY)c=TINY;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<TINY)d=TINY;c=1+aa/c;if(Math.abs(c)<TINY)c=TINY;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<EPS)break}return h};
+const regBeta=(x,a,b)=>{if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(logGamma(a+b)-logGamma(a)-logGamma(b)+a*Math.log(x)+b*Math.log1p(-x));return x<(a+1)/(a+b+2)?bt*betaFraction(a,b,x)/a:1-bt*betaFraction(b,a,1-x)/b};
+const studentTP=(t,df)=>regBeta(df/(df+t*t),df/2,.5);
 const CONV={
  length:{n:['Length'],u:{m:['Meter',1],km:['Kilometer',1000],cm:['Centimeter',.01],mm:['Millimeter',.001],mi:['Mile',1609.344],yd:['Yard',.9144],ft:['Foot',.3048],in:['Inch',.0254]}},
  weight:{n:['Weight'],u:{kg:['Kilogram',1],g:['Gram',.001],mg:['Milligram',1e-6],lb:['Pound',.45359237],oz:['Ounce',.028349523],t:['Metric ton',1000]}},
@@ -71,12 +77,17 @@ const CALCS=[
  fields:[num('price','Home price',300000,'$',1,1e9),num('down','Down payment',60000,'$',0,1e9),num('years','Loan term',30,['yrs'],1,50),num('rate','Interest rate',6.5,'%',0,50),num('tax','Property tax / year',3600,'$',0,1e8),num('ins','Insurance / year',1200,'$',0,1e8),num('hoa','HOA dues / month',0,'$',0,1e5),num('pmi','PMI rate / year',0.6,'%',0,5,0.01),num('extra','Extra monthly payment',0,'$',0,1e5)],
  run(v){const P=v.price-v.down;if(P<=0)return{error:['Down payment must be less than price']};const n=v.years*12,m=pmt(P,v.rate,n),t=v.tax/12,i=v.ins/12;
   const dp=v.price>0?v.down/v.price:0,pmi=dp<0.2?P*v.pmi/100/12:0,total=m+t+i+pmi+v.hoa;
-  const am=amort(P,v.rate,n,v.extra),k=am.months||n,ch=loanChart(P,v.rate,n,v.extra,total*k);
+  const am=amort(P,v.rate,n,v.extra),k=am.months||n;
+  // Model automatic PMI removal at 78% of the original home value instead of
+  // incorrectly charging the initial premium for the entire mortgage term.
+  let pmiMonths=0,b=P;const mr=v.rate/1200,threshold=v.price*.78;
+  while(pmi>0&&pmiMonths<k&&b>threshold+.005){const interest=b*mr;const principal=Math.min(b,m+v.extra-interest);b=Math.max(0,b-principal);pmiMonths++}
+  const recurring=(t+i+v.hoa)*k+pmi*pmiMonths,ch=loanChart(P,v.rate,n,v.extra,recurring);
   const rows=[R(['Principal & interest'],'$'+f2(m)),R(['Property tax'],'$'+f2(t)),R(['Insurance'],'$'+f2(i))];
-  if(pmi>0)rows.push(R(['PMI'],'$'+f2(pmi)));
+  if(pmi>0){rows.push(R(['Initial PMI'],'$'+f2(pmi)));rows.push(R(['Payment after PMI ends'],'$'+f2(total-pmi)));rows.push(R(['Estimated PMI duration'],pmiMonths+' months'));rows.push(R(['Estimated total PMI'],'$'+f2(pmi*pmiMonths)))}
   if(v.hoa>0)rows.push(R(['HOA dues'],'$'+f2(v.hoa)));
-  rows.push(R(['Loan amount'],'$'+f2(P)),R(['Down payment'],fN(dp*100,1)+'%'),R(['Total interest'],'$'+f2(ch.interest)),R(['Payments'],k),R(['Total of all payments'],'$'+f2(total*k)));
-  return{main:[['Monthly payment'],'$'+f2(total)],rows,table:am,chart:ch}}},
+  rows.push(R(['Loan amount'],'$'+f2(P)),R(['Down payment'],fN(dp*100,1)+'%'),R(['Total interest'],'$'+f2(ch.interest)),R(['Payments'],k),R(['Estimated total paid'],'$'+f2(P+ch.interest+recurring)));
+  return{main:[['Initial monthly payment'],'$'+f2(total)],rows,table:am,chart:ch}}},
 {id:'loan',c:'financial',i:'🏦',pop:1,n:['Loan Calculator'],d:['Calculate payments and total interest on any fixed-rate loan.'],f:'M = P·r / (1 − (1+r)^−n)',
  fields:[num('amt','Loan amount',20000,'$',1,1e9),num('rate','Interest rate',7,'%',0,60),num('years','Term',5,['yrs'],.1,50)],
  run(v){const n=Math.round(v.years*12),m=pmt(v.amt,v.rate,n);return{main:[['Monthly payment'],'$'+f2(m)],rows:[R(['Total paid'],'$'+f2(m*n)),R(['Total interest'],'$'+f2(m*n-v.amt)),R(['Payments'],n)],table:amort(v.amt,v.rate,n),chart:loanChart(v.amt,v.rate,n)}}},
@@ -206,13 +217,14 @@ const CALCS=[
  run(v){const t=v.housing+v.other,d=v.inc>0?t/v.inc:0,over=k=>d<=k?'Within':'$'+f0(Math.max(0,v.inc*k-t))+' over';
   return{main:[['DTI ratio'],fN(d*100,1)+'%'],rows:[R(['Gross monthly income'],'$'+f0(v.inc)),R(['Housing costs'],'$'+f0(v.housing)),R(['Other debts'],'$'+f0(v.other)),R(['Total monthly debts'],'$'+f0(t)),
    R(['Guideline 28%'],over(.28)),R(['Upper limit 36%'],over(.36)),R(['Absolute maximum 43%'],over(.43))]}}},
-{id:'pmi',c:'financial',i:'🛡️',pop:1,n:['PMI Calculator'],d:['Estimate private mortgage insurance, and the month you can ask the lender to remove it.'],f:'PMI = loan × annual rate ÷ 12, payable until the balance reaches 78% of the original price',
+{id:'pmi',c:'financial',i:'🛡️',pop:1,n:['PMI Calculator'],d:['Estimate private mortgage insurance, the 80% borrower-request point and the scheduled 78% automatic termination point.'],f:'Monthly PMI = loan × annual PMI rate ÷ 12; request threshold = 80% of original value; automatic threshold = 78%',
  fields:[num('price','Home price',350000,'$',20000,1e9),num('down','Down payment',17500,'$',0,1e9),num('rate','Interest rate',6.5,'%',0,50),num('years','Loan term',30,['yrs'],1,50),num('pmi','PMI rate / year',0.6,'%',0,5,0.01)],
  run(v){const L=v.price-v.down;if(L<=0)return{error:['Down payment must be less than the home price']};
-  const n=v.years*12,need=v.down/v.price<0.2,m=pmt(L,v.rate,n),tgt=v.price*0.78;
-  let b=L,k=0;while(b>tgt&&k<n){b=Math.max(0,b-(m-b*v.rate/1200));k++}
+  const n=v.years*12,need=v.down/v.price<0.2,m=pmt(L,v.rate,n),requestTarget=v.price*.80,autoTarget=v.price*.78;
+  let b=L,k=0,k80=0,k78=0;while(b>autoTarget&&k<n){b=Math.max(0,b-(m-b*v.rate/1200));k++;if(!k80&&b<=requestTarget)k80=k;if(!k78&&b<=autoTarget)k78=k}
   const mi=need?L*v.pmi/100/12:0;
-  return{main:[['Monthly PMI'],'$'+f2(mi)],rows:[R(['Loan amount'],'$'+f0(L)),R(['Down payment share'],fN(v.down/v.price*100,1)+'%'),R(['PMI required'],need?'Yes — under 20% down':'No — 20% or more'),R(['Removal target (78% of price)'],'$'+f0(tgt)),R(['Months to reach it'],k?k+' of '+n:'Already reached'),R(['Total PMI paid'],'$'+f2(mi*k)),R(['Cancellation point'],fN(tgt/L*100,1)+'% LTV')]}}},
+  const status=need?'Yes — under 20% down':'No — 20% or more down';
+  return{main:[['Monthly PMI'],'$'+f2(mi)],rows:[R(['Loan amount'],'$'+f0(L)),R(['Down payment share'],fN(v.down/v.price*100,1)+'%'),R(['PMI required'],status),R(['Request threshold (80% of price)'],'$'+f0(requestTarget)),R(['Estimated request point'],need?(k80?k80+' months':'Not reached'):'Not applicable'),R(['Automatic threshold (78% of price)'],'$'+f0(autoTarget)),R(['Estimated automatic termination'],need?(k78?k78+' months':'Not reached'):'Not applicable'),R(['Estimated PMI through 78% point'],'$'+f2(mi*(k78||0)))]}}},
 {id:'payoff',c:'financial',i:'🎯',pop:1,n:['Loan Payoff Calculator'],d:['See how much faster an extra monthly payment clears a balance, and how much interest it saves.'],f:'Balance(t) = Balance(t−1)·(1 + r/12) − payment',
  fields:[num('bal','Current balance',20000,'$',1,1e8),num('rate','Annual interest rate',12,'%',0,60,0.1),num('min','Minimum monthly payment',500,'$',1,1e7),num('extra','Extra monthly payment',0,'$',0,1e7)],
  run(v){const walk=(x)=>{const i=v.rate/1200;let b=v.bal,k=0,it=0;
@@ -250,9 +262,10 @@ const CALCS=[
   return{main:[['Standard error of the mean'],fN(se,4)],rows:[R(['Sample standard deviation'],fN(v.sd,4)),R(['Sample size'],String(n)),R(['Standard error of the mean'],fN(se,4)),
    R(['Margin of error at ±2 SE'],fN(2*se,4)),R(['Observed proportion'],fN(v.p*100,2)+'%'),R(['Sample size for proportion'],String(np)),R(['Standard error of the proportion'],fN(sep*100,2)+'%'),R(['Margin of error at ±2 SE'],fN(2*sep*100,2)+'%')]}}},
 {id:'t-calculator',c:'math',i:'📐',pop:1,n:['T-Test Calculator'],d:['Run a one-sample Student t-test: is the observed sample mean significantly different from a stated value?'],f:'t = (x̄ − μ₀) / (s / √n), with n − 1 degrees of freedom',
- fields:[num('m','Sample mean',72,'',0,1e9),num('mu','Hypothesised mean',70,'',0,1e9),num('s','Sample standard deviation',10,'',0.0001,1e9),num('n','Sample size',24,'',2,1e6)],
- run(v){const n=Math.round(v.n),se=v.s/Math.sqrt(n),t=(v.m-v.mu)/se,df=n-1,a=Math.abs(t);
-  return{main:[['T statistic'],(t>=0?'+':'')+fN(t,4)],rows:[R(['Sample mean'],fN(v.m,4)),R(['Hypothesised mean'],fN(v.mu,4)),R(['Difference'],(v.m-v.mu>=0?'+':'')+fN(v.m-v.mu,4)),R(['Standard error'],fN(se,4)),R(['Degrees of freedom'],String(df)),R(['Magnitude'],'|t| = '+fN(a,4)),R(['Direction'],t>0?'sample mean above the hypothesised value':'sample mean below the hypothesised value'),R(['Reference values'],'|t| > 1.96 exceeds the usual 5% threshold; |t| > 2.58 the 1% threshold')]}}},
+ fields:[num('m','Sample mean',72,'',-1e9,1e9),num('mu','Hypothesised mean',70,'',-1e9,1e9),num('s','Sample standard deviation',10,'',0.0001,1e9),num('n','Sample size',24,'',2,1e6)],
+ run(v){const n=Math.round(v.n),se=v.s/Math.sqrt(n),t=(v.m-v.mu)/se,df=n-1,a=Math.abs(t),p=studentTP(a,df);
+  const reading=p<.01?'Statistically significant at the 1% level':p<.05?'Statistically significant at the 5% level':'Not statistically significant at the 5% level';
+  return{main:[['Two-sided p-value'],fN(p,6)],rows:[R(['T statistic'],(t>=0?'+':'')+fN(t,4)),R(['Sample mean'],fN(v.m,4)),R(['Hypothesised mean'],fN(v.mu,4)),R(['Difference'],(v.m-v.mu>=0?'+':'')+fN(v.m-v.mu,4)),R(['Standard error'],fN(se,4)),R(['Degrees of freedom'],String(df)),R(['Magnitude'],'|t| = '+fN(a,4)),R(['Direction'],t>0?'sample mean above the hypothesised value':t<0?'sample mean below the hypothesised value':'sample mean equals the hypothesised value'),R(['Interpretation'],reading)]}}},
 {id:'capital-gains-tax',c:'financial',i:'🏛️',pop:1,n:['Capital Gains Tax Calculator'],d:['Work out the tax on a capital gain or loss, applying the short-term or long-term rate to the amount held.'],f:'Taxable gain = sale price − basis − annual exempt amount',
  fields:[num('price','Sale price',50000,'$',0,1e9),num('basis','Cost basis',35000,'$',0,1e9),num('months','Months held',24,['mths'],0,600),num('exempt','Annual exempt amount',0,'$',0,1e6),num('str','Short-term rate',37,'%',0,60),num('ltr','Long-term rate',15,'%',0,60)],
  run(v){const gain=v.price-v.basis,held=v.months>=12,lt=held?'Long-term':'Short-term',rate=held?v.ltr:v.str;

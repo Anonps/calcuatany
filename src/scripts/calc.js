@@ -37,6 +37,12 @@ const commaNum = v => /^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(v) ? v.replace(/,/g, '
 const isoLocal = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1800); };
+// Privacy-safe analytics: event names and calculator IDs only. Never send inputs,
+// results, query strings or other values a visitor enters.
+const track = (name, extra = {}) => {
+  if (typeof window.gtag !== 'function') return;
+  window.gtag('event', name, { calculator_id: id, calculator_category: c.c, ...extra });
+};
 
 if (c.sci) sci($('#sci')); else tool();
 
@@ -47,7 +53,7 @@ function tool() {
   (c.conv ? [] : c.fields).forEach(f => meta[f.id] = f);
   if (c.conv) { meta.val = { t: 'number', min: -1e15, max: 1e15 }; }
   const params = new URLSearchParams(location.search);
-  let last = null, curCat = null;
+  let last = null, curCat = null, interacted = false, completionTimer;
   const priv = id === 'password';
   if (priv) LS.set('hist', LS.get('hist', []).filter(x => x.id !== id));
 
@@ -82,8 +88,9 @@ function tool() {
     const v = read(); out.replaceChildren(); last = null;
     if (!v) return;
     const r = c.conv ? convRun(v) : c.run(v);
-    if (r.error) { out.append(el('p', { class: 'msg', role: 'alert' }, L(r.error))); return; }
+    if (r.error) { out.append(el('p', { class: 'msg', role: 'alert' }, L(r.error))); if (interacted) track('calculator_error', { error_type: 'calculation_rule' }); return; }
     last = r;
+    if (interacted) { clearTimeout(completionTimer); completionTimer = setTimeout(() => track('calculator_complete'), 700); }
     const res = el('div', { class: 'result' }, el('small', {}, L(r.main[0])), el('div', { class: 'big' }, r.main[1]));
     if (r.rows) res.append(el('div', { class: 'rows' }, r.rows.map(x => el('div', {}, el('small', {}, L(x[0])), el('b', {}, String(x[1]))))));
     out.append(res);
@@ -98,20 +105,20 @@ function tool() {
   };
   fields.forEach(({ i }) => { if (i.dataset.off) { const t = new Date(); i.value = isoLocal(new Date(t.getFullYear(), t.getMonth(), t.getDate() + Number(i.dataset.off))); } });
   const defaults = {}; fields.forEach(({ i, id: k }) => defaults[k] = i.value);
-  fields.forEach(({ i, id: k }) => { if (params.has(k)) i.value = params.get(k); i.addEventListener('input', upd); });
+  fields.forEach(({ i, id: k }) => { if (params.has(k)) i.value = params.get(k); i.addEventListener('input', () => { if (!interacted) { interacted = true; track('calculator_start'); } upd(); }); });
   sync(); fields.forEach(({ i, id: k }) => { if (params.has(k)) i.value = params.get(k); });
 
   const copyText = async s => {
     try { await navigator.clipboard.writeText(s); toast('Password copied'); }
     catch { const t = el('textarea', { style: 'position:fixed;opacity:0' }); t.value = s; document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} t.remove(); toast(ok ? 'Password copied' : 'Copy failed'); }
   };
-  $('#save').onclick = () => { if (!last) return; if (priv) { copyText(last.main[1]); return; } const h = LS.get('hist', []); h.unshift({ id, r: last.main[1], ts: Date.now() }); LS.set('hist', h.slice(0, 20)); toast('Saved'); drawHist(); };
+  $('#save').onclick = () => { if (!last) return; if (priv) { copyText(last.main[1]); track('result_copy'); return; } const h = LS.get('hist', []); h.unshift({ id, r: last.main[1], ts: Date.now() }); LS.set('hist', h.slice(0, 20)); toast('Saved'); drawHist(); track('result_save'); };
   $('#share').onclick = async () => {
     const p = new URLSearchParams(); if (!priv) fields.forEach(({ i, id: k }) => p.set(k, i.value));
     const u = location.origin + location.pathname + (p.toString() ? '?' + p : '');
-    try { if (navigator.share) await navigator.share({ title: document.title, url: u }); else { await navigator.clipboard.writeText(u); toast('Link copied'); } } catch {}
+    try { if (navigator.share) await navigator.share({ title: document.title, url: u }); else { await navigator.clipboard.writeText(u); toast('Link copied'); } track('result_share'); } catch {}
   };
-  $('#reset').onclick = () => { fields.forEach(({ i, id: k }) => i.value = defaults[k]); curCat = null; upd(); };
+  $('#reset').onclick = () => { fields.forEach(({ i, id: k }) => i.value = defaults[k]); curCat = null; upd(); track('calculator_reset'); };
   const rg = $('#regen'); if (rg) rg.onclick = upd;
   drawHist(); upd();
 }

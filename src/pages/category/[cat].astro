@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { CALCS, CATS } from '../../lib/calcs.js';
 import { hubs } from '../../lib/hubs.js';
+import { HUB_GROUPS } from '../../lib/hub-groups.js';
 
 export function getStaticPaths() {
   return Object.keys(hubs).map(k => ({ params: { cat: k } }));
@@ -11,17 +12,30 @@ const { cat } = Astro.params;
 const hub = hubs[cat];
 const meta = CATS.find(x => x.id === cat);
 const list = CALCS.filter(x => x.c === cat);
+const groups = HUB_GROUPS[cat] || [];
+const byId = new Map(list.map(calc => [calc.id, calc]));
 ---
 <Base title={hub.title} description={hub.desc} path={`/category/${cat}/`}>
   <div class="crumbs"><a href="/">Home</a> › {meta.n[0]}</div>
   <h1 class="t">{hub.title}</h1>
   {hub.intro.map(p => <p class="lead">{p}</p>)}
-  <div class="grid">
-    {list.map(c => (
-      <a class="card" href={`/${c.id}/`}>
-        <span class="ico" aria-hidden="true">{c.i}</span>
-        <span><b>{c.n[0]}</b><small>{c.d[0]}</small></span>
-      </a>))}
+  <nav class="jump" aria-label={`${hub.title} sections`}>
+    {groups.map((group, i) => <a href={`#group-${i + 1}`}>{group.title}</a>)}
+  </nav>
+  <div class="hub-groups">
+    {groups.map((group, i) => (
+      <section class="hub-group" id={`group-${i + 1}`}>
+        <h2>{group.title}</h2>
+        <p>{group.description}</p>
+        <div class="grid">
+          {group.ids.map(id => byId.get(id)).filter(Boolean).map(c => (
+            <a class="card" href={`/${c.id}/`}>
+              <span class="ico" aria-hidden="true">{c.i}</span>
+              <span><b>{c.n[0]}</b><small>{c.d[0]}</small></span>
+            </a>))}
+        </div>
+      </section>
+    ))}
   </div>
   <AdSlot />
   <section class="article">

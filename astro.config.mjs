@@ -1,4 +1,4 @@
-﻿import { defineConfig } from 'astro/config';
+import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -55,4 +55,5 @@ export default defineConfig({
     },
   })],
   build: { inlineStylesheets: 'always' },
+  vite: { server: { allowedHosts: true } },
 });
