@@ -56,8 +56,8 @@ export default {
     }
   ],
   sources: [
-  
+    { name: `FTC: Guides Against Deceptive Pricing (16 CFR Part 233)`, url: `https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-233` },
   ],
-  reviewed: `2026-10-02`,
+  reviewed: `2026-10-07`,
   topic: `finance`
 };
