@@ -1,45 +1,46 @@
 export default {
   title: "Percent Change Calculator",
-  desc: "Work out the percentage change between two values, and see what a given percentage increase or decrease actually runs from or to.",
+  desc: "Calculate percentage change between two values, apply a percentage to a starting value, or reverse a change to find the required starting value.",
   intro: [
-    `Percentage change measures how much a value moved relative to where it started, calculated as (new − old) ÷ old × 100. It is the standard way to describe a change of any size, and the key point is that it is relative to the original value rather than to the new one.`,
-    `That asymmetry is the part that causes trouble. Going from 80 to 100 is a 25% increase, but coming back from 100 to 80 is a 20% decrease, not 25%. The same two values give different percentages depending on direction, because the base changes. Recovering from a 20% fall requires a 25% rise, not 20%.`
+    `For a nonzero baseline, this calculator measures change as (new − original) ÷ |original| × 100. Using the absolute baseline keeps the sign tied to the direction of movement when negative values are entered. For ordinary positive quantities, this is the familiar percentage-change formula.`,
+    `The page also performs a separate apply-or-reverse calculation. It can apply an entered percentage to a starting value and find the starting value that would become the entered new value after that change.`
   ],
   steps: [
-    `Enter the "Original value" — the figure before the change.`,
-    `Enter the "New value" after the change.`,
-    `Read the "Percent change" and note its sign, which shows the direction.`,
-    `Use "Original as a share of the new" and "New as a multiple of the original" to see the relationship from either end.`
+    `Enter the original and new values for the first comparison.`,
+    `If the original is zero, read the result as undefined rather than 0%; there is no nonzero baseline by which to divide the change.`,
+    `Enter a percentage in “Change to apply” and a separate starting value to calculate the resulting value.`,
+    `Use “Starting value needed to reach the new value” to reverse the entered change. A −100% change cannot be reversed because every starting value becomes zero.`
   ],
   example: {
     title: "Example: 80 to 100 is a 25% increase",
     text: [
-      `A value rising from 80 to 100 has a difference of 20. Dividing 20 by the original 80 gives 0.25, which is a 25% increase.`,
-      `The reverse, from 100 to 80, is a difference of −20 against an original of 100, which is −20%. The same movement is described differently because the base is different in each direction.`
+      `The absolute difference is 20. Dividing 20 by the original 80 gives 0.25, so the increase is 25%. Reversing direction from 100 to 80 gives a 20% decrease because the baseline is then 100.`,
+      `Applying the separate default change of 25% to 80 also gives 100. To reach a new value of 100 after a 25% increase, the required starting value is 100 ÷ 1.25 = 80.`
     ]
   },
   interpret: [
-    `Percentage change is relative, so the same absolute move means different things at different levels. A $500 rise is large on $1,000 and small on $50,000.`,
-    `A fall is always larger than the rise that undoes it. After a 50% fall you need a 100% rise to return to where you started.`,
-    `For changes measured over time it is often clearer to give both the percentage and the original figure, because a percentage without its base can be misleading out of context.`
+    `Percentage change is directional. Equal percentage decreases and increases generally do not cancel because the second change uses a different base.`,
+    `A change from zero has an absolute difference but no finite conventional percentage change. Describe the before-and-after values instead.`,
+    `Changes involving negative baselines can be domain-dependent. This calculator divides by the baseline's absolute magnitude; financial or scientific conventions may require another measure.`
   ],
   assumptions: [
-    `The calculation is a single change between two values and assumes the comparison is meaningful, which is not true across different units.`,
-    "It does not handle a series of changes, where compounding applies and the average of the individual percentages is not the overall change.",
-    "It does not distinguish a change in a measured quantity from a change in a price, where the base may itself have moved."
+    `The original and new values use the same unit and represent a meaningful comparison.`,
+    `The comparison uses the absolute original value as denominator so movement upward has a positive sign even from a negative baseline.`,
+    `The apply and reverse calculations use the multiplier 1 + percentage ÷ 100 and do not model a sequence of compounded changes.`,
+    `Rounding is for display; calculations use unrounded values.`
   ],
   faqs: [
-    { q: "How do you calculate percentage change?", a: "Subtract the original from the new value, divide by the original, and multiply by 100. Going from 80 to 100 is (100 − 80) ÷ 80, which is 25%." },
-    { q: "Why is a 50% drop not undone by a 50% rise?", a: "Because the base changes. After falling from 100 to 50, a 50% rise gives 75 rather than 100, so undoing a 50% fall needs a 100% rise." },
-    { q: "Is a percentage increase or decrease better?", a: "A rise of any size is preferable to a fall of any size, but the magnitude is relative. Comparing 10% on one measurement against 10% on another only means something if the bases are comparable." },
-    { q: "What is the difference between percent change and percentage points?", a: "Percentage points are the difference between two percentages. Percent change is relative to a starting value. A rate moving from 5% to 6% is a rise of one percentage point and of 20%." },
-    { q: "Can percent change exceed 100%?", a: "Yes, on an increase. Doubling from 50 to 100 is 100%, and tripling is 200%. On a decrease the figure cannot go below −100%, because a value cannot fall by more than its whole amount." },
-    { q: "How do I find the original from a percent change?", a: "Divide the new value by one plus the change as a decimal. A value of 120 after a 20% rise came from 100." }
+    { q: "Why is change from zero undefined?", a: "Percentage change divides by the original value. Division by zero is undefined, so reporting 0% would be incorrect." },
+    { q: "Why does 80 to 100 differ from 100 to 80?", a: "The first change uses 80 as its base and equals 25%; the reverse uses 100 and equals −20%." },
+    { q: "How do I apply a percentage change?", a: "Multiply the starting value by 1 plus the percentage written as a decimal. For a decrease, the decimal is negative." },
+    { q: "How do I reverse a percentage increase?", a: "Divide the ending value by 1 plus the percentage as a decimal. Divide 120 by 1.20 to reverse a 20% increase." },
+    { q: "Can a decrease be below −100%?", a: "For an ordinary nonnegative quantity, a drop below −100% would imply a negative ending value. Signed quantities can cross zero, but interpretation then depends on context." },
+    { q: "What are percentage points?", a: "They are an absolute difference between percentages. Moving from 5% to 6% is one percentage point, but a 20% relative increase." }
   ],
   sources: [
-    { name: "NIST/SEMATECH e-Handbook of Statistical Methods", url: "https://www.itl.nist.gov/div898/handbook/" },
-    { name: "OpenStax, Introductory Statistics 2e: The Standard Normal Distribution", url: "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution" }
+    { name: "OpenStax: Percents", url: "https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent" },
+    { name: "NIST: Percent change and percent difference", url: "https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/percentch.htm" }
   ],
-  reviewed: "2026-10-05",
+  reviewed: "2026-10-07",
   topic: "math"
 };

@@ -9,7 +9,7 @@ export default {
     `Enter the "Card balance" outstanding today, not the original limit.`,
     `Enter the "Annual interest rate", which is the APR shown on the statement.`,
     `Enter your "Current monthly payment". This is the baseline the calculator compares against.`,
-    `Enter what you will "actually pay" instead. If it is lower than the current payment the balance will grow, and the calculator says so.`
+    `Enter what you will "actually pay" instead. A lower payment may take longer but does not necessarily make the balance grow; the calculator separately checks whether each payment covers the first month's interest and reports "No payoff" when it does not.`
   ],
   example: {
     title: "Example: $8,000 at 22.99% costs $7,323 of interest at the minimum",

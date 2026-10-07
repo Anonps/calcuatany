@@ -15,7 +15,7 @@ export default {
     title: "Example: a value of 11 that is three standard deviations above the mean",
     text: [
       `Suppose a value is 11, the mean is 5 and the standard deviation is 2. The calculation is (11 − 5) / 2, which is 6 / 2, giving a z-score of 3.`,
-      `The value sits three standard deviations above the mean. Because three is more than two, the result falls in the band the calculator reports as more than 3 standard deviations from the mean.`
+      `The value sits exactly three standard deviations above the mean. The calculator therefore reports it as at least 3 standard deviations from the mean.`
     ]
   },
   interpret: [
