@@ -1,45 +1,46 @@
 export default {
   title: "CAGR Calculator",
-  desc: "Calculate the compound annual growth rate between an initial and a final value, with the exact doubling time alongside the rule of 72.",
+  desc: "Calculate compound annual growth rate, overall return, growth multiple and exact implied doubling time from positive endpoint values.",
   intro: [
-    `The compound annual growth rate is the constant yearly rate that takes an initial value to a final value over a number of years, calculated as CAGR = (final ÷ initial) ^ (1 ÷ years) − 1. It answers a question the simple percentage change cannot: what was the equivalent annual rate, assuming growth compounded evenly rather than arriving in one lump.`,
-    `The distinction matters because overall growth and annual growth are not the same number. An investment rising from $10,000 to $25,000 over five years has grown 150% in total, but the annual rate that produces that over five compounding periods is 20.11%, not 30%. The rate is always lower than the simple division of total growth by years, because each year compounds on the previous year's result.`
+    `Compound annual growth rate (CAGR) is the constant annual rate that connects a positive initial value to a positive final value over a stated period: (final ÷ initial)^(1 ÷ years) − 1. It summarizes endpoints and does not claim that the value actually changed smoothly.`,
+    `The calculator also shows overall return, absolute gain or loss and the growth multiple. When CAGR is positive, it reports the exact theoretical doubling time using logarithms. A zero or negative CAGR has no positive doubling time at that unchanged rate.`
   ],
   steps: [
-    `Enter the "Initial value" at the start of the period and the "Final value" at the end.`,
-    `Enter the "Years" the change covers. Partial years are allowed but the result assumes even compounding across the period.`,
-    `Read "Annual growth rate" as the compound figure and "Overall growth" as the simple total change, to see the gap between them.`,
-    `Use "Rule of 72 estimate" as a quick check: dividing 72 by the annual rate should give roughly the time to double.`
+    `Enter positive initial and final values. CAGR based on a zero or negative endpoint is not supported by this real-valued growth model.`,
+    `Enter the elapsed years, including a decimal for a partial year when appropriate.`,
+    `Compare overall return with CAGR. Overall return covers the whole period; CAGR is the annualized rate.`,
+    `Use doubling time only as a mathematical projection at the same positive CAGR, not as a forecast.`
   ],
   example: {
-    title: "Example: $10,000 growing to $25,000 over five years is 20.11% a year",
+    title: "Example: $10,000 to $25,000 in five years",
     text: [
-      `Suppose a value rises from $10,000 to $25,000 across five years. The overall growth is 150%, but dividing that by five would give 30% a year, which is wrong because the gain compounds.`,
-      `The compound rate is (25,000 ÷ 10,000) ^ (1 ÷ 5) − 1, which is 2.5 raised to 0.2, minus one. That is 20.11% a year. The rule of 72 gives 72 ÷ 20.11, which is 3.6 years to double.`
+      `The growth multiple is 2.5 and the overall return is 150%. Applying the CAGR formula gives about 20.11% per year.`,
+      `At a constant 20.11% compound rate, the exact implied doubling time is about 3.78 years. The original path may have been volatile even though CAGR displays one smooth rate.`
     ]
   },
   interpret: [
-    `CAGR smooths a path that was probably uneven. A value that rose steadily and one that jumped in a single year produce the same CAGR, and the rate alone does not describe the risk taken to get there.`,
-    `A negative result is a genuine rate of decline rather than a shortfall against target. It means the value shrank at that compound rate over the period.`,
-    `The rule of 72 is an approximation and is most accurate near six to ten percent. Outside that range the exact doubling time and the rule of 72 diverge, so use the exact figure where precision matters.`
+    `Two investments with identical endpoints and duration have the same CAGR even if one was stable and the other highly volatile. CAGR does not measure risk.`,
+    `Cash added or removed between endpoints can make endpoint CAGR misleading. Investment cash flows generally require a money-weighted or time-weighted return calculation.`,
+    `A negative CAGR describes annualized decline. Doubling time is then marked not applicable rather than shown as a negative number.`
   ],
   assumptions: [
-    `The calculation assumes the change happened evenly and compounded, which is a description of the endpoints rather than a model of the period between them.`,
-    `It ignores contributions, withdrawals and fees. Adding money during the period changes the true growth rate, and the CAGR here describes only the start and end values.`,
-    `Returns are not guaranteed. A historical CAGR describes what happened, not what will happen over a forward period.`
+    `Initial value, final value and elapsed years are positive.`,
+    `No intermediate contributions, withdrawals, distributions or fees are incorporated.`,
+    `The exact doubling time assumes the same positive CAGR continues indefinitely.`,
+    `CAGR is descriptive and does not guarantee a future return.`
   ],
   faqs: [
-    { q: "What does CAGR stand for?", a: "Compound annual growth rate. It is the constant yearly rate of return that would take an initial value to a final value over a given number of years, assuming compounding." },
-    { q: "How do I calculate CAGR?", a: "Divide the final value by the initial value, raise it to the power of one divided by the number of years, then subtract one. A rise from $10,000 to $25,000 over five years gives 20.11%." },
-    { q: "Why is CAGR lower than total growth divided by years?", a: "Because growth compounds. Each year's gain builds on the previous year's balance, so the equivalent annual rate is always lower than the simple average of the total change." },
-    { q: "Does CAGR include contributions and withdrawals?", a: "Not in this calculator. It describes only the start and end values, so money added or removed during the period would make the real growth rate different from what this shows." },
-    { q: "Can CAGR be negative?", a: "Yes. A negative CAGR means the value declined at that compound rate over the period, and the result is a rate of loss rather than a shortfall." },
-    { q: "What is the rule of 72 and how does it relate?", a: "Dividing 72 by the annual rate gives a quick estimate of the years to double. It is close to the exact doubling time for rates around 6% to 10% and drifts either side outside that range." }
+    { q: "What does CAGR mean?", a: "It is the constant compounded annual rate that would connect two positive endpoint values over a specified number of years." },
+    { q: "Is CAGR the same as average annual return?", a: "Not generally. An arithmetic average uses individual yearly returns; CAGR is a geometric endpoint rate." },
+    { q: "Can CAGR be negative?", a: "Yes, when the positive final value is below the positive initial value. It then represents an annualized rate of decline." },
+    { q: "Why is doubling time unavailable for a negative CAGR?", a: "Holding a zero or negative growth rate constant does not make the value double, so a positive doubling time does not exist." },
+    { q: "Does CAGR account for deposits?", a: "No. Intermediate cash flows require another return method; this calculator only uses the start, finish and elapsed time." },
+    { q: "Why must endpoint values be positive?", a: "The standard real-valued CAGR formula uses a ratio and fractional exponent. Zero or sign-changing endpoints do not produce a meaningful standard CAGR." }
   ],
   sources: [
-    { name: "OpenStax, Introductory Statistics 2e: The Standard Normal Distribution", url: "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution" },
-    { name: "NIST/SEMATECH e-Handbook of Statistical Methods", url: "https://www.itl.nist.gov/div898/handbook/" }
+    { name: "Investor.gov: Compound interest", url: "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" },
+    { name: "FINRA: Investment returns", url: "https://www.finra.org/investors/insights/investment-returns" }
   ],
-  reviewed: "2026-10-05",
+  reviewed: "2026-10-07",
   topic: "finance"
 };

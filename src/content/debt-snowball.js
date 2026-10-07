@@ -1,45 +1,46 @@
 export default {
   title: "Debt Snowball vs Avalanche Calculator",
-  desc: "Compare paying off the smallest debt first against the highest interest rate first, with the months and the total interest each ordering costs.",
+  desc: "Compare debt snowball and avalanche payoff using each account's minimum payment plus the same extra monthly budget.",
   intro: [
-    `The debt snowball pays off the smallest balance first and the debt avalanche pays off the highest interest rate first. Both apply the same monthly payment to whichever debt is targeted, and both finish with the same total payment in the end, so the difference is entirely in the order. The snowball clears small balances quickly, which produces visible progress early; the avalanche attacks the most expensive debt, which costs less interest over the whole repayment.`,
-    `The comparison is not always the one people expect. If the smallest debt also carries a high rate, the two methods can produce almost the same result. If the largest balance carries the highest rate, the snowball is the more expensive way to go. Because the outcome depends on the specific numbers rather than on the rule, it is worth running both.`
+    `Both payoff methods keep making every required minimum payment. The debt snowball sends the remaining budget to the smallest balance, while the debt avalanche sends it to the highest interest rate. When a debt closes, its former minimum payment rolls into the remaining debt.`,
+    `The calculator applies monthly interest before payments and holds the total monthly budget constant for both methods. This makes the comparison meaningful; a model that ignores minimum payments or the entered budget does not represent an actual payoff plan.`
   ],
   steps: [
-    `Enter the "Debt 1 balance" and "Debt 1 rate", then the same for Debt 2.`,
-    `Enter the "Monthly payment" you can put towards the debts each month. The same figure is used for both methods, which is what makes the comparison fair.`,
-    `Read "Cheaper method" to see which ordering costs less interest over the full repayment.`,
-    `Compare the two interest figures and the months difference to judge whether the gap is worth paying off in a different order.`
+    `Enter the balance, annual rate and minimum monthly payment for each debt.`,
+    `Enter the extra amount available after both minimums. The displayed total budget is minimum 1 plus minimum 2 plus the extra amount.`,
+    `Compare payoff months, estimated interest and which debt closes first under each strategy.`,
+    `Continue paying the same total budget after the first debt closes to obtain the modeled rollover benefit.`
   ],
   example: {
-    title: "Example: a $3,000 balance at 24% against a $7,000 balance at 9%",
+    title: "Example: when balance and rate point in different directions",
     text: [
-      `Suppose one debt is $3,000 at 24% and the other is $7,000 at 9%, with $500 a month available. The snowball clears the $3,000 first; the avalanche attacks the 24% debt first, which in this case is the same one.`,
-      `When the highest rate sits on the smallest balance the two methods coincide, and the calculator reports the smaller total interest. When the rates and the balances disagree the two diverge, and the difference can run to hundreds of dollars over a year of payments.`
+      `Suppose Debt 1 is $3,000 at 9% with a $100 minimum and Debt 2 is $7,000 at 24% with a $150 minimum. Add $250 extra, creating a $500 monthly budget.`,
+      `The snowball targets Debt 1 and estimates 26 months with $2,606.57 of interest. The avalanche targets Debt 2 and estimates 25 months with $2,068.70 of interest—a difference of $537.87 under these assumptions.`
     ]
   },
   interpret: [
-    `The snowball is often chosen for motivation rather than arithmetic. Paying off a small debt produces a closed account early, and that visible progress keeps people paying.`,
-    `The avalanche is usually chosen for cost. Interest is charged on the balance outstanding, so the more expensive a debt is, the more it costs to leave it standing, and clearing it first removes that cost sooner.`,
-    `Neither method creates spare money on its own. Both need the monthly payment to continue; the ordering only decides which balance the payment lands on while the others are running.`
+    `The avalanche generally minimizes interest because it attacks the highest rate, but equal rates or an overlap between the smallest and highest-rate debt can make the methods identical.`,
+    `The snowball may provide an earlier account closure, which some borrowers value for motivation or simplified cash management.`,
+    `A lower modeled cost does not override account terms. Keep required payments current and verify how issuers calculate minimums and interest.`
   ],
   assumptions: [
-    `The simulation assumes a fixed rate on each debt, no new borrowing, and equal monthly payments to both methods.`,
-    `It models only two debts. With several debts the same rules apply but the ordering has more combinations to work through.`,
-    `It does not model minimum payments per account, which means the payment is never spread thin across several balances in the way a real account might require.`
+    `Rates and entered minimum payments remain fixed. In reality, minimums may decline with balances and variable rates may change.`,
+    `Interest compounds monthly, payments occur after monthly interest, and no new purchases, fees, penalties or promotional-rate expirations occur.`,
+    `The same total monthly budget is maintained until both debts are paid.`,
+    `Only two debts are modeled, and balances below half a cent are treated as paid.`
   ],
   faqs: [
-    { q: "What is the debt snowball method?", a: "Paying off the smallest balance first regardless of interest rate, then rolling that payment into the next smallest. It clears accounts quickly, which is why people find it easier to stick to." },
-    { q: "What is the debt avalanche method?", a: "Paying off the highest interest rate first regardless of balance, then rolling that payment into the next highest. It costs less in total interest because the most expensive debt stops growing sooner." },
-    { q: "Which method saves more money?", a: "The avalanche usually does, because interest is charged on the outstanding balance and the most expensive debt costs the most to carry. The calculator runs both and reports which finished with less interest." },
-    { q: "When is the snowball better?", a: "When motivation is the binding constraint. Closing a small balance early gives visible progress that keeps people paying, and that can be worth more than the interest saved by reordering." },
-    { q: "Does the order matter if the small debt has the high rate?", a: "Very little. When the smallest balance also carries the highest rate, both methods target the same debt and produce the same result." },
-    { q: "How much extra should I pay each month?", a: "More than the minimum wherever you can afford it. The method only decides which balance the payment lands on, so the total available each month is what actually clears the debt." }
+    { q: "What is the snowball method?", a: "Make all minimums, then direct the remaining budget to the smallest balance. Roll the freed payment into the next debt after payoff." },
+    { q: "What is the avalanche method?", a: "Make all minimums, then direct the remaining budget to the highest annual rate. This usually minimizes interest." },
+    { q: "Does the calculator make both minimum payments?", a: "Yes. It pays each active debt's entered minimum before directing the rest of the fixed budget to the target debt." },
+    { q: "What happens after the first payoff?", a: "The total budget stays unchanged, so the paid-off debt's former minimum and all extra money flow to the remaining debt." },
+    { q: "Why might the results be identical?", a: "Both strategies choose the same first debt when the smallest balance also has the highest rate. Equal rates can also eliminate the cost difference." },
+    { q: "Why can my statement differ?", a: "Creditors may use daily interest, changing minimums, fees or promotional terms. Use current statements and treat this as a planning estimate." }
   ],
   sources: [
-    { name: "Consumer Financial Protection Bureau: Debt collection", url: "https://www.consumerfinance.gov/consumer-tools/debt-collection/" },
-    { name: "Consumer Financial Protection Bureau: What is a debt-to-income ratio?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/" }
+    { name: "CFPB: Reducing debt worksheet", url: "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_debt_reduction_worksheet.pdf" },
+    { name: "CFPB: Credit card minimum payments", url: "https://www.consumerfinance.gov/ask-cfpb/what-does-paying-the-minimum-payment-mean-en-77/" }
   ],
-  reviewed: "2026-10-05",
+  reviewed: "2026-10-07",
   topic: "finance"
 };

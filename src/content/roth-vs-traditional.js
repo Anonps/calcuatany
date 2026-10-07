@@ -1,45 +1,48 @@
 export default {
   title: "Roth vs Traditional IRA Calculator",
-  desc: "Compare contributing to a Roth IRA now against a traditional account, with the withdrawal tax rate where the two come out level.",
+  desc: "Compare estimated after-tax Roth and traditional IRA values using the same annual pre-tax budget, investment return and tax-rate assumptions.",
   intro: [
-    `A Roth IRA and a traditional IRA hold the same money with one difference: the Roth takes its tax now and gives back tax-free later, while the traditional defers tax until withdrawal. On a $6,000 contribution at a 22% marginal rate, $4,680 goes into a Roth and $4,680 grows tax-free, while a traditional account holds the full $6,000 but is taxed on withdrawal. After thirty years at a 22% withdrawal rate the Roth holds about $276,000 and the traditional about $232,000.`,
-    `The rate that decides between them is the withdrawal rate, not the rate now. The point at which they are equal is the rate at which the tax saved today exactly cancels the tax deferred, and it is roughly 2.3% over a thirty-year horizon. Below that the traditional wins on the arithmetic, above it the Roth does.`
+    `A Roth contribution is made with after-tax money and qualified withdrawals are generally tax-free. A deductible traditional contribution can use pre-tax money, but withdrawals are generally taxable. A fair comparison therefore needs the same economic budget: if $6,000 is available before tax and the current marginal rate is 22%, the comparable Roth contribution is $4,680 while the traditional contribution is $6,000.`,
+    `Both accounts are assumed to earn the same investment return. The traditional balance is reduced by the effective withdrawal tax rate at the end; the Roth balance is reduced by the current tax rate before each contribution. Under this simplified same-budget model, the breakeven withdrawal rate equals the current marginal rate. Investment return and time change the dollar difference, but not that breakeven rate.`
   ],
   steps: [
-    `Enter your "Annual contribution" to each account. The limits are adjusted each year, so use the current figure rather than a remembered one.`,
-    `Enter the "Marginal tax rate now", which is the rate the contribution would reduce if you reduced it.`,
-    `Enter the "Tax rate at withdrawal". This is a forecast, and a single number for a retirement thirty years out is an assumption rather than a fact.`,
-    `Set "Years to retirement" and read the difference, then check the "Breakeven withdrawal rate" against the rate you entered.`
+    `Enter the annual pre-tax contribution budget. This is the amount available before current income tax, not necessarily the legal IRA contribution limit.`,
+    `Enter your marginal tax rate now. The calculator uses it to convert the pre-tax budget into a comparable after-tax Roth contribution.`,
+    `Enter the effective tax rate you expect to apply to traditional withdrawals. This may differ from a marginal bracket because retirement withdrawals can span rates.`,
+    `Enter the expected annual investment return and years to retirement. Both accounts use the same return and end-of-year annual contributions.`,
+    `Compare the Roth value with the traditional after-tax value. Test several tax rates and returns rather than treating one projection as a forecast.`
   ],
   example: {
-    title: "Example: a $6,000 contribution at 22% favours the Roth at a 22% withdrawal rate",
+    title: "Example: equal tax rates produce equal after-tax values",
     text: [
-      `Contributing $6,000 at a 22% marginal rate puts $4,680 into a Roth. After thirty years at 22% that becomes about $275,700 tax-free. A traditional account holds the full $6,000 and compounds pre-tax, reaching about $231,800, which is then taxed at 22% on withdrawal.`,
-      `The Roth is ahead by roughly $43,900. The breakeven withdrawal rate over thirty years is about 2.34%, and because 22% sits well above it, the Roth wins under these figures.`
+      `With a $6,000 annual pre-tax budget and a 22% current rate, the comparable Roth contribution is $4,680 per year. The traditional account receives $6,000 per year. At a 7% return for 30 years, those end-of-year contributions grow to about $442,076 in the Roth and $566,765 before tax in the traditional account.`,
+      `Applying a 22% withdrawal rate to the traditional balance leaves about $442,076, equal to the Roth under these assumptions. A withdrawal rate above 22% favours the Roth; a rate below 22% favours the traditional account.`
     ]
   },
   interpret: [
-    `Lower-income years favour the Roth and higher-income years favour the traditional. The same person can sensibly contribute to both, which is why the decision is often not either-or.`,
-    `The withdrawal rate is a forecast and a distant one. A Roth chosen because rates are expected to rise later is a bet on future policy as well as on future income.`,
-    `Neither account changes your exposure to the market. The choice is entirely about tax timing, so it does not belong alongside the decision about how much to invest or where.`
+    `The tax-rate comparison drives the result. A current rate below the future effective withdrawal rate favours paying tax now through the Roth; a lower future rate favours deferral through the traditional account.`,
+    `The dollar projection is highly sensitive to return and time. Those inputs show the scale of the choice, not a guaranteed account balance.`,
+    `This is a same-pre-tax-budget comparison. Comparing equal nominal deposits instead would give the Roth a larger out-of-pocket cost and would not be an apples-to-apples tax-timing comparison.`
   ],
   assumptions: [
-    `The calculation compounds annually and applies a single marginal rate now and a single rate at withdrawal. Neither rate changes over the period.`,
-    `It does not model contribution limits, which differ by age and change annually, or the penalties for withdrawing early.`,
-    "It assumes the same investment return in both accounts. In practice the tax treatment is applied after the return, and a taxable account is a third option this does not model."
+    `Contributions occur at the end of each year and remain constant. The return is constant, with no fees or investment losses.`,
+    `The traditional contribution is assumed deductible at the current marginal rate, and the Roth withdrawal is assumed qualified and tax-free. Eligibility and deductibility rules are not modeled.`,
+    `One effective tax rate is applied to the entire traditional balance at withdrawal. Real withdrawals may be spread across years, deductions and tax brackets.`,
+    `Contribution limits, income phaseouts, employer plans, required minimum distributions, early-withdrawal rules, state tax and the value of tax diversification are outside the calculation.`
   ],
   faqs: [
-    { q: "Should I choose a Roth or a traditional IRA?", a: "It depends mainly on your tax rate now against your expected rate later. Lower tax rates now favour a Roth, higher ones favour a traditional, and the breakeven is the withdrawal rate the calculator reports." },
-    { q: "What is the difference between a Roth and a traditional IRA?", a: "The timing of the tax. A Roth is taxed now and grows tax-free; a traditional is untaxed now and taxed on withdrawal. The same contribution therefore leaves different amounts in each." },
-    { q: "Which is better if I expect a higher tax rate later?", a: "The Roth, because the tax is paid at today's lower rate and withdrawn free. That expectation is also an assumption about future policy, not only about your own income." },
-    { q: "Do I have to choose one or the other?", a: "Neither, if you have the contribution room. Splitting across both is common and can balance a rate you expect to rise against a rate you expect to fall." },
-    { q: "What is the breakeven rate?", a: "The withdrawal rate at which the tax saved by contributing to a Roth exactly cancels the tax deferred by a traditional contribution. Over thirty years it is about 2.3%." },
-    { q: "Are there contribution limits?", a: "Yes, and they are adjusted each year and differ by age. Enter the current limit rather than one you remember, since a stale figure would change the comparison." }
+    { q: "Why is the Roth contribution smaller in this comparison?", a: "The calculator holds the pre-tax household budget constant. A $6,000 pre-tax budget at a 22% current tax rate corresponds to $4,680 of after-tax Roth money or $6,000 in a deductible traditional account." },
+    { q: "What is the breakeven withdrawal rate?", a: "Under the same-budget and same-return assumptions, it equals the marginal tax rate now. If both are 22%, the projected after-tax values are equal." },
+    { q: "Does a higher return automatically favour the Roth?", a: "No. With the same investment and economic budget, return multiplies both sides. The relative result is driven by the current tax rate versus the effective rate on traditional withdrawals." },
+    { q: "Why use an effective withdrawal rate?", a: "Traditional withdrawals may fill several brackets and interact with other retirement income. An effective rate is a simplified estimate of the share of the projected balance ultimately paid in tax." },
+    { q: "Are IRA contribution limits included?", a: "No. Limits and income rules change and can differ by age and tax year. Enter an amount for which you are eligible and confirm current limits with official guidance." },
+    { q: "Can I contribute to both account types?", a: "Potentially, subject to eligibility and combined limits. Holding both can diversify future tax treatment even when one side has a higher projected value in this simplified comparison." }
   ],
   sources: [
     { name: "IRS: Traditional and Roth IRAs", url: "https://www.irs.gov/retirement-plans/traditional-and-roth-iras" },
-    { name: "IRS: Retirement topics - contributions", url: "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-contributions" }
+    { name: "IRS: IRA deduction limits", url: "https://www.irs.gov/retirement-plans/ira-deduction-limits" },
+    { name: "IRS: Retirement topics — contributions", url: "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-contributions" }
   ],
-  reviewed: "2026-10-05",
+  reviewed: "2026-10-06",
   topic: "finance"
 };

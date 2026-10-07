@@ -11,14 +11,14 @@ export default {
     `Set "Loan term" in years and "Interest rate" as the annual percentage rate used for the fixed payment formula. Longer terms lower the monthly payment but usually increase total interest.`,
     `Fill in "Property tax / year" and "Insurance / year" with annual estimates, not monthly figures. The calculator divides each by 12 and adds them after the mortgage payment is calculated.`,
     `Add "HOA dues / month" if the property has them, and leave "PMI rate / year" at its default. PMI is charged only when your down payment is under 20% of the price, and it drops out of the figures once you reach that level or set the rate to zero.`,
-    `Read "Monthly payment" for the all-in figure, then compare the detail rows: "Principal & interest", "Property tax", "Insurance", and any PMI or HOA rows. This shows how much of the housing cost is the loan itself versus recurring ownership expenses.`,
-    `Add an "Extra monthly payment" to see the effect of paying more than the minimum. The interest total falls and "Payments" drops below the full term, which makes the saving easy to compare against the amount you are paying extra.`,
+    `Read "Initial monthly outlay" for the cash leaving your budget at the start. It includes principal and interest, tax, insurance, any PMI and HOA dues, plus the extra principal amount you choose. Compare the detail rows to see which parts are scheduled housing costs and which part is voluntary extra principal.`,
+    `Add an "Extra monthly payment" to see the effect of paying more than the minimum. It is included in the main monthly outlay, while the interest total and number of payments show the resulting savings and shorter payoff period.`,
     `Use "Loan amount" and "Total interest" to understand the bigger picture. If you want to test a different scenario, change just one field at a time so you can see which input moves the result most.`
   ],
   example: {
     title: `Example: estimating a payment on a mid-priced home`,
     text: [
-      `Suppose "Home price" is $425,000, "Down payment" is $85,000, "Loan term" is 30 years, "Interest rate" is 6.25%, "Property tax / year" is $5,100, and "Insurance / year" is $1,800. With those inputs, the calculator shows a "Monthly payment" of $2,668.44.`,
+      `Suppose "Home price" is $425,000, "Down payment" is $85,000, "Loan term" is 30 years, "Interest rate" is 6.25%, "Property tax / year" is $5,100, and "Insurance / year" is $1,800, with no extra payment. The calculator shows an "Initial monthly outlay" of $2,668.44.`,
       `The loan amount is $340,000 because $425,000 minus $85,000 equals $340,000. Using the fixed-rate payment formula on $340,000 over 360 months at 6.25% gives "Principal & interest" of $2,093.44 per month. The annual tax adds $425.00 per month and insurance adds $150.00 per month. Added together, $2,093.44 + $425.00 + $150.00 equals the displayed $2,668.44. The calculator also reports "Total interest" of $413,637.85 over the full term.`
     ]
   },
