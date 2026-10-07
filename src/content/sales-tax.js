@@ -56,8 +56,9 @@ export default {
     }
   ],
   sources: [
-  
+    { name: `Streamlined Sales Tax Governing Board`, url: `https://www.streamlinedsalestax.org/` },
+    { name: `IRS Topic no. 503: Deductible taxes`, url: `https://www.irs.gov/taxtopics/tc503` },
   ],
-  reviewed: `2026-10-02`,
+  reviewed: `2026-10-07`,
   topic: `finance`
 };

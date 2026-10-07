@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { CALCS, CATS } from '../src/lib/calcs.js';
 import { HUB_GROUPS } from '../src/lib/hub-groups.js';
@@ -412,4 +413,30 @@ test('secure generators use valid ranges and expose theoretical password entropy
   const rows = Object.fromEntries(generated.rows.map(([label, value]) => [Array.isArray(label) ? label[0] : label, value]));
   assert.equal(rows['Character pool size'], '62');
   assert.equal(rows['Theoretical entropy'], '190.5 bits');
+});
+
+// [id].astro loads each page's prose from src/content/<id>.js and only renders
+// the "Sources and further reading" heading when the sources array is non-empty,
+// so an empty array silently drops the section that the editorial policy promises.
+test('every calculator page cites at least one https source', async () => {
+  const dir = new URL('../src/content/', import.meta.url);
+  const entries = readdirSync(dir).filter(name => name.endsWith('.js'));
+  const articles = new Map();
+  for (const entry of entries) {
+    articles.set(entry.slice(0, -'.js'.length), (await import(new URL(entry, dir).href)).default);
+  }
+
+  for (const calc of CALCS) {
+    const article = articles.get(calc.id);
+    assert.ok(article, `${calc.id} has a content file`);
+    const sources = article.sources ?? [];
+    assert.ok(sources.length >= 1, `${calc.id} cites at least one source`);
+    for (const source of sources) {
+      assert.ok(typeof source.name === 'string' && source.name.trim(), `${calc.id} source has a name`);
+      assert.match(source.url, /^https:\/\/.+/, `${calc.id} source "${source.name}" uses an https URL`);
+    }
+  }
+
+  const orphaned = [...articles.keys()].filter(id => !ids.has(id));
+  assert.deepEqual(orphaned, [], 'no content file is missing its calculator');
 });
