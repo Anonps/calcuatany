@@ -56,9 +56,9 @@ export default {
     }
   ],
   sources: [
-  
-  
+    { name: `IRS Publication 531: Reporting Tip Income`, url: `https://www.irs.gov/publications/p531` },
+    { name: `U.S. Department of Labor: Tip Regulations under the Fair Labor Standards Act`, url: `https://www.dol.gov/agencies/whd/flsa/tips` },
   ],
-  reviewed: `2026-10-02`,
+  reviewed: `2026-10-07`,
   topic: `finance`
 };
