@@ -92,7 +92,8 @@ const crumbLd = c && JSON.stringify({ '@context': 'https://schema.org', '@type':
             <ul>{art.assumptions.map(x => <li>{x}</li>)}</ul>
             <h2>Frequently asked questions</h2>
             {art.faqs.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
-            {art.sources?.length ? (<><h2>Sources and further reading</h2><ul>{art.sources.map(s => <li><a href={s.url} rel="noopener" target={s.url.startsWith('http') ? '_blank' : undefined}>{s.name}</a></li>)}</ul></>) : null} and expand the About page)
+            {art.sources?.length ? (<><h2>Sources and further reading</h2><ul>{art.sources.map(s => <li><a href={s.url} rel="noopener" target={s.url.startsWith('http') ? '_blank' : undefined}>{s.name}</a></li>)}</ul></>) : null}
+            {art.guide ? <p class="more">Read the full guide: <a href={art.guide.url}>{art.guide.name}</a>.</p> : null}
             <p class="upd">Last reviewed: {art.reviewed}. See our <a href="/editorial-policy/">editorial policy</a>.</p>
           </>) : (<>
             <h2>How to use</h2>

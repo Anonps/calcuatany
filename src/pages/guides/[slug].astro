@@ -26,7 +26,7 @@ const artLd = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Article',
   headline: g.title, description: g.desc,
   author: { '@type': 'Organization', name: 'CalcuAtAny', url: new URL('/', Astro.site).href },
-  publisher: { '@id': new URL('/#organization', Astro.site).href },
+  publisher: { '@type': 'Organization', '@id': new URL('/#organization', Astro.site).href, name: 'CalcuAtAny', url: new URL('/', Astro.site).href },
   mainEntityOfPage: new URL(`/guides/${id}/`, Astro.site).href,
   datePublished: g.reviewed, dateModified: g.reviewed,
   image: new URL(`/og/${cat.id}.jpg`, Astro.site).href, inLanguage: 'en',

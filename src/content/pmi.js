@@ -38,9 +38,9 @@ export default {
   ],
   sources: [
     { name: "CFPB: Getting rid of your mortgage", url: "https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-rid-of-my-mortgage-en-1793/" },
-    { name: "CFPB: What is a mortgage?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-mortgage-en-101/" },
-    { name: "Full guide: What is PMI and when does it end?", url: "/pmi-guide/" }
+    { name: "CFPB: What is a mortgage?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-mortgage-en-101/" }
   ],
+  guide: { name: "Full guide: What is PMI and when does it end?", url: "/pmi-guide/" },
   reviewed: "2026-10-04",
   topic: "finance"
 };

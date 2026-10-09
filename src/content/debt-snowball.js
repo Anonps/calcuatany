@@ -39,9 +39,9 @@ export default {
   ],
   sources: [
     { name: "CFPB: Reducing debt worksheet", url: "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_debt_reduction_worksheet.pdf" },
-    { name: "CFPB: Credit card minimum payments", url: "https://www.consumerfinance.gov/ask-cfpb/what-does-paying-the-minimum-payment-mean-en-77/" },
-    { name: "Full guide: Debt snowball vs avalanche", url: "/snowball-vs-avalanche-guide/" }
+    { name: "CFPB: Credit card minimum payments", url: "https://www.consumerfinance.gov/ask-cfpb/what-does-paying-the-minimum-payment-mean-en-77/" }
   ],
+  guide: { name: "Full guide: Debt snowball vs avalanche", url: "/snowball-vs-avalanche-guide/" },
   reviewed: "2026-10-07",
   topic: "finance"
 };
