@@ -440,3 +440,31 @@ test('every calculator page cites at least one https source', async () => {
   const orphaned = [...articles.keys()].filter(id => !ids.has(id));
   assert.deepEqual(orphaned, [], 'no content file is missing its calculator');
 });
+
+test('mortgage PMI copy no longer claims PMI is always required below 20%', async () => {
+  const { default: mortgage } = await import('../src/content/mortgage.js');
+  const pmiParagraph = mortgage.intro.find(paragraph => paragraph.includes('PMI is the part most calculators leave out'));
+  assert.ok(pmiParagraph, 'the PMI explanation exists');
+  assert.doesNotMatch(pmiParagraph, /It is required by the lender whenever/);
+  assert.match(pmiParagraph, /Many conventional lenders require/);
+  assert.match(pmiParagraph, /80% of the original value/);
+  assert.match(pmiParagraph, /78% point/);
+  assert.match(pmiParagraph, /FHA mortgage insurance follows different rules/);
+  assert.match(pmiParagraph, /VA loans use a funding fee/);
+});
+
+test('APY calculator is renamed for nominal deposit rates while keeping its route', async () => {
+  const calc = CALCS.find(item => item.id === 'apy-vs-apr');
+  assert.ok(calc, 'the existing /apy-vs-apr/ route is kept');
+  assert.equal(calc.n[0], 'Interest Rate to APY Calculator');
+  const { default: article } = await import('../src/content/apy-vs-apr.js');
+  assert.equal(article.title, 'Interest Rate to APY Calculator');
+  const copy = [article.desc, ...article.intro, ...article.steps, ...article.faqs.map(item => item.a)].join(' ');
+  assert.match(copy, /nominal deposit rate/i);
+  assert.match(copy, /not a loan APR/i);
+  const result = calc.run({ r: 5, n: 12, r2: 4.75, n2: 12, p: 10000 });
+  assert.equal(result.main[1], '5.1162%');
+  const rows = Object.fromEntries(result.rows.map(([label, value]) => [Array.isArray(label) ? label[0] : label, value]));
+  assert.equal(rows['Nominal deposit rate'], '5%');
+  assert.equal(rows['Extra earned over a year'], '$11.62');
+});
