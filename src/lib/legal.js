@@ -10,13 +10,19 @@ export const legal = {
       { h: 'Our mission', p: [
         'CalcuAtAny is a free collection of online calculators built to be fast, easy to use on any device and honest about what the numbers mean. We believe a calculator should not only give you an answer but also show how that answer was reached, so every tool on this site comes with the formula, a worked example, the assumptions behind it and answers to common questions.',
         'The site covers everyday needs in five areas: personal finance (mortgages, loans, savings, tax and tips), health and fitness (BMI, calorie needs, body fat, pace), math (percentages, fractions, statistics, a scientific calculator), dates and time, and unit conversion.' ] },
+      { h: 'Who runs CalcuAtAny', p: [
+        'CalcuAtAny is designed, built and maintained by Khaled Alaseri. The calculators are written from first principles using standard, publicly documented formulas, and every page is reviewed against its sources before it is published.',
+        'The site is an independent project: we are not affiliated with any bank, lender, insurer, government agency or medical organization, and no third party has input into how the tools work. If a correction is needed, we make it and we say so.' ] },
       { h: 'How the calculators work', p: [
         'All calculations run directly in your web browser. What you type is processed on your device and is not sent to a server. If you choose to save a result to your history, it is kept only in your own browser storage and you can clear it at any time. If you share a result, the values are placed in the share link so it can restore them, so read a shared link before you send it.',
         'Formulas follow standard, publicly documented methods. Where a calculator makes simplifying assumptions, for example ignoring insurance premiums, local taxes or rounding rules used by a specific lender, the page says so under the heading about assumptions and limitations.' ] },
-      { h: 'Accuracy and corrections', p: [
-        'We test calculators against known reference values before publishing them and review pages periodically. Each page shows the date it was last reviewed. If you find an error or a result that looks wrong, please write to ' + EMAIL + ' with the calculator name and the values you entered, and we will investigate and correct it.' ] },
+      { h: 'How we test and correct', p: [
+        'Before a calculator is published, we test it against known reference values and hand-checked examples. Pages are re-reviewed periodically, and each page shows the date it was last reviewed. Sources and further reading are listed on every tool page so you can verify the method yourself.',
+        'If you find an error or a result that looks wrong, please write to ' + EMAIL + ' with the calculator name and the values you entered, and we will investigate and correct it.' ] },
       { h: 'Independence and funding', p: [
         'CalcuAtAny is an independent website. We show advertising through Google AdSense to cover hosting and development costs. Advertising never changes how a calculator computes its result, and we do not recommend lenders, insurers, medical products or any financial product. See our Editorial Policy for details.' ] },
+      { h: 'Editorial standards in brief', p: [
+        'Every tool page is written in plain language, shows the formula it uses, works through at least one example with real numbers, and states its assumptions and limitations. Content is informational only and is not financial, legal or medical advice. For decisions with material consequences — a mortgage, an investment, a tax filing, a medical question — confirm the numbers with a licensed professional.' ] },
       { h: 'Contact', p: [ 'Questions, corrections and suggestions are welcome at ' + EMAIL + '.' ] },
     ],
   },
