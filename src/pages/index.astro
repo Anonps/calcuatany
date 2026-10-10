@@ -35,9 +35,9 @@ const popular = CALCS.filter(c => c.pop).slice(0, 8);
     <button class="chip" data-c="all" aria-pressed="true">All</button>
     {CATS.map(c => <button class="chip" data-c={c.id} aria-pressed="false">{c.n[0]}</button>)}
   </div>
-  <div class="grid" id="grid" role="list">
+  <div class="grid" id="grid">
     {CALCS.map(c => (
-      <a class="card" role="listitem" href={`/${c.id}/`} data-c={c.c} data-s={(c.n[0] + ' ' + c.d[0]).toLowerCase()}>
+      <a class="card" href={`/${c.id}/`} data-c={c.c} data-s={(c.n[0] + ' ' + c.d[0]).toLowerCase()}>
         <span class="ico" aria-hidden="true">{c.i}</span>
         <span><b>{c.n[0]}</b><small>{CATS.find(x => x.id === c.c).n[0]}</small></span>
       </a>))}
