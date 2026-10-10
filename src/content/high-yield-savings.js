@@ -1,45 +1,47 @@
 export default {
-  title: "Savings Account Calculator",
-  desc: "See what a savings account pays over months or years, with the balance, the total interest earned and the average monthly interest.",
+  title: "Savings Account APY Calculator",
+  desc: "Project a savings balance and interest earned from a quoted APY, with the equivalent monthly rate and no double-counting of compounding.",
   intro: [
-    `A savings account pays interest on a balance that stays available, compounding on whatever frequency the institution credits. The balance after t years is deposit × (1 + APY/t)^t, where APY is the annual percentage yield and t the compounding frequency. Unlike a fixed term, there is no penalty for withdrawing and no commitment beyond the notice period.`,
-    `That flexibility is why the yield is usually lower than a term deposit offers. On a $10,000 balance at a 4.2% yield compounded monthly for a year, the balance reaches $10,428.18 and the interest is $428.18. The interest is credited monthly at about $35.68, and a saver can withdraw on any day and keep the interest earned to that point.`
+    `Annual percentage yield already includes the effect of compounding over one year. If an account quotes 4.2% APY, $10,000 grows to $10,420 after one year while the APY remains constant. The correct projection is balance = deposit × (1 + APY)^years.`,
+    `Compounding frequency is not requested because applying monthly compounding to an APY would count compounding twice. Frequency is needed when the input is a nominal annual interest rate, not when the bank has already converted that rate to APY.`
   ],
   steps: [
-    `Enter the "Deposit" and the "Annual percentage yield" the account quotes. Use the yield rather than the rate, because the yield already includes compounding.`,
-    `Set the "Years" to the period you are projecting over.`,
-    `Set the "Compounding times a year" to what the account actually credits, which is often monthly and occasionally daily.`,
-    `Read the "Balance" and "Interest per month", which is the useful figure for judging whether the account is worth keeping.`
+    `Enter the starting deposit. The calculator assumes there are no later deposits or withdrawals.`,
+    `Enter the quoted annual percentage yield, not a nominal interest rate or APR.`,
+    `Set the number of years. Fractions such as 0.5 can be used for a six-month projection.`,
+    `Read the projected balance and interest earned. The equivalent monthly rate is derived from the APY rather than used to compound the APY again.`,
+    `Treat a multi-year result as a scenario because savings APYs are usually variable.`
   ],
   example: {
-    title: "Example: $10,000 at 4.2% becomes $10,428.18 after a year",
+    title: "Example: $10,000 at 4.2% APY",
     text: [
-      `A $10,000 deposit at a 4.2% annual percentage yield compounded monthly for one year grows to $10,428.18, which is $428.18 of interest.`,
-      `The average interest per month is $35.68, and the effective monthly rate is 0.3468%. At that pace a saver who withdraws in the middle of a month keeps the interest credited up to that date.`
+      `A $10,000 deposit at 4.2% APY grows to $10,420 after one year, for $420 of interest, assuming the APY does not change and there are no fees or withdrawals.`,
+      `The equivalent monthly rate is about 0.3434%. Twelve months at that equivalent rate reproduce the 4.2% annual yield; the calculator does not divide 4.2% by twelve and compound it as though it were a nominal rate.`
     ]
   },
   interpret: [
-    `Savings rates are variable and reset as the central bank moves, so the quoted yield describes the current month rather than a guaranteed year.`,
-    `Minimum balance requirements matter. Several institutions pay a higher rate only above a threshold, and dropping below it can move you to a much lower tier.`,
-    `Deposit insurance limits apply per depositor per institution, which affects how a large balance should be split rather than where it is held.`
+    `APY is the most useful rate for comparing deposit accounts because it incorporates compounding. Two accounts with the same APY have the same one-year percentage growth before fees, even if they credit interest on different schedules.`,
+    `The average monthly interest is total projected interest divided by the number of months. Actual monthly credits need not be equal because the balance and day count can change.`,
+    `Savings APYs are commonly variable. A five-year projection at today's APY is a sensitivity scenario, not a promised return.`
   ],
   assumptions: [
-    `The calculation assumes the yield holds for the whole period and that compounding runs as stated.`,
-    "It does not model fees, tiered rates, tax on the interest, or a change in the yield.",
-    "It assumes deposits are only the initial amount, with no further additions or withdrawals."
+    `The entered APY remains constant for the whole projection.`,
+    `There are no additional deposits, withdrawals, fees, taxes or tiered balance rates.`,
+    `Fractional-year growth uses the equivalent periodic growth implied by the APY. A bank's actual daily-balance and day-count method can differ slightly.`,
+    `Deposit insurance and account eligibility are not evaluated.`
   ],
   faqs: [
-    { q: "How much interest does a savings account pay?", a: "It pays the annual percentage yield, compounded on the balance. On $10,000 at 4.2% compounded monthly, the balance reaches $10,428.18 after a year." },
-    { q: "What is a high-yield savings account?", a: "A savings account paying a yield above the rate offered on the standard account at most institutions, usually because it has fewer features or a higher minimum balance. The rate is variable rather than fixed." },
-    { q: "How is savings interest taxed?", a: "In the United States it is taxed as ordinary income in the year it is credited, so the account is not tax-deferred and the tax is due even if the money stays in the account." },
-    { q: "Is my savings account insured?", a: "In the United States, deposit insurance covers amounts up to a limit per depositor per insured institution, so a balance above the limit is only partly covered however long it is left there." },
-    { q: "Should I put more in a high-yield account?", a: "Compare the yield against what you would get in a fixed term for money you will not need. The saving account is for money you might need, because that flexibility is what it pays for." },
-    { q: "Does the interest compound in a savings account?", a: "Yes, on whatever frequency the institution credits. More frequent compounding produces a slightly higher effective yield from the same quoted rate." }
+    { q: "Does APY already include compound interest?", a: "Yes. APY is the effective one-year yield after compounding. Compounding an APY again as a nominal rate overstates the return." },
+    { q: "How much does $10,000 earn at 4.2% APY?", a: "$420 over one year if the APY stays at 4.2% and there are no fees, deposits or withdrawals." },
+    { q: "Why is there no compounding-frequency field?", a: "Because the input is APY. Frequency is required to convert a nominal rate into an effective yield, but the quoted APY has already made that conversion." },
+    { q: "Is the equivalent monthly rate APY divided by 12?", a: "Not exactly. It is (1 + APY)^(1/12) − 1, which compounds back to the entered annual yield." },
+    { q: "Will a high-yield savings APY stay fixed?", a: "Usually not. Savings rates commonly change with market conditions and bank policy, so longer projections should be tested at several APYs." },
+    { q: "Does the result include tax?", a: "No. Interest may be taxable depending on jurisdiction and account type. The result is before tax and fees." }
   ],
   sources: [
-    { name: "CFPB: What is the annual percentage rate?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-an-apr-en-107/" },
-    { name: "CFPB: How do I choose a bank account?", url: "https://www.consumerfinance.gov/ask-cfpb/how-do-i-choose-a-bank-account-en-47/" }
+    { name: "CFPB: What is the difference between an interest rate and APY?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-an-interest-rate-and-the-annual-percentage-yield-apy-en-100/" },
+    { name: "FDIC: Your Insured Deposits", url: "https://www.fdic.gov/resources/deposit-insurance/brochures/insured-deposits/" }
   ],
-  reviewed: "2026-10-05",
+  reviewed: "2026-10-06",
   topic: "finance"
 };

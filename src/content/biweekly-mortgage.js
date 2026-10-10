@@ -1,45 +1,46 @@
 export default {
-  title: "Bi-Weekly Mortgage Calculator",
-  desc: "See how paying half the monthly mortgage amount twice a week, thirteen times a year, shortens the term of the loan and cuts the total interest.",
+  title: "Biweekly Mortgage Payment Calculator",
+  desc: "Estimate how 26 half-monthly mortgage payments per year could affect payoff time and interest compared with 12 monthly payments.",
   intro: [
-    `A bi-weekly mortgage payment is half the monthly payment made twice a week, and there are twenty-six of them in a year against the twelve monthly payments they replace. The arithmetic that makes it work is that half a monthly payment is not exactly a fortnight of interest: half of a monthly amount is a little more than half of the interest due in a month, because interest accrues daily while the monthly payment is fixed. Twenty-six of those slightly-larger halves add up to a yearly total slightly above twelve monthly payments, and that difference comes straight off the balance.`,
-    `The effect is a shorter term rather than a smaller payment, which is what distinguishes it from simply paying extra. On a $300,000 loan at 6.5% over 30 years the monthly payment is about $1,896.65, and paying $2,054.70 bi-weekly clears the debt roughly seventy months early and saves several thousand dollars in interest, while the amount paid each fortnight stays below the monthly figure.`
+    `An accelerated biweekly schedule makes one-half of the normal monthly principal-and-interest payment every two weeks. Because a year contains 26 two-week periods, the annual total equals 13 monthly payments rather than 12. That extra monthly payment is what drives most of the faster payoff.`,
+    `This calculator converts the 26 half-payments into an equivalent accelerated monthly amount for an estimate. It does not simulate daily interest or the lender's exact posting dates. Confirm that a lender applies partial payments promptly and does not hold them in a suspense account.`
   ],
   steps: [
-    `Enter the "Loan balance" still outstanding and the "Interest rate" on it.`,
-    `Set the "Remaining term" in years. Most bi-weekly arrangements only work with a fixed-rate mortgage, because the amount of a monthly payment would otherwise change with the rate.`,
-    `Read "Bi-weekly payment" for the amount to pay every fortnight, then compare it against "Monthly payment" to see that it is smaller than a month but larger than half.`,
-    `Read "Months saved" and "Interest saved" for what the change is worth over the life of the loan.`
+    `Enter the outstanding mortgage balance, annual interest rate and remaining term.`,
+    `Read the regular monthly principal-and-interest payment and the payment due every two weeks, which is exactly half of the monthly amount.`,
+    `Compare the annual totals. The accelerated schedule pays the equivalent of one additional monthly payment each year.`,
+    `Review the estimated payoff and interest differences, then check lender processing rules and any program fees before changing payments.`
   ],
   example: {
-    title: "Example: $1,896.65 monthly becomes $2,054.70 bi-weekly",
+    title: "Example: $948.10 every two weeks",
     text: [
-      `Take a $300,000 balance at 6.5% across 30 years. The monthly payment is $1,896.65, and the bi-weekly payment is that figure multiplied by 13 and divided by 12, which is $2,054.70.`,
-      `Over a year the monthly schedule pays $22,759.80 and the bi-weekly schedule pays $23,422.20, a difference of $662.40. Applied against the balance throughout, the loan clears about seventy months early and the interest saved runs to several thousand dollars.`
+      `For a $300,000 balance at 6.5% with 30 years remaining, the regular principal-and-interest payment is about $1,896.20. The biweekly amount is half: $948.10 every two weeks.`,
+      `Twelve monthly payments total about $22,754.45 per year, while 26 half-payments total about $24,650.65. Under the calculator's monthly-equivalent approximation, payoff occurs about 70 months earlier and estimated interest falls by about $87,256.29.`
     ]
   },
   interpret: [
-    `The saving comes from paying earlier, not from a lower rate. Nothing about the loan changes; only the timing of the payments does.`,
-    `Accelerated bi-weekly pays on a schedule tied to pay cycles, which is when the money is actually available. Standard bi-weekly falls on fixed dates and is slightly less effective.`,
-    `Some lenders charge for setting a bi-weekly plan up, and some treat it as a modified loan rather than a payment arrangement. Check the terms before signing, because a fee can absorb a large part of the saving on a small loan.`
+    `The schedule does not reduce the interest rate. Savings arise because more principal is paid each year.`,
+    `You may be able to approximate the same annual amount by adding one-twelfth of the monthly payment as extra principal each month, if the loan permits it.`,
+    `A third-party payment plan can charge fees. Compare those fees with a no-cost extra-principal option and verify how the servicer applies payments.`
   ],
   assumptions: [
-    `The calculation assumes a fixed rate, equal payments and no extra principal beyond the accelerated schedule.`,
-    `It assumes payments land evenly through the year. A lender that only accepts monthly payments, or one that places the bi-weekly payment in a suspense account, changes the result.`,
-    `It does not model a rate reset, refinancing, or changes in the loan balance from anything other than the payments shown.`
+    `The loan has a fixed rate and the displayed payment covers principal and interest only. Taxes, insurance, HOA dues and mortgage insurance are excluded.`,
+    `The accelerated result is modeled with monthly interest and a monthly payment equal to 13/12 of the regular payment. Actual biweekly posting and daily-interest methods can differ.`,
+    `There are no prepayment penalties, program fees, skipped payments, late charges or rate changes.`,
+    `Displayed payoff months are estimates; the final payment may be smaller than the scheduled amount.`
   ],
   faqs: [
-    { q: "How does a bi-weekly mortgage payment work?", a: "You pay half the monthly amount every fortnight. Because half a monthly payment is slightly more than half a month's interest, twenty-six of them a year come to slightly more than twelve monthly payments, which reduces the balance faster." },
-    { q: "Does a bi-weekly mortgage save money?", a: "Yes, and the saving is the interest you avoid by clearing the loan earlier. On a $300,000 loan at 6.5% over 30 years it shortens the term by roughly seventy months." },
-    { q: "Is bi-weekly the same as paying extra?", a: "No. Paying extra keeps the original schedule and shortens the term from a lump sum, whereas bi-weekly restructures the schedule itself. The total paid differs and so does the pattern." },
-    { q: "How much should a bi-weekly payment be?", a: "Half the monthly payment multiplied by 13 and divided by 12. On a $1,896.65 monthly payment that is $2,054.70, which is more than half but less than a full monthly payment." },
-    { q: "Does any lender offer bi-weekly payments?", a: "Many do, and some charge a setup fee or treat it as a modified loan. Ask what the fee is and how payments are applied, because some place them in a suspense account rather than against the principal." },
-    { q: "Can I get the same result by paying extra monthly?", a: "Often yes, and it avoids the setup fee and the administrative work. The bi-weekly structure helps mainly because the extra amount arrives automatically rather than depending on monthly discipline." }
+    { q: "Is biweekly the same as twice a month?", a: "No. Every two weeks produces 26 payments in most years. Twice monthly produces 24 payments, ordinarily equal to only 12 full monthly payments." },
+    { q: "How much is each biweekly payment?", a: "For an accelerated schedule, it is one-half of the regular monthly principal-and-interest payment." },
+    { q: "Why does it pay the loan faster?", a: "Twenty-six half-payments equal 13 full monthly payments per year, one more than the standard 12." },
+    { q: "Will every servicer accept partial payments?", a: "Not necessarily. Some may hold partial payments until enough arrives for a full payment. Ask the servicer how and when funds are credited." },
+    { q: "Can monthly extra principal produce a similar result?", a: "Often. Adding one-twelfth of the monthly payment each month produces the same annual total, though posting timing can create small differences." },
+    { q: "Does this include escrow?", a: "No. Base the accelerated amount on principal and interest, and continue handling required escrow according to the servicer's instructions." }
   ],
   sources: [
-    { name: "CFPB: What is a mortgage?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-mortgage-en-101/" },
-    { name: "CFPB: How do I get a mortgage?", url: "https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-a-mortgage-en-2105/" }
+    { name: "CFPB: Mortgage extra payments", url: "https://www.consumerfinance.gov/ask-cfpb/can-i-make-additional-payments-on-my-mortgage-en-173/" },
+    { name: "CFPB: How mortgage payments are applied", url: "https://www.consumerfinance.gov/ask-cfpb/how-does-my-mortgage-company-apply-my-mortgage-payment-en-194/" }
   ],
-  reviewed: "2026-10-05",
+  reviewed: "2026-10-07",
   topic: "finance"
 };

@@ -1,45 +1,49 @@
 export default {
   title: "Capital Gains Tax Calculator",
-  desc: "Calculate the tax on a capital gain from a sale, applying the short-term or long-term rate to the gain, with the amount held deciding which applies.",
+  desc: "Estimate tax on an asset sale from the sale price, adjusted cost basis, applicable deduction and effective short- or long-term rate you supply.",
   intro: [
-    `A capital gain is the profit you realise when you sell something for more than you paid for it, and the tax is calculated as the sale price less the cost basis, less any annual exempt amount, applied at the rate that matches how long you held the asset. The formula is taxable gain = sale price − basis − exempt amount, and the rate depends on the holding period: an asset kept for twelve months or more is treated differently from one sold sooner.`,
-    `The distinction matters more than the amount. A gain held for more than twelve months is normally taxed at a lower rate than a short-term gain, and in some systems at no rate at all below a threshold. Because the rate is applied to the whole gain rather than to slices of it, holding a position for a few extra weeks to cross the twelve-month mark can change the tax by a large fraction. The rates are inputs here rather than fixed in the page, because the thresholds are adjusted regularly and a figure written into a calculator goes stale.`
+    `A capital gain is the amount by which an asset's sale price exceeds its adjusted cost basis. This calculator first finds the gross gain, subtracts any deduction or exemption you enter, and applies the effective tax rate you supply: estimated tax = max(0, sale price − adjusted basis − applicable deduction) × effective rate.`,
+    `Tax systems do not all classify holding periods or gains in the same way. Even in the United States, the applicable rate can depend on taxable income, filing status, asset type and other gains and losses. For that reason, the calculator does not decide the legal treatment from an approximate number of months. You select short-term or long-term treatment and enter an effective rate appropriate to your situation.`
   ],
   steps: [
-    `Enter the "Sale price" you received, and the "Cost basis" you originally paid. The difference is the gain before any exemption.`,
-    `Enter "Months held". Twelve months or more is long-term; anything less is short-term.`,
-    `Enter the "Annual exempt amount" for your jurisdiction, or zero where there is none.`,
-    `Enter the "Short-term rate" and the "Long-term rate" that apply to you. Read "Taxable gain" and "Net after tax" for the result.`
+    `Enter the "Sale price" received for the asset.`,
+    `Enter the "Adjusted cost basis". Basis may include more than the original purchase price, so use the amount supported by your records and applicable rules.`,
+    `Select the holding-period treatment that applies in your jurisdiction: short-term or long-term. The calculator will use the corresponding effective rate field.`,
+    `Enter an "Applicable deduction / exemption" only if it applies to this gain. Leave it at zero otherwise.`,
+    `Enter the effective short- and long-term rates relevant to your scenario, then read the estimated tax and net gain after tax.`
   ],
   example: {
-    title: "Example: a $15,000 gain held for two years at a 15% long-term rate",
+    title: "Example: estimating tax on a $15,000 long-term gain",
     text: [
-      `Suppose an asset is sold for $50,000 having cost $35,000, and it was held for 24 months. The gross gain is $15,000, and 24 months is long-term, so the long-term rate applies.`,
-      `With no exempt amount and a 15% rate, the tax is $2,250 and the effective rate on the gain is 15%. The same $15,000 gain realised after six months would be short-term and taxed at the higher rate instead.`
+      `Suppose an asset is sold for $50,000 and has an adjusted cost basis of $35,000. The gross gain is $15,000. Select long-term treatment, leave the deduction at zero and enter a 15% effective long-term rate.`,
+      `The estimated tax is $15,000 × 15% = $2,250. The net gain after that estimate is $12,750. This is an arithmetic scenario, not a determination that 15% is the correct legal rate for a particular return.`
     ]
   },
   interpret: [
-    `The threshold between short-term and long-term is a holding period, not a rule about the kind of asset. The same holding can be short-term for one jurisdiction and long-term for another.`,
-    `Losses are treated differently from gains. A capital loss generally offsets gains before it can offset income from other sources, so the two are not symmetrical.`,
-    `The basis is what you paid, and what counts as basis varies — transaction costs, reinvested dividends and prior adjustments can all change it. Publication 551 on basis of assets covers that in more detail than this page can.`
+    `"Estimated capital gains tax" applies the supplied rate only to the estimated taxable gain. "Tax as share of gross gain" can be lower than the supplied rate when a deduction reduces the amount exposed to tax.`,
+    `"Net gain after estimated tax" is the gross gain less this tax estimate. It does not subtract transaction charges or model other taxes.`,
+    `A capital loss is displayed when adjusted basis exceeds the sale price, but the calculator does not estimate how that loss offsets other gains or income.`
   ],
   assumptions: [
-    `This is an arithmetic calculator, not tax advice. It applies a rate you supply and does not know your jurisdiction, your filing status or any relief you may claim.`,
-    `It models a single disposal. It does not handle averaging across multiple acquisitions in the same tax year, which some systems require.`,
-    `It does not model transaction costs, deemed disposal rules, carried-forward losses, or the different treatment that applies to a home, a pension or a business asset.`
+    `This is an arithmetic estimator, not tax advice. It does not determine your jurisdiction, filing status, legal holding period, tax bracket or eligibility for an exemption.`,
+    `The supplied rate is treated as one effective rate on the estimated taxable gain. The calculator does not model progressive brackets, income stacking, surtaxes or state and local tax.`,
+    `It models one disposal and does not net multiple gains and losses, apply loss carryforwards, or handle wash-sale and similar rules.`,
+    `Homes, collectibles, qualified small-business stock, depreciated property and other special assets may follow rules this general calculator does not model.`
   ],
   faqs: [
-    { q: "What is a capital gain?", a: "It is the difference between what you paid for an asset and what you received when you sold it, once the cost basis is accounted for. Selling above the basis produces a gain; selling below it produces a loss." },
-    { q: "What is the difference between short-term and long-term capital gains tax?", a: "It is the holding period. Assets held for twelve months or more are generally taxed at a lower rate than those sold sooner, and in some systems the long-term rate starts at zero below a threshold." },
-    { q: "How is capital gains tax calculated?", a: "Subtract the cost basis from the sale price, subtract any annual exempt amount, then apply the rate matching your holding period. The result is the tax on the gain." },
-    { q: "Why does this calculator ask me to enter the tax rate?", a: "Because thresholds and rates are adjusted regularly and differ by jurisdiction and filing status. Rather than carry figures that would go stale, the calculator applies the rate you supply and stays accurate without a yearly update." },
-    { q: "Can capital losses offset capital gains?", a: "Yes, and they are usually applied against gains first. How much of a loss can then offset income from other sources varies, which is why a loss and a gain are not treated symmetrically." },
-    { q: "Is holding an asset for exactly twelve months long-term?", a: "In most systems twelve months or more counts as long-term, so exactly twelve months qualifies. The exact rule and how the day is counted differ, so check your own jurisdiction's treatment." }
+    { q: "What is adjusted cost basis?", a: "It is the tax basis after applicable additions and reductions, not always just the original purchase price. Transaction costs, improvements, depreciation, reinvested distributions and other adjustments may change it depending on the asset and jurisdiction." },
+    { q: "Why do I select short-term or long-term myself?", a: "The exact holding-period rule and day-count method depend on the jurisdiction and asset. Asking you to select the applicable treatment avoids pretending that an approximate number of months can make that legal determination." },
+    { q: "Why does the calculator ask for an effective rate?", a: "Capital-gains rates can depend on income, filing status, asset type, location and other transactions. A supplied effective rate lets you model a known scenario without embedding thresholds that may not apply or may become outdated." },
+    { q: "Does the calculator handle tax brackets?", a: "No. It applies one effective rate to the estimated taxable gain. If a gain spans brackets or interacts with other income, calculate the effective rate separately or use official tax guidance." },
+    { q: "Can capital losses offset gains?", a: "Often, but ordering rules, annual limits and carryforwards vary. This calculator identifies a loss but does not calculate how it affects the rest of a tax return." },
+    { q: "Is the result my final tax liability?", a: "No. It is an estimate from the values and effective rate you supply. Confirm the treatment, basis and rate with current official guidance or a qualified tax professional." }
   ],
   sources: [
     { name: "IRS: Topic no. 409, Capital Gains and Losses", url: "https://www.irs.gov/taxtopics/tc409" },
+    { name: "IRS Publication 551: Basis of Assets", url: "https://www.irs.gov/publications/p551" },
     { name: "GOV.UK: Capital Gains Tax", url: "https://www.gov.uk/capital-gains-tax" }
   ],
-  reviewed: "2026-10-05",
+  guide: { name: "Full guide: Capital gains tax explained", url: "/capital-gains-tax-guide/" },
+  reviewed: "2026-10-06",
   topic: "finance"
 };

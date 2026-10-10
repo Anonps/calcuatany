@@ -26,7 +26,7 @@ title: "Loan Payoff Calculator",
   assumptions: [
     `The calculation assumes a fixed rate, equal monthly payments and no fees, missed payments or rate changes.`,
     `Extra payments are applied to principal after the scheduled interest, which is how lenders treat them by default.`,
-    `It does not model interest-only periods, daily compounding conventions or prepayment penalties, and it stops if the loan is not cleared within 100 years.`
+    `It does not model interest-only periods, daily compounding conventions or prepayment penalties. It reports "No payoff" when the payment does not cover first-month interest or when the simulated balance is not cleared within 100 years.`
   ],
   faqs: [
     { q: "How much does paying extra each month save?", a: "It depends on the rate and how long the loan is left. On a $20,000 balance at 12%, an extra $200 a month cuts the payoff from 52 months to 34 and saves about $2,000 of interest." },

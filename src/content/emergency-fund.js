@@ -1,45 +1,47 @@
 export default {
   title: "Emergency Fund Calculator",
-  desc: "Work out how large an emergency fund should be for your essential monthly spending, and how long one would take to build at your rate.",
+  desc: "Set an emergency-fund target from essential monthly expenses and estimate the timeline from current savings and monthly contributions.",
   intro: [
-    `An emergency fund is measured in months of essential spending rather than as a round number, and the target is essential monthly cost multiplied by the months you want covered. A household spending $4,500 a month on essentials and holding six months wants $27,000. The figure matters more than its precision: it sets how long a gap between income and expenses the household can absorb without taking on new debt.`,
-    `The target is a choice about risk rather than a rule. Three months suits a household with two incomes in a stable sector and immediate access to borrowing. Six months suits a single income or a volatile one. More than six is generally about optimising returns rather than about resilience, and the return on that money is not worth the reduced flexibility.`
+    `An emergency-fund target can be expressed as essential monthly spending multiplied by the number of months you want covered. A household with $4,500 of essential monthly costs and a six-month target would aim for $27,000.`,
+    `The appropriate number of months is personal rather than universal. Income stability, number of earners, dependants, insurance, health, access to credit and likely emergency costs can all affect the amount of liquidity a household wants.`
   ],
   steps: [
-    `Enter your "Essential monthly spending" — housing, food, utilities, transport and insurance. Exclude anything you could stop doing tomorrow.`,
-    `Set the "Months to cover" to reflect how long a gap could last. One month covers an unexpected bill; six covers a period without income.`,
-    `Enter your "Saving each month" and how much you have already put aside under "Already saved".`,
-    `Read the "Target amount", the "Still needed", and "Months to reach it" — the last is usually the figure that changes behaviour.`
+    `Enter essential monthly spending: costs that would continue during an income interruption, such as housing, basic food, utilities, transport, insurance and minimum debt payments.`,
+    `Choose a whole number of months to cover.`,
+    `Enter the amount already saved and the amount you can add each month.`,
+    `Read the target, percentage funded, months of expenses currently covered and amount still needed.`,
+    `If monthly saving is zero and the target is not met, the calculator reports that no timeline exists instead of saying the target is complete.`
   ],
   example: {
-    title: "Example: six months of $4,500 spending is a $27,000 target",
+    title: "Example: six months of $4,500 essential spending",
     text: [
-      `A household spending $4,500 a month on essentials and targeting six months of cover needs $27,000, which is half a year of essential spending rather than half a year of all spending.`,
-      `Starting from nothing and saving $800 a month, reaching $27,000 takes 34 months. That is long enough that the figure motivates more than the arithmetic suggests, which is why starting from whatever is already saved is usually the practical route.`
+      `Six months of $4,500 essential monthly spending produces a $27,000 target.`,
+      `Starting from zero and adding $800 a month takes 34 whole monthly contributions to reach or exceed the target. Starting with money already saved shortens that timeline dollar for dollar because this simple model does not assume investment growth.`
     ]
   },
   interpret: [
-    `The fund is only useful if it is reachable. Money in the same account as day-to-day spending tends to be spent, which is the most common reason a fund that was built quietly disappears.`,
-    `Essential spending is the right basis, and it changes when income does. Review it after a change of job, household or fixed costs rather than only annually.`,
-    `An emergency fund and a deposit for a house are different goals competing for the same money. Keeping them separate avoids one being quietly raided for the other.`
+    `"Funded" compares current savings with the target. A value above 100% means current savings exceed the entered target.`,
+    `"Current expenses covered" divides current savings by essential monthly spending and can be useful even before the full goal is reached.`,
+    `The timeline is a planning estimate. Irregular contributions, withdrawals and changes in expenses will change the actual completion date.`
   ],
   assumptions: [
-    `The calculation assumes essential spending stays level and that the months you choose is the right target for your circumstances.`,
-    "It does not model irregular or annual costs such as insurance renewals, car repairs or a boiler replacement, which are often what actually empties a household's buffer.",
-    "It does not model the return on the money or any tax on it, and it is not advice about how much liquidity to hold."
+    `Essential monthly spending and the monthly saving amount remain constant.`,
+    `Contributions are counted in whole months and no interest, investment return, tax or account fee is included.`,
+    `The tool does not determine which expenses are essential or recommend a universal target.`,
+    `A dedicated emergency reserve is different from sinking funds for predictable costs such as annual insurance, planned repairs or tuition.`
   ],
   faqs: [
-    { q: "How much should my emergency fund be?", a: "Three to six months of essential spending is the usual range. More if your income is volatile or you are the only earner, less if you have two stable incomes and quick access to borrowing." },
-    { q: "What counts as essential spending?", a: "Housing, food, utilities, transport and insurance. Anything you could stop doing tomorrow should be excluded, because the figure is a measure of what you must keep paying, not what you usually do." },
-    { q: "Where should an emergency fund be kept?", a: "Somewhere reachable and separate from day-to-day spending. A separate account is the usual answer, because money in the current account gets spent as a matter of routine." },
-    { q: "How long does it take to build one?", a: "Six months of $4,500 spending is $27,000, and at $800 a month that is about 34 months from nothing. The figure is usually the more useful motivator." },
-    { q: "Should I pay off debt first or save?", a: "A small buffer first, because a shock with nothing in reserve is what forces high-rate borrowing. Once a modest buffer exists, high-rate debt is usually the more expensive use of the same money." },
-    { q: "Does an emergency fund earn anything?", a: "Very little, and that is the point. It is insurance, not an investment, and it should be judged by how quickly it can be turned into cash rather than by what it returns." }
+    { q: "How much should an emergency fund contain?", a: "There is no single correct amount. Many people model several months of essential expenses, then adjust for income stability, dependants, insurance and risks specific to their household." },
+    { q: "What counts as essential spending?", a: "Include costs that would continue during an income interruption: housing, basic food, utilities, necessary transport, insurance, healthcare and minimum debt payments. Optional spending can usually be excluded." },
+    { q: "What happens if I enter zero monthly saving?", a: "If the target is not already met, the calculator reports no timeline at zero per month. If current savings already meet the target, it reports that the target is met." },
+    { q: "Why are contributions rounded to whole months?", a: "The model assumes one monthly contribution at a time and returns the first whole month in which savings reach or exceed the target." },
+    { q: "Does the calculator include savings interest?", a: "No. Emergency savings rates can change, and access and principal stability may matter more than projected yield. The timeline uses contributions only." },
+    { q: "Is an emergency fund the same as saving for planned expenses?", a: "No. Predictable costs are better handled with separate sinking funds so they do not repeatedly deplete the emergency reserve." }
   ],
   sources: [
-    { name: "CFPB: Debt collection", url: "https://www.consumerfinance.gov/consumer-tools/debt-collection/" },
-    { name: "CFPB: What is a debt-to-income ratio?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/" }
+    { name: "CFPB: An essential guide to building an emergency fund", url: "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/" },
+    { name: "FDIC: Saving for the Unexpected and Your Future", url: "https://www.fdic.gov/consumer-resource-center/2022-02/saving-unexpected-and-your-future" }
   ],
-  reviewed: "2026-10-05",
+  reviewed: "2026-10-06",
   topic: "finance"
 };
