@@ -1,45 +1,46 @@
 export default {
-  title: "APR Calculator - What Your Loan Really Costs",
-  desc: "Calculate the annual percentage rate on a loan once origination fees and closing costs are added, and see the true monthly cost.",
+  title: "APR Calculator - Fee-Adjusted Loan Rate Estimate",
+  desc: "Estimate a fee-adjusted annual loan rate from the amount financed, fixed payment schedule and upfront charges you choose to include.",
   intro: [
-    `The annual percentage rate is the yearly cost of a loan including fees, expressed as one percentage. It is higher than the interest rate because the fees you pay at the start reduce the money you actually receive. The APR is the rate at which the net amount you borrow still pays for every instalment, so a loan of $250,000 at 6.000% with $5,000 of fees carries an APR of 6.189% — about 0.19 percentage points more than the headline rate.`,
-    `Comparing offers by interest rate alone misses this. A rate that looks lower can be the more expensive loan once origination fees, closing costs or points are counted. Lenders in the United States are required to disclose the APR alongside the note rate precisely so the two can be compared on equal terms.`
+    `Annual percentage rate (APR) is intended to express certain borrowing costs as an annual rate. This calculator provides a planning estimate by treating the entered charges as amounts deducted from the loan proceeds at the start, while payments are calculated on the full loan amount. It then solves for the nominal annual rate, based on monthly periods, that equates those net proceeds with the scheduled payments.`,
+    `The result is not a substitute for a lender's legally required disclosure. Which charges count as finance charges depends on the loan and applicable rules, and timing or payment conventions can differ. For a $250,000 fixed-rate loan at 6.000% over 30 years, treating $5,000 as included upfront charges produces an estimated rate of 6.189%.`
   ],
   steps: [
-    `Enter the "Loan amount" you are applying for, before any fees are deducted.`,
-    `Set the "Loan term" in years and the "Interest rate" as a percentage per year, which is the rate the lender quotes.`,
-    `Add "Fees and closing costs" as a single figure: origination fee, appraisal, title search, recording fees and any points. Do not include the down payment, which is not a fee.`,
-    `Read the "APR" line first, then "APR premium", which is the difference between what the loan advertises and what it costs. A premium above roughly 0.1 points is worth asking about.`
+    `Enter the full "Loan amount" on which the scheduled payment is calculated.`,
+    `Set the fixed "Loan term" and annual note "Interest rate".`,
+    `Enter only the upfront charges you intentionally want included in this estimate. Do not assume every closing cost belongs in a regulatory APR calculation; use the lender's disclosures for the official figure.`,
+    `Compare "Estimated APR" with the note rate and review the entered charges. When comparing real offers, use disclosures prepared on the same basis and consider how long you expect to keep the loan.`
   ],
   example: {
-    title: "Example: a 6% loan whose real rate is 6.189%",
+    title: "Example: estimating a fee-adjusted rate for a 6% loan",
     text: [
-      `Suppose the loan amount is $250,000, the term is 30 years, the interest rate is 6.000% and fees come to $5,000. The monthly payment is $1,498.88, but the borrower only nets $245,000 after the fees are paid.`,
-      `Solving for the rate at which $245,000 funds the same $1,498.88 payment over 360 months gives 6.189%. That is the APR, and the 0.189 percentage point premium is the entire cost of the $5,000 in fees spread across the loan.`
+      `Suppose the loan amount is $250,000, the term is 30 years, the note rate is 6.000% and $5,000 of upfront charges are included in the estimate. The scheduled monthly payment is $1,498.88, while modeled net proceeds are $245,000.`,
+      `Solving for the nominal annual rate, based on 360 monthly periods, that equates $245,000 with those payments gives an estimated 6.189%. Whether each entered charge belongs in an official APR disclosure must be determined under the applicable rules.`
     ]
   },
   interpret: [
-    `The APR premium tells you what the fees cost you. Dividing the fee by the loan amount gives the rough proportion, but because the fees are financed too, the premium lands slightly below that simple ratio.`,
-    `Fees that buy something are worth paying and fees that do not are not. An appraisal you need for the loan is different from a fee the lender charges for processing a file it could do for free.`,
-    `A refinance is usually compared on the note rate, but its APR is what matters, because a new origination charge is usually the largest single fee in the transaction.`
+    `The difference between the estimated APR and note rate reflects the entered upfront charges under this model. It does not independently verify that those charges receive the same treatment in a legal disclosure.`,
+    `A lower APR can aid comparison when offers use the same assumptions, but it does not by itself decide which loan is best. Holding period, cash needed at closing, rate type, features and early payoff can change the practical comparison.`,
+    `If charges are financed into a larger balance instead of deducted from proceeds, this calculator's setup does not represent that structure unless you adjust the inputs consistently.`
   ],
   assumptions: [
-    `The calculation assumes a fixed rate for the entire term and equal monthly instalments. It does not model variable rates, graduated payments or early payoff.`,
-    `Fees are treated as a single amount deducted at the start. Some fees are actually deferred and capitalised into the balance, which produces a slightly different APR.`,
-    `The APR here covers the cost of borrowing only. It does not include property tax, insurance, closing services you shop for yourself, or the opportunity cost of your down payment.`
+    `The loan has a fixed note rate and equal monthly payments for the entered term.`,
+    `Entered charges are modeled as paid from or deducted from proceeds at origination; they are not added to the balance.`,
+    `The estimate does not classify finance charges, model irregular first periods, mortgage insurance, variable rates, early payoff or jurisdiction-specific disclosure rules.`,
+    `Use the lender's Loan Estimate, Closing Disclosure or other required documents for the official APR and itemized costs.`
   ],
   faqs: [
-    { q: "Why is my APR higher than my interest rate?", a: "Because the interest rate describes only the interest on the balance, while the APR also accounts for the fees you paid to obtain the loan. Those fees reduce the money you actually received, so the effective rate on what you really got is higher." },
-    { q: "What APR is considered good?", a: "It depends entirely on what the loan is for and what the market is doing that week. The useful comparison is between competing offers for the same loan, not against a fixed number." },
-    { q: "Does the APR include property tax and insurance?", a: "No. The APR covers the cost of borrowing the money. Property tax, homeowners insurance and HOA dues are separate costs of owning the property and are not part of any loan rate." },
-    { q: "Should I choose a lower rate or a lower APR?", a: "Choose the lower APR. Two loans with the same rate but different fees have different true costs, and the APR is the figure designed to make that visible." },
-    { q: "Is a 0.25 point APR premium worth worrying about?", a: "On a large loan it can be thousands of dollars over the term, so it is worth asking the lender what each fee covers. Often one or two of them are negotiable." },
-    { q: "How is the APR calculated when there are no fees?", a: "It equals the interest rate exactly. The two only diverge once there is a fee to spread across the life of the loan." }
+    { q: "Why can APR be higher than the interest rate?", a: "Certain borrowing charges can raise the annualized cost above the note rate. This tool estimates that effect from the upfront amount you enter, but the official classification of charges comes from the applicable disclosure rules." },
+    { q: "What APR is considered good?", a: "There is no timeless number. Compare offers for similar products at the same time, including rate type, term, charges and features, and review the official disclosures." },
+    { q: "Does APR include every closing cost?", a: "No. Not every amount paid at closing is necessarily included as a finance charge. This calculator includes whatever total you enter; confirm the official treatment on the lender's documents." },
+    { q: "Should I always choose the lowest APR?", a: "Not automatically. APR is useful, but cash at closing, expected holding period, adjustable-rate terms, prepayment and other features can matter. Compare the complete offers and required disclosures." },
+    { q: "Why might my lender's APR differ from this estimate?", a: "The lender may classify charges differently or use timing and disclosure conventions this simplified monthly model does not represent." },
+    { q: "What happens when the entered charges are zero?", a: "For the fixed, regular-payment model used here, the estimated APR equals the entered note rate apart from display rounding." }
   ],
   sources: [
-    { name: "CFPB: Closing costs and who pays them", url: "https://www.consumerfinance.gov/ask-cfpb/what-fees-or-charges-are-paid-when-closing-on-a-mortgage-and-who-pays-them-en-1845/" },
-    { name: "Consumer Financial Protection Bureau: Loan advertisements and the APR", url: "https://www.consumerfinance.gov/rules-policy/regulations/1026/24/" }
+    { name: "CFPB: What is the difference between a mortgage interest rate and an APR?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/" },
+    { name: "CFPB Regulation Z: Determination of annual percentage rate", url: "https://www.consumerfinance.gov/rules-policy/regulations/1026/22/" }
   ],
-  reviewed: "2026-10-04",
+  reviewed: "2026-11-12",
   topic: "finance"
 };

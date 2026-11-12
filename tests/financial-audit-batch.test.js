@@ -5,6 +5,9 @@ import { CALCS } from '../src/lib/calcs.js';
 import pmiContent from '../src/content/pmi.js';
 import capitalGainsContent from '../src/content/capital-gains-tax.js';
 import creditCardContent from '../src/content/credit-card-payoff.js';
+import aprContent from '../src/content/apr.js';
+import payoffContent from '../src/content/payoff.js';
+import affordabilityContent from '../src/content/house-affordability.js';
 
 const calc = id => CALCS.find(item => item.id === id);
 const rows = result => Object.fromEntries(result.rows.map(([label, value]) => [Array.isArray(label) ? label[0] : label, value]));
@@ -73,4 +76,39 @@ test('PMI copy does not promise equal-cost or refundable single-premium coverage
   assert.doesNotMatch(copy, /It costs the same overall/);
   assert.doesNotMatch(copy, /one-time refundable premium/);
   assert.match(copy, /refund terms can differ/);
+});
+
+test('loan-payoff example compares total paid rather than summing extras across the old term', () => {
+  const result = calc('payoff').run({ bal: 20_000, rate: 12, min: 500, extra: 200 });
+  const details = rows(result);
+  assert.equal(details['Total paid at minimum'], '$25,669.33');
+  assert.equal(details['Total paid with extra'], '$23,671.15');
+  assert.equal(details['Interest saved'], '$1,998.18');
+
+  const copy = JSON.stringify(payoffContent);
+  assert.doesNotMatch(copy, /\$6,800 more in instalments/);
+  assert.doesNotMatch(copy, /\$7,800 of extra payments/);
+  assert.match(copy, /total payments fall/i);
+});
+
+test('APR page labels its result as an estimate and does not classify every closing cost', () => {
+  const calculator = calc('apr');
+  const result = calculator.run({ amt: 250_000, years: 30, rate: 6, fees: 5_000 });
+  const details = rows(result);
+  assert.equal(result.main[0][0], 'Estimated APR');
+  assert.equal(result.main[1], '6.189%');
+  assert.equal(details['Upfront charges included'], '$5,000.00');
+  assert.equal(details['Modeled net proceeds'], '$245,000.00');
+
+  const copy = JSON.stringify(aprContent);
+  assert.match(copy, /not a substitute for a lender's legally required disclosure/i);
+  assert.doesNotMatch(copy, /Choose the lower APR/);
+  assert.doesNotMatch(copy, /Add "Fees and closing costs"/);
+});
+
+test('house-affordability copy treats 28 and 36 percent as planning references', () => {
+  const copy = JSON.stringify(affordabilityContent);
+  assert.match(copy, /not universal approval limits/i);
+  assert.match(copy, /does not include private mortgage insurance/i);
+  assert.doesNotMatch(copy, /highest purchase price your income supports/i);
 });
