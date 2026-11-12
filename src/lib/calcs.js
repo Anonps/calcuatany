@@ -238,7 +238,7 @@ const CALCS=[
   const n=v.years*12,need=v.down/v.price<0.2,m=pmt(L,v.rate,n),requestTarget=v.price*.80,autoTarget=v.price*.78;
   let b=L,k=0,k80=0,k78=0;while(b>autoTarget&&k<n){b=Math.max(0,b-(m-b*v.rate/1200));k++;if(!k80&&b<=requestTarget)k80=k;if(!k78&&b<=autoTarget)k78=k}
   const mi=need?L*v.pmi/100/12:0;
-  const status=need?'Yes — under 20% down':'No — 20% or more down';
+  const status=!need?'No — 20% or more down':v.pmi<=0?'No monthly PMI rate entered':'Likely — under 20% down';
   return{main:[['Monthly PMI'],'$'+f2(mi)],rows:[R(['Loan amount'],'$'+f0(L)),R(['Down payment share'],fN(v.down/v.price*100,1)+'%'),R(['PMI required'],status),R(['Request threshold (80% of price)'],'$'+f0(requestTarget)),R(['Estimated request point'],need?(k80?k80+' months':'Not reached'):'Not applicable'),R(['Automatic threshold (78% of price)'],'$'+f0(autoTarget)),R(['Estimated automatic termination'],need?(k78?k78+' months':'Not reached'):'Not applicable'),R(['Estimated PMI through 78% point'],'$'+f2(mi*(k78||0)))]}}},
 {id:'payoff',c:'financial',i:'🎯',pop:1,n:['Loan Payoff Calculator'],d:['See how much faster an extra monthly payment clears a balance, and how much interest it saves.'],f:'Balance(t) = Balance(t−1)·(1 + r/12) − payment',
  fields:[num('bal','Current balance',20000,'$',1,1e8),num('rate','Annual interest rate',12,'%',0,60,0.1),num('min','Minimum monthly payment',500,'$',1,1e7),num('extra','Extra monthly payment',0,'$',0,1e7)],
