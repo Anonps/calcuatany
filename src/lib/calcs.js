@@ -228,11 +228,10 @@ const CALCS=[
   if(net<=0)return{error:['Fees cannot be greater than the loan amount']};
   const apr=solveRate(net,m,n)*100,tot=m*n;
   return{main:[['APR'],fN(apr,3)+'%'],rows:[R(['Interest rate (note rate)'],fN(v.rate,3)+'%'),R(['APR premium'],fN(apr-v.rate,3)+'%'),R(['Monthly payment'],'$'+f2(m)),R(['Amount actually received'],'$'+f2(net)),R(['Fees and closing costs'],'$'+f2(v.fees)),R(['Total of all payments'],'$'+f2(tot)),R(['Total interest'],'$'+f2(tot-v.amt))],table:amort(v.amt,v.rate,n)}}},
-{id:'dti',c:'financial',i:'⚖️',pop:1,n:['Debt to Income Ratio'],d:['Work out your debt-to-income ratio and see how a lender would judge your borrowing capacity.'],f:'DTI = (monthly housing costs + other monthly debts) ÷ gross monthly income',
+{id:'dti',c:'financial',i:'⚖️',pop:1,n:['Debt to Income Ratio'],d:['Work out your debt-to-income ratio and compare it with common planning references.'],f:'DTI = (monthly housing costs + other monthly debts) ÷ gross monthly income',
  fields:[num('inc','Gross monthly income',6000,'$',500,1e6),num('housing','Housing costs / month',2400,'$',0,1e7),num('other','Other monthly debts',800,'$',0,1e7)],
- run(v){const t=v.housing+v.other,d=v.inc>0?t/v.inc:0,over=k=>d<=k?'Within':'$'+f0(Math.max(0,v.inc*k-t))+' over';
-  return{main:[['DTI ratio'],fN(d*100,1)+'%'],rows:[R(['Gross monthly income'],'$'+f0(v.inc)),R(['Housing costs'],'$'+f0(v.housing)),R(['Other debts'],'$'+f0(v.other)),R(['Total monthly debts'],'$'+f0(t)),
-   R(['Guideline 28%'],over(.28)),R(['Upper limit 36%'],over(.36)),R(['Absolute maximum 43%'],over(.43))]}}},
+ run(v){const t=v.housing+v.other,d=v.inc>0?t/v.inc:0,over=k=>d<=k?'Within':'$'+f0(Math.max(0,t-v.inc*k))+' over';
+  return{main:[['DTI ratio'],fN(d*100,1)+'%'],rows:[R(['28% planning reference'],over(.28)),R(['36% planning reference'],over(.36)),R(['43% planning reference'],over(.43)),R(['Gross monthly income'],'$'+f0(v.inc)),R(['Housing costs'],'$'+f0(v.housing)),R(['Other debts'],'$'+f0(v.other)),R(['Total monthly debts'],'$'+f0(t))]}}},
 {id:'pmi',c:'financial',i:'🛡️',pop:1,n:['PMI Calculator'],d:['Estimate private mortgage insurance, the 80% borrower-request point and the scheduled 78% automatic termination point.'],f:'Monthly PMI = loan × annual PMI rate ÷ 12; request threshold = 80% of original value; automatic threshold = 78%',
  fields:[num('price','Home price',350000,'$',20000,1e9),num('down','Down payment',17500,'$',0,1e9),num('rate','Interest rate',6.5,'%',0,50),num('years','Loan term',30,['yrs'],1,50),num('pmi','PMI rate / year',0.6,'%',0,5,0.01)],
  run(v){const L=v.price-v.down;if(L<=0)return{error:['Down payment must be less than the home price']};
