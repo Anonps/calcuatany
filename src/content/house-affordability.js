@@ -2,7 +2,7 @@ export default {
   title: `How Much House Can I Afford Calculator Guide`,
   desc: `How much house can I afford calculator: works back from income, debts and the 28/36 rule to a price, with tax and insurance included.`,
   intro: [
-    `The affordable home price is the highest purchase price your income supports once the 28/36 guideline, your down payment, and the tax and insurance on the house are accounted for. The maximum monthly housing payment is the lower of 28% of gross monthly income and 36% of gross monthly income minus your other monthly debts, so the guideline binds whichever is smaller. The calculator then inverts M = P·r / (1 − (1+r)^−n), where r is the annual rate divided by 1,200 and n is the term in months, to turn that payment into a loan amount and adds the down payment back to reach a price.`,
+    `The displayed home price is a planning estimate produced by the calculator's 28/36 model, not a lender decision or a statement that a household can comfortably afford that amount. The maximum modeled housing payment is the lower of 28% of gross monthly income and 36% of gross monthly income minus entered monthly debts. The calculator then accounts for the entered down payment, property-tax rate and insurance estimate when solving for a price. Actual underwriting criteria and household budgets vary.`,
     `The result is useful because home shopping decisions are often made in terms of listing price, while lenders and budgets operate in terms of monthly payment. A home affordability calculator with down payment helps connect those views and reminds buyers that taxes, insurance, and existing debts can shrink the budget quickly.`
   ],
   steps: [
@@ -21,7 +21,7 @@ export default {
   },
   interpret: [
     `The result is best read as a planning ceiling, not a command to spend that amount. A how much house can I afford calculator can identify a supportable range, but comfort, savings goals, repair risk, and local costs still matter.`,
-    `The 28/36 rule is a common guideline because it balances housing with other obligations. Even so, a household with high child-care costs, unstable income, or aggressive savings goals may want a stricter target.`,
+    `The 28% and 36% values are planning references used by this model, not universal approval limits. Lenders and loan programs can use different criteria, while household costs such as child care, health care and savings goals may justify a lower personal target.`,
     `If the affordable price feels lower than expected, taxes, insurance, debts, and rate are often the reason. Those variables affect affordability more than many buyers expect.`
   ],
   assumptions: [
@@ -33,7 +33,7 @@ export default {
   faqs: [
     {
       q: `What is the 28/36 rule in a how much house can I afford calculator?`,
-      a: `It is a common lending guideline. The idea is that housing costs should stay around 28% or less of gross monthly income, while total debt payments including housing should stay around 36% or less. This calculator uses the lower of those two limits.`
+      a: `This calculator uses 28% of gross monthly income for housing and 36% for housing plus entered debts as planning references. They are not universal approval limits; criteria vary by lender and loan program.`
     },
     {
       q: `Why does a home affordability calculator with down payment ask for other debts?`,
@@ -61,6 +61,6 @@ export default {
     { name: `Consumer Financial Protection Bureau: Owning a home`, url: `https://www.consumerfinance.gov/owning-a-home/` },
     { name: `Consumer Financial Protection Bureau: Monthly mortgage payment costs`, url: `https://www.consumerfinance.gov/ask-cfpb/what-costs-are-part-of-a-monthly-mortgage-payment-en-1957/` }
   ],
-  reviewed: `2026-10-02`,
+  reviewed: `2026-11-12`,
   topic: `finance`,
 };
