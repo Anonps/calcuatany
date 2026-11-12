@@ -23,7 +23,7 @@ export default {
     ]
   },
   interpret: [
-    `Read the main result as a baseline monthly housing payment, not a full all-in ownership budget. Utilities, repairs, association dues, maintenance reserves, and closing costs are separate decisions that are not included here.`,
+    `Read the main result as a baseline monthly housing payment, not a complete homeownership budget. It includes the HOA dues you enter, but it does not include utilities, repairs, maintenance reserves, closing costs or special assessments that are not entered elsewhere in the calculator.`,
     `The two biggest drivers are usually the financed balance and the interest rate. A bigger down payment lowers both the amount borrowed and the total interest paid, while a shorter term raises the monthly payment but reduces long-run interest.`,
     `If the payment feels close to your ceiling, stress-test the numbers. Try a slightly higher rate, higher tax estimate, or lower down payment to see whether the purchase still fits comfortably.`
   ],
@@ -73,6 +73,6 @@ export default {
     { name: `CFPB: How do I get a mortgage?`, url: `https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-a-mortgage-en-2105/` },
   
   ],
-  reviewed: `2026-10-02`,
+  reviewed: `2026-10-28`,
   topic: `finance`,
 };

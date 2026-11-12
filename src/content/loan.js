@@ -16,7 +16,7 @@ export default {
     title: `Example: borrowing for a planned expense`,
     text: [
       `Assume a "Loan amount" of $18,000, an "Interest rate" of 8.4%, and a "Term" of 4 years. With those values, the calculator returns a "Monthly payment" of $442.82.`,
-      `The term becomes 48 monthly payments because 4 years times 12 months equals 48. The fixed-rate amortization formula applied to $18,000 at 8.4% produces the monthly payment of $442.82. Multiplying $442.82 by 48 gives "Total paid" of $21,255.37, and subtracting the original $18,000 principal leaves "Total interest" of $3,255.37.`
+      `The term becomes 48 monthly payments because 4 years times 12 months equals 48. The fixed-rate amortization formula produces a payment that is displayed as $442.82. Using the unrounded payment internally across 48 months gives "Total paid" of $21,255.37; subtracting the original $18,000 principal gives "Total interest" of $3,255.37. Multiplying the displayed, rounded payment can differ from the internally calculated total by a cent.`
     ]
   },
   interpret: [
@@ -68,6 +68,6 @@ export default {
     { name: `CFPB: What is a personal loan?`, url: `https://www.consumerfinance.gov/ask-cfpb/what-is-a-personal-loan-en-1361/` },
   
   ],
-  reviewed: `2026-10-02`,
+  reviewed: `2026-10-28`,
   topic: `finance`,
 };
