@@ -2,8 +2,8 @@ export default {
   title: "Credit Card Payoff Calculator",
   desc: "See how long a credit card takes to clear at the minimum payment, and what paying above that minimum saves in time and interest.",
   intro: [
-    `A credit card balance is repaid by the balance each month growing by one twelfth of the annual rate and then being reduced by whatever you pay. At a minimum payment the second part is much smaller than the first, so the balance falls slowly and the interest charged on the remaining balance keeps compounding. The schedule is a balance(t) = balance(t−1)·(1 + r/12) − payment, and it is the same formula a loan uses with a far higher rate.`,
-    `The gap between a minimum payment and a fixed one is usually much larger than it looks. On an $8,000 balance at 22.99%, paying $200 a month takes 77 months and costs $7,323 of interest, against 31 months and $2,626 at $350. The minimum payment on a high-rate balance is close to a description of how the interest compounds, which is why balance after balance survives on minimum payments alone.`
+    `This calculator uses a monthly planning model: it applies one twelfth of the entered annual rate to the balance, then subtracts the fixed payment. Card issuers commonly calculate interest from a daily periodic rate and an average daily balance, so statement results can differ with transaction dates, payment timing, fees and the issuer's method.`,
+    `The gap between two fixed payments can be much larger than it looks. In this model, an $8,000 balance at 22.99% paid at $200 a month takes 77 months and costs about $7,323 of interest, compared with 31 months and about $2,626 at $350. These are fixed-payment scenarios; an issuer's required minimum may change as the balance changes.`
   ],
   steps: [
     `Enter the "Card balance" outstanding today, not the original limit.`,
@@ -15,31 +15,31 @@ export default {
     title: "Example: $8,000 at 22.99% costs $7,323 of interest at the minimum",
     text: [
       `Take an $8,000 balance at 22.99%. At $200 a month the card takes 77 months to clear and the interest comes to $7,322.69, meaning the total paid is more than $15,300 for an $8,000 debt.`,
-      `Paying $350 a month clears it in 31 months with $2,625.63 of interest. The extra $150 a month is $4,650 more in payments, and it removes $4,697 of interest and saves over three years.`
+      `Paying $350 a month clears it in 31 months with $2,625.63 of interest. Raising the fixed monthly payment by $150 reduces the modeled interest by $4,697.06 and shortens payoff by 46 months. Because the balance clears sooner, total dollars paid are lower, not $4,650 higher.`
     ]
   },
   interpret: [
-    `Card APRs compound monthly and have no prepayment penalty, which makes them the clearest case where paying extra reliably removes cost.`,
-    `A minimum payment is set at roughly the interest plus one percent of the balance, so on a high-rate card it covers the interest and barely dents the principal.`,
-    `Paying the minimum does not restart the clock if you miss, and a late payment can trigger a fee and a penalty rate that compounds everything shown here.`
+    `When additional payments reduce principal earlier, less balance remains to accrue interest. Confirm how your issuer applies payments and whether any promotional or deferred-interest terms affect the account.`,
+    `Minimum-payment formulas vary by issuer and can change with the balance, interest, fees and past-due amounts. The two payment fields here are fixed amounts for comparison, not a prediction of future statement minimums.`,
+    `A late or missed payment can add fees, affect promotional terms or lead to other account consequences. Use the card agreement and current statement for the amounts and dates that control your account.`
   ],
   assumptions: [
-    `The calculation assumes a fixed rate, no further spending on the card, and equal payments each month.`,
-    `It does not model promotional rates, balance transfers, a change in the rate after a missed payment, or annual fees.`,
-    `It does not model hardship plans or balance protection, where the rate is reduced but fees continue to accrue.`
+    `The calculation assumes a fixed annual rate, no further spending and equal monthly payments, with interest approximated monthly as APR divided by 12.`,
+    `Actual cards commonly use daily periodic rates and average daily balances. Payment timing, purchases, fees, grace-period rules and rounding can make statements differ from this estimate.`,
+    `It does not model changing minimum payments, promotional or deferred-interest terms, balance transfers, penalty pricing, annual fees or hardship plans.`
   ],
   faqs: [
-    { q: "How long does it take to pay off a credit card?", a: "At the minimum payment on a high-rate balance, a long time. An $8,000 balance at 22.99% paid at $200 a month takes 77 months, because the interest charged each month is close to the payment itself." },
-    { q: "Is it better to pay the minimum or a fixed amount?", a: "A fixed amount above the minimum. On an $8,000 balance at 22.99%, paying $350 rather than $200 saves about $4,700 of interest and clears the card more than three years sooner." },
-    { q: "Why is credit card interest so damaging?", a: "Because the rate compounds monthly against a balance that stays high when only the minimum is paid. Each month adds interest on the interest already charged." },
-    { q: "Does paying extra early reduce total interest?", a: "Yes, substantially, and by more than the extra cash suggests. You stop paying interest on money you no longer owe for every remaining month of what would have been the term." },
-    { q: "Does paying off a card early have a penalty?", a: "Credit cards do not carry prepayment penalties, unlike many other loans. This is one of the clearest cases where paying ahead removes cost with no charge for doing it." },
-    { q: "Should I pay off cards before investing?", a: "It depends on the rate. At a card rate of 20% or more, the guaranteed saving usually beats the expected return on an investment, though it is not risk-free in the other direction." }
+    { q: "How long does it take to pay off a credit card?", a: "It depends on the balance, rate, payment and whether new charges or fees occur. In this fixed-payment model, an $8,000 balance at 22.99% paid at $200 a month takes 77 months. Your statement can differ because issuers commonly calculate interest daily." },
+    { q: "Is it better to pay the minimum or a fixed amount?", a: "Paying more than the required minimum generally reduces principal sooner and lowers interest, provided no new charges replace the amount repaid. In the displayed scenario, $350 rather than $200 saves about $4,697 of modeled interest and clears the card 46 months sooner." },
+    { q: "Why can credit card interest become expensive?", a: "A high rate applied to a balance that falls slowly can produce substantial interest over time. Issuers commonly use a daily periodic rate, while this calculator provides a monthly approximation for planning." },
+    { q: "Does paying extra early reduce total interest?", a: "Generally yes when the extra amount is applied to principal: a smaller balance remains to accrue future interest. Check the card agreement for payment-allocation and promotional-term details." },
+    { q: "Does paying off a card early have a penalty?", a: "U.S. consumer credit cards generally do not charge a prepayment penalty, but review your card agreement and any promotional or deferred-interest terms before relying on that general rule." },
+    { q: "Should I pay off cards before investing?", a: "That decision depends on the card rate, investment risk, taxes, emergency savings and your broader finances. This calculator compares card-payment scenarios; it does not determine an investment strategy." }
   ],
   sources: [
     { name: "CFPB: What is a credit card?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-card-en-47/" },
-    { name: "CFPB: Debt collection", url: "https://www.consumerfinance.gov/consumer-tools/debt-collection/" }
+    { name: "CFPB: What does paying the minimum payment mean?", url: "https://www.consumerfinance.gov/ask-cfpb/what-does-paying-the-minimum-payment-mean-en-77/" }
   ],
-  reviewed: "2026-10-05",
+  reviewed: "2026-11-12",
   topic: "finance"
 };

@@ -43,7 +43,7 @@ export default {
     { name: "IRS Publication 551: Basis of Assets", url: "https://www.irs.gov/publications/p551" },
     { name: "GOV.UK: Capital Gains Tax", url: "https://www.gov.uk/capital-gains-tax" }
   ],
-  guide: { name: "Full guide: Capital gains tax explained", url: "/capital-gains-tax-guide/" },
+  guide: { name: "Full guide: Capital gains tax explained", url: "/guides/capital-gains-tax-guide/" },
   reviewed: "2026-10-06",
   topic: "finance"
 };
