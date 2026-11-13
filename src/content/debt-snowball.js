@@ -15,7 +15,7 @@ export default {
     title: "Example: when balance and rate point in different directions",
     text: [
       `Suppose Debt 1 is $3,000 at 9% with a $100 minimum and Debt 2 is $7,000 at 24% with a $150 minimum. Add $250 extra, creating a $500 monthly budget.`,
-      `The snowball targets Debt 1 and estimates 26 months with $2,606.57 of interest. The avalanche targets Debt 2 and estimates 25 months with $2,068.70 of interest—a difference of $537.87 under these assumptions.`
+      `The snowball targets and clears Debt 1 first, estimating 26 months and $2,606.57 of interest. The avalanche targets and clears Debt 2 first, estimating 25 months and $2,068.70 of interest—a difference of $537.87 under these assumptions.`
     ]
   },
   interpret: [
@@ -42,6 +42,6 @@ export default {
     { name: "CFPB: Credit card minimum payments", url: "https://www.consumerfinance.gov/ask-cfpb/what-does-paying-the-minimum-payment-mean-en-77/" }
   ],
   guide: { name: "Full guide: Debt snowball vs avalanche", url: "/guides/snowball-vs-avalanche-guide/" },
-  reviewed: "2026-10-07",
+  reviewed: "2026-10-06",
   topic: "finance"
 };

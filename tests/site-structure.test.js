@@ -168,7 +168,7 @@ test('rent versus buy separates first-month interest from principal correctly', 
   const result = calc.run(defaults);
   const rows = Object.fromEntries(result.rows.map(([label, value]) => [Array.isArray(label) ? label[0] : label, value]));
   assert.equal(rows['First-month interest'], '$1,386.67');
-  assert.equal(rows['First-month principal / equity'], '$231.43');
+  assert.equal(rows['First-month principal reduction'], '$231.43');
   assert.equal(rows['Owner cash outlay / month'], '$2,159.76');
   assert.ok(!('Break-even' in rows));
 });

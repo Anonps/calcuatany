@@ -15,7 +15,7 @@ export default {
     title: "Example: $948.10 every two weeks",
     text: [
       `For a $300,000 balance at 6.5% with 30 years remaining, the regular principal-and-interest payment is about $1,896.20. The biweekly amount is half: $948.10 every two weeks.`,
-      `Twelve monthly payments total about $22,754.45 per year, while 26 half-payments total about $24,650.65. Under the calculator's monthly-equivalent approximation, payoff occurs about 70 months earlier and estimated interest falls by about $87,256.29.`
+      `Twelve monthly payments total about $22,754.45 per year, while 26 half-payments total about $24,650.65. Under the calculator's monthly-equivalent approximation, the standard schedule clears in 360 modeled months and the accelerated monthly-equivalent schedule in 290 months: 70 months earlier. Estimated interest falls from $382,633.47 to $295,377.18, a difference of $87,256.29.`
     ]
   },
   interpret: [
@@ -41,6 +41,6 @@ export default {
     { name: "CFPB: Mortgage extra payments", url: "https://www.consumerfinance.gov/ask-cfpb/can-i-make-additional-payments-on-my-mortgage-en-173/" },
     { name: "CFPB: How mortgage payments are applied", url: "https://www.consumerfinance.gov/ask-cfpb/how-does-my-mortgage-company-apply-my-mortgage-payment-en-194/" }
   ],
-  reviewed: "2026-10-07",
+  reviewed: "2026-10-06",
   topic: "finance"
 };

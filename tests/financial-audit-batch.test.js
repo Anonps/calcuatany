@@ -15,6 +15,11 @@ import investmentContent from '../src/content/investment.js';
 import amortizationContent from '../src/content/amortization.js';
 import compoundInterestContent from '../src/content/compound-interest.js';
 import inflationContent from '../src/content/inflation.js';
+import rentVsBuyContent from '../src/content/rent-vs-buy.js';
+import autoLoanContent from '../src/content/auto-loan.js';
+import biweeklyContent from '../src/content/biweekly-mortgage.js';
+import snowballContent from '../src/content/debt-snowball.js';
+import rothContent from '../src/content/roth-vs-traditional.js';
 
 const calc = id => CALCS.find(item => item.id === id);
 const rows = result => Object.fromEntries(result.rows.map(([label, value]) => [Array.isArray(label) ? label[0] : label, value]));
@@ -139,6 +144,63 @@ test('inflation example distinguishes future cost from unchanged-cash purchasing
   assert.equal(details['Cumulative change'], '39.29%');
   assert.equal(inflationContent.title, 'Inflation and Purchasing Power Calculator');
   assert.match(JSON.stringify(inflationContent), /not the future price of the same item/);
+});
+
+test('rent-vs-buy example separates principal reduction from saleable equity', () => {
+  const result = calc('rent-vs-buy').run({ price: 320_000, down: 64_000, rate: 6.5, years: 30, tax: 5_000, ins: 1_500, hoa: 0, rent: 2_500 });
+  const details = rows(result);
+  assert.equal(result.main[1], '$2,159.76');
+  assert.equal(details['First-month interest'], '$1,386.67');
+  assert.equal(details['First-month principal reduction'], '$231.43');
+  assert.equal(details['First-month unrecoverable owner cost'], '$1,928.33');
+  assert.match(JSON.stringify(rentVsBuyContent), /does not assert that saleable equity increased by the same amount/);
+});
+
+test('auto-loan worked example matches financed amount, payment and interest', () => {
+  const result = calc('auto-loan').run({ price: 30_000, down: 3_000, trade: 0, payoff: 0, fees: 0, tax: 7, credit: 'no', rate: 6, months: 60 });
+  const details = rows(result);
+  assert.equal(result.main[1], '$562.58');
+  assert.equal(details['Estimated sales tax'], '$2,100.00');
+  assert.equal(details['Amount financed'], '$29,100.00');
+  assert.equal(details['Total loan payments'], '$33,755.07');
+  assert.equal(details['Total interest'], '$4,655.07');
+  assert.match(JSON.stringify(autoLoanContent), /\$33,755\.07/);
+});
+
+test('biweekly worked example matches its disclosed monthly-equivalent approximation', () => {
+  const result = calc('biweekly-mortgage').run({ bal: 300_000, rate: 6.5, years: 30 });
+  const details = rows(result);
+  assert.equal(result.main[1], '70');
+  assert.equal(details['Regular monthly payment'], '$1,896.20');
+  assert.equal(details['Payment every two weeks'], '$948.10');
+  assert.equal(details['Months to clear, monthly'], '360');
+  assert.equal(details['Estimated months to clear, accelerated'], '290');
+  assert.equal(details['Estimated interest saved'], '$87,256.29');
+  assert.match(JSON.stringify(biweeklyContent), /monthly-equivalent schedule/);
+});
+
+test('snowball and avalanche example identifies first payoff and cost difference', () => {
+  const result = calc('debt-snowball').run({ b1: 3_000, r1: 9, m1: 100, b2: 7_000, r2: 24, m2: 150, extra: 250 });
+  const details = rows(result);
+  assert.equal(result.main[1], 'Avalanche costs less');
+  assert.equal(details['Snowball: first debt cleared'], 'Debt 1');
+  assert.equal(details['Avalanche: first debt cleared'], 'Debt 2');
+  assert.equal(details['Snowball: interest'], '$2,606.57');
+  assert.equal(details['Avalanche: interest'], '$2,068.70');
+  assert.equal(details['Interest difference'], '$537.87');
+  assert.match(JSON.stringify(snowballContent), /clears Debt 2 first/);
+});
+
+test('Roth and traditional equal-tax example matches the same-budget model', () => {
+  const result = calc('roth-vs-traditional').run({ c: 6_000, tr: 22, tw: 22, r: 7, y: 30 });
+  const details = rows(result);
+  assert.equal(result.main[1], 'Equal');
+  assert.equal(details['Annual Roth contribution after current tax'], '$4,680.00');
+  assert.equal(details['Roth value after 30 years'], '$442,076.48');
+  assert.equal(details['Traditional value before withdrawal tax'], '$566,764.72');
+  assert.equal(details['Traditional value after withdrawal tax'], '$442,076.48');
+  assert.equal(details['After-tax difference'], '$0.00');
+  assert.match(JSON.stringify(rothContent), /same economic budget/);
 });
 
 test('credit-card worked example matches its fixed-payment model', () => {

@@ -15,8 +15,8 @@ export default {
   example: {
     title: "Example: equal tax rates produce equal after-tax values",
     text: [
-      `With a $6,000 annual pre-tax budget and a 22% current rate, the comparable Roth contribution is $4,680 per year. The traditional account receives $6,000 per year. At a 7% return for 30 years, those end-of-year contributions grow to about $442,076 in the Roth and $566,765 before tax in the traditional account.`,
-      `Applying a 22% withdrawal rate to the traditional balance leaves about $442,076, equal to the Roth under these assumptions. A withdrawal rate above 22% favours the Roth; a rate below 22% favours the traditional account.`
+      `With a $6,000 annual pre-tax budget and a 22% current rate, the comparable Roth contribution is $4,680 per year. The traditional account receives $6,000 per year. At a 7% return for 30 years, those end-of-year contributions grow to $442,076.48 in the Roth and $566,764.72 before tax in the traditional account.`,
+      `Applying a 22% withdrawal rate to the traditional balance leaves $442,076.48, equal to the Roth under these assumptions. A withdrawal rate above 22% favours the Roth; a rate below 22% favours the traditional account.`
     ]
   },
   interpret: [
