@@ -132,8 +132,8 @@ const CALCS=[
  run(v){return{main:[['Sale price'],'$'+f2(v.p*(1-v.d/100))],rows:[R(['You save'],'$'+f2(v.p*v.d/100))]}}},
 {id:'bmi',c:'health',i:'⚖️',pop:1,n:['BMI Calculator'],d:['Body Mass Index from height and weight.'],f:'BMI = kg / m²',
  fields:[sel('u','Units',[['m','Metric (cm, kg)'],['i','US (in, lb)']]),num('h','Height',175,'',50,300),num('w','Weight',70,'',10,700)],
- run(v){const h=v.u==='m'?v.h/100:v.h*.0254,w=v.u==='m'?v.w:v.w*.45359237,b=w/h/h;const c=b<18.5?['Underweight']:b<25?['Normal']:b<30?['Overweight']:['Obese'];
-  return{main:[['BMI'],fN(b,1)],rows:[R(['Category'],L(c)),R(['Healthy weight range'],`${fN(18.5*h*h*(v.u==='m'?1:2.2046),1)} – ${fN(24.9*h*h*(v.u==='m'?1:2.2046),1)}`)]}}},
+ run(v){const h=v.u==='m'?v.h/100:v.h*.0254,w=v.u==='m'?v.w:v.w*.45359237,b=w/h/h;
+  const category=b<18.5?'Underweight':b<25?'Healthy weight':b<30?'Overweight':'Obesity';return{main:[['BMI'],fN(b,1)],rows:[R(['Adult BMI category'],category),R(['BMI 18.5–24.9 weight reference'],`${fN(18.5*h*h*(v.u==='m'?1:2.2046),1)} – ${fN(24.9*h*h*(v.u==='m'?1:2.2046),1)}`)]}}},
 {id:'calorie',c:'health',i:'🔥',pop:1,n:['Calorie Calculator'],d:['Daily calorie needs using the Mifflin–St Jeor equation.'],f:'BMR = 10W + 6.25H − 5A + s',
  fields:[sel('s','Sex',[['m','Male'],['f','Female']]),num('a','Age',30,'',15,100,1),num('h','Height',175,'cm',100,250),num('w','Weight',70,'kg',30,300),sel('act','Activity',[[1.2,'Sedentary'],[1.375,'Light'],[1.55,'Moderate'],[1.725,'Very active']])],
  run(v){const bmr=10*v.w+6.25*v.h-5*v.a+(v.s==='m'?5:-161),t=bmr*v.act,loss=t-500;return{main:[['Estimated maintenance calories'],f0(t)+' kcal'],rows:[R(['Estimated BMR'],f0(bmr)+' kcal'),R(['Maintenance − 500 reference'],loss>0?f0(loss)+' kcal':'Not shown — result would be zero or negative'),R(['Maintenance + 500 reference'],f0(t+500)+' kcal')]}}},
@@ -144,13 +144,13 @@ const CALCS=[
   const bf=v.s==='m'?495/(1.0324-.19077*Math.log10(circumference)+.15456*Math.log10(v.h))-450:495/(1.29579-.35004*Math.log10(circumference)+.221*Math.log10(v.h))-450;
   if(!Number.isFinite(bf)||bf<0||bf>75)return{error:['Measurements produce an implausible estimate; check tape placement and units']};
   return{main:[['Estimated body fat'],fN(bf,1)+'%'],rows:[R(['Method'],'U.S. Navy circumference estimate'),R(['Measurement units'],'Centimetres'),R(['Circumference term'],fN(circumference,1)+' cm')]}}},
-{id:'ideal-weight',c:'health',i:'🎯',n:['Ideal Weight Calculator'],d:['Ideal body weight by four common formulas.'],f:'Devine: 50 + 2.3 × (inches over 60)',
+{id:'ideal-weight',c:'health',i:'🎯',n:['Height-Based Weight Reference Calculator'],d:['Compare four historical height-based weight formulas.'],f:'Devine reference: 50 + 2.3 × (inches over 60)',
  fields:[sel('s','Sex',[['m','Male'],['f','Female']]),num('h','Height',175,'cm',120,250)],
  run(v){const x=Math.max(0,v.h/2.54-60),m=v.s==='m';const r=[m?50+2.3*x:45.5+2.3*x,m?52+1.9*x:49+1.7*x,m?56.2+1.41*x:53.1+1.36*x,m?48+2.7*x:45.5+2.2*x];
-  return{main:[['Devine'],fN(r[0],1)+' kg'],rows:[R('Robinson',fN(r[1],1)+' kg'),R('Miller',fN(r[2],1)+' kg'),R('Hamwi',fN(r[3],1)+' kg')]}}},
+  return{main:[['Devine reference'],fN(r[0],1)+' kg'],rows:[R('Robinson reference',fN(r[1],1)+' kg'),R('Miller reference',fN(r[2],1)+' kg'),R('Hamwi reference',fN(r[3],1)+' kg')]}}},
 {id:'due-date',c:'health',i:'🤰',n:['Pregnancy Due Date Calculator'],d:['Estimate a due date from your last menstrual period.'],f:'Due date = LMP + 280 days',
  fields:[dat('lmp','First day of last period',iso(new Date(Date.now()-70*864e5)),-70)],
- run(v){const l=D(v.lmp),due=new Date(l.getTime()+280*864e5),d=Math.floor((Date.now()-l.getTime())/864e5);return{main:[['Estimated due date'],iso(due)],rows:[R(['Current progress'],d>=0?`${Math.floor(d/7)}w ${d%7}d`:'—'),R(['Trimester 2 starts'],iso(new Date(l.getTime()+91*864e5)))]}}},
+ run(v){const l=D(v.lmp),due=new Date(l.getTime()+280*864e5),d=Math.floor((Date.now()-l.getTime())/864e5);return{main:[['LMP-based estimated due date'],iso(due)],rows:[R(['Elapsed since entered LMP'],d>=0?`${Math.floor(d/7)}w ${d%7}d`:'—'),R(['13 weeks after entered LMP'],iso(new Date(l.getTime()+91*864e5)))]}}},
 {id:'pace',c:'health',i:'🏃',n:['Pace Calculator'],d:['Running pace and speed from distance and time.'],f:'Pace = time / distance',
  fields:[num('d','Distance',10,'km',.01,1000),num('h','Hours',0,'',0,99,1),num('m','Minutes',50,'',0,59,1),num('s','Seconds',0,'',0,59,1)],
  run(v){const t=v.h*3600+v.m*60+v.s;if(t<=0)return{error:['Enter a time']};const p=t/v.d,mm=x=>{const r=Math.round(x);return `${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`};return{main:[['Pace per km'],mm(p)],rows:[R(['Pace per mile'],mm(p*1.609344)),R(['Speed'],fN(v.d/t*3600,2)+' km/h')]}}},
@@ -203,7 +203,7 @@ const CALCS=[
 {id:'bmr',c:'health',i:'🫀',n:['BMR Calculator'],d:['Estimate your basal metabolic rate, the calories your body burns at rest.'],f:'BMR = 10W + 6.25H − 5A + s (Mifflin–St Jeor)',
  fields:[sel('s','Sex',[['m','Male'],['f','Female']]),num('a','Age',30,'',15,100,1),num('h','Height',175,'cm',100,250),num('w','Weight',70,'kg',30,300)],
  run(v){const ms=10*v.w+6.25*v.h-5*v.a+(v.s==='m'?5:-161),hb=v.s==='m'?88.362+13.397*v.w+4.799*v.h-5.677*v.a:447.593+9.247*v.w+3.098*v.h-4.33*v.a;
-  return{main:[['Basal metabolic rate'],f0(ms)+' kcal/day'],rows:[R(['Mifflin–St Jeor'],f0(ms)+' kcal'),R(['Revised Harris–Benedict'],f0(hb)+' kcal'),R(['Sedentary (×1.2)'],f0(ms*1.2)+' kcal'),R(['Moderate (×1.55)'],f0(ms*1.55)+' kcal')]}}},
+  return{main:[['Estimated basal metabolic rate'],f0(ms)+' kcal/day'],rows:[R(['Mifflin–St Jeor estimate'],f0(ms)+' kcal'),R(['Revised Harris–Benedict estimate'],f0(hb)+' kcal'),R(['Activity-factor reference (×1.2)'],f0(ms*1.2)+' kcal'),R(['Activity-factor reference (×1.55)'],f0(ms*1.55)+' kcal')]}}},
 {id:'house-affordability',c:'financial',i:'🏡',n:['House Affordability Calculator'],d:['Find out how much house you can afford based on income, debts and down payment.'],f:'Max payment = min(28% · income, 36% · income − debts)',
  fields:[num('inc','Annual gross income',90000,'$',1,1e9),num('debt','Monthly debt payments',400,'$',0,1e7),num('down','Down payment',40000,'$',0,1e9),num('rate','Interest rate',6.5,'%',0,50),num('years','Loan term',30,['yrs'],1,50),num('tax','Property tax rate',1.2,'%',0,10),num('ins','Insurance / year',1400,'$',0,1e7)],
  run(v){const mi=v.inc/12,maxPay=Math.min(.28*mi,.36*mi-v.debt);if(maxPay<=0)return{error:['Your monthly debts are too high for the 36% debt-to-income guideline']};

@@ -26,7 +26,7 @@ export default {
   ],
   assumptions: [
     `This calculator uses the U.S. Navy circumference method exactly as coded. It is an indirect estimate, not a direct measurement like a laboratory technique or imaging method.`,
-    `Accurate measurement technique is critical. Height, Neck, Waist, and Hip values entered even slightly differently can change the estimate noticeably, especially when repeated errors always lean in the same direction.`,
+    `Accurate measurement technique is critical. The page does not verify anatomical sites, posture, breathing phase or tape tension. Height, Neck, Waist and Hip values taken under different protocols may produce materially different estimates and should not be compared as if measurement conditions were identical.`,
     `The calculator provides one body fat percentage only. It does not assign a category, judge health status, or compare the result against age-specific or sport-specific reference values.`,
     `It may be less informative for people whose body shape, medical condition, or measurement circumstances differ from the assumptions behind circumference-based formulas. If the result conflicts with clinical findings or seems implausible, rely on professional assessment rather than the calculator alone.`
   ],
@@ -41,7 +41,7 @@ export default {
     },
     {
       q: `How should I measure my waist and neck?`,
-      a: `Use a flexible tape and keep placement as consistent as possible from one session to the next. Since measurement protocols can vary, the most important practical rule is to be careful and repeatable. If you need medically precise assessment, ask a qualified professional to measure you.`
+      a: `Use a flexible tape and follow one documented Navy measurement protocol consistently, including its anatomical measurement sites, posture, breathing phase and tape tension. This calculator supplies the equation but cannot verify how or where you measured. Results taken with different protocols should not be treated as directly comparable; seek trained measurement when precision matters.`
     },
     {
       q: `Why did a small change in waist measurement alter the result so much?`,
@@ -69,6 +69,6 @@ export default {
     { name: `NHLBI: Body Mass Index`, url: `https://www.nhlbi.nih.gov/health/educational/lose_wt/body_mass_index` },
   
   ],
-  reviewed: `2026-10-02`,
+  reviewed: `2026-10-06`,
   topic: `health`
 };
