@@ -20,6 +20,11 @@ import autoLoanContent from '../src/content/auto-loan.js';
 import biweeklyContent from '../src/content/biweekly-mortgage.js';
 import snowballContent from '../src/content/debt-snowball.js';
 import rothContent from '../src/content/roth-vs-traditional.js';
+import savingsGoalContent from '../src/content/savings-goal.js';
+import emergencyFundContent from '../src/content/emergency-fund.js';
+import savingsAccountContent from '../src/content/high-yield-savings.js';
+import cdContent from '../src/content/cd.js';
+import moneyMarketContent from '../src/content/money-market-vs-cd.js';
 
 const calc = id => CALCS.find(item => item.id === id);
 const rows = result => Object.fromEntries(result.rows.map(([label, value]) => [Array.isArray(label) ? label[0] : label, value]));
@@ -201,6 +206,59 @@ test('Roth and traditional equal-tax example matches the same-budget model', () 
   assert.equal(details['Traditional value after withdrawal tax'], '$442,076.48');
   assert.equal(details['After-tax difference'], '$0.00');
   assert.match(JSON.stringify(rothContent), /same economic budget/);
+});
+
+test('savings-goal example matches required deposits and the zero-return case', () => {
+  const calculator = calc('savings-goal');
+  const result = calculator.run({ goal: 100_000, cur: 10_000, rate: 6, years: 5, mo: 0 });
+  const details = rows(result);
+  assert.equal(result.main[1], '$1,239.95');
+  assert.equal(details['From savings alone'], '$13,488.50');
+  const zero = calculator.run({ goal: 100_000, cur: 10_000, rate: 0, years: 5, mo: 0 });
+  assert.equal(zero.main[1], '$1,500.00');
+  assert.match(JSON.stringify(savingsGoalContent), /end-of-month deposits/);
+});
+
+test('emergency-fund example rounds up to the first complete monthly contribution', () => {
+  const result = calc('emergency-fund').run({ burn: 4_500, mo: 6, save: 800, have: 0 });
+  const details = rows(result);
+  assert.equal(result.main[1], '$27,000');
+  assert.equal(details['Months to reach it'], '34');
+  assert.equal(details['Years to reach it'], '2.8');
+  assert.match(JSON.stringify(emergencyFundContent), /rounds up to the first whole monthly contribution/);
+});
+
+test('savings-account APY example does not compound the quoted APY twice', () => {
+  const result = calc('high-yield-savings').run({ p: 10_000, r: 4.2, y: 1 });
+  const details = rows(result);
+  assert.equal(result.main[1], '$10,420.00');
+  assert.equal(details['Interest earned'], '$420.00');
+  assert.equal(details['Equivalent monthly rate'], '0.3434%');
+  assert.match(JSON.stringify(savingsAccountContent), /does not divide 4\.2% by twelve/);
+});
+
+test('CD worked example matches maturity and modeled early withdrawal values', () => {
+  const result = calc('cd').run({ p: 10_000, r: 4.5, y: 2, n: 12, wm: 12, pm: 3 });
+  const details = rows(result);
+  assert.equal(result.main[1], '$10,939.90');
+  assert.equal(details['Interest accrued by withdrawal'], '$459.40');
+  assert.equal(details['Entered penalty'], '$112.50 (3 months of simple interest)');
+  assert.equal(details['Estimated early withdrawal value'], '$10,346.90');
+  assert.equal(details['Value forgone vs maturity'], '$593.00');
+  assert.match(JSON.stringify(cdContent), /does not reproduce an institution's daily-balance/);
+});
+
+test('money-market versus CD example applies APY and monthly fees consistently', () => {
+  const calculator = calc('money-market-vs-cd');
+  const result = calculator.run({ p: 10_000, mr: 4.3, fee: 0, cr: 4.5, y: 1 });
+  const details = rows(result);
+  assert.equal(result.main[1], 'Certificate of deposit');
+  assert.equal(details['Money market projected value'], '$10,430.00');
+  assert.equal(details['CD projected value at maturity'], '$10,450.00');
+  assert.equal(details['Projected difference'], 'CD ahead by $20.00');
+  const withFee = calculator.run({ p: 10_000, mr: 4.3, fee: 5, cr: 4.5, y: 1 });
+  assert.equal(rows(withFee)['Money market fees deducted'], '$60.00');
+  assert.match(JSON.stringify(moneyMarketContent), /compares deposit accounts, not money market mutual funds/);
 });
 
 test('credit-card worked example matches its fixed-payment model', () => {

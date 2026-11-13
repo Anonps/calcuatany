@@ -26,7 +26,7 @@ export default {
   ],
   assumptions: [
     `The nominal rate and compounding frequency remain fixed through the term.`,
-    `The penalty model is months × nominal annual rate ÷ 12 × original deposit. An institution may instead use days of interest, accrued interest, a different balance, a minimum charge or another method.`,
+    `The penalty model is months × nominal annual rate ÷ 12 × original deposit. Accrued value at an entered withdrawal month uses the formula's fractional-year compound projection; it does not reproduce an institution's daily-balance, posting-date or day-count method. An institution may calculate both accrual and penalty differently.`,
     `The model permits a penalty larger than accrued interest because some agreements may reduce principal. Confirm whether the institution caps its penalty.`,
     `Taxes, fees, partial withdrawals, callable CDs, brokered-CD market value and deposit-insurance eligibility are not modeled.`
   ],

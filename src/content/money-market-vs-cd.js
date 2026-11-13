@@ -42,6 +42,6 @@ export default {
     { name: "CFPB: What is a certificate of deposit?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-certificate-of-deposit-en-1001/" },
     { name: "FDIC: Understanding deposit insurance", url: "https://www.fdic.gov/resources/deposit-insurance/" }
   ],
-  reviewed: "2026-10-07",
+  reviewed: "2026-10-06",
   topic: "finance"
 };
