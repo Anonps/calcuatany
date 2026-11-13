@@ -32,6 +32,9 @@ test('DTI comparison rows say Within when debt does not exceed a reference', () 
 test('DTI copy treats percentages as planning references and uses the correct example difference', () => {
   const copy = JSON.stringify(dtiContent);
   assert.match(copy, /\$620 over that reference/);
+  assert.match(copy, /\$3,200 ÷ 0\.43 = \$7,441\.86/);
+  assert.match(copy, /approximately \$1,441\.86 in additional gross monthly income/);
+  assert.match(copy, /required reduction in monthly debt payments, not an income figure/);
   assert.doesNotMatch(copy, /\$1,220/);
   assert.doesNotMatch(copy, /absolute ceiling/i);
   assert.doesNotMatch(copy, /ceiling most US qualified mortgage rules assume/i);
