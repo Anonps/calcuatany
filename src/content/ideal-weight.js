@@ -1,8 +1,9 @@
 export default {
-  desc: "Ideal weight calculator giving four height-based estimates from sex and height, using the Devine, Robinson, Miller and Hamwi formulas.",
+  title: "Height-Based Weight Reference Calculator",
+  desc: "Compare four historical height-based weight references from sex and height, using the Devine, Robinson, Miller and Hamwi formulas.",
   intro: [
-    "This ideal weight calculator returns four height-based reference weights in kilograms, to one decimal place, from your height and sex. Each formula adds a per-inch factor to a fixed baseline, where x is the number of inches your height exceeds 60 inches and is never allowed below zero. Devine, the main result, is 50 + 2.3x for men and 45.5 + 2.3x for women. Robinson is 52 + 1.9x and 49 + 1.7x, Miller is 56.2 + 1.41x and 53.1 + 1.36x, and Hamwi is 48 + 2.7x and 45.5 + 2.2x. Height is entered in centimetres and converted by dividing by 2.54.",
-    "People use ideal weight estimates in many settings, including fitness check-ins, clinical conversations, and medication calculations where body size matters. Height-based formulas are simple, but they do not measure body composition, age-related change, muscle mass, frame size, pregnancy, edema, or individual health goals. That is why the numbers should be read as approximations. If you need personal guidance, especially for treatment or pregnancy, a clinician can interpret these estimates in context with your history, exam, and other measurements."
+    "This height-based weight reference calculator returns four height-based reference weights in kilograms, to one decimal place, from your height and sex. Each formula adds a per-inch factor to a fixed baseline, where x is the number of inches your height exceeds 60 inches and is never allowed below zero. Devine, the main result, is 50 + 2.3x for men and 45.5 + 2.3x for women. Robinson is 52 + 1.9x and 49 + 1.7x, Miller is 56.2 + 1.41x and 53.1 + 1.36x, and Hamwi is 48 + 2.7x and 45.5 + 2.2x. Height is entered in centimetres and converted by dividing by 2.54.",
+    "These formulas have been used as body-size references in many settings, including fitness check-ins, clinical conversations, and medication calculations where body size matters. Height-based formulas are simple, but they do not measure body composition, age-related change, muscle mass, frame size, pregnancy, edema, or individual health goals. That is why the numbers should be read as approximations. If you need personal guidance, especially for treatment or pregnancy, a clinician can interpret these estimates in context with your history, exam, and other measurements."
   ],
   steps: [
     "Choose Sex first. In this calculator, Sex switches the constants inside each formula, so the male and female estimates are calculated differently even when Height stays the same.",
@@ -40,8 +41,8 @@ export default {
       a: "There is no universal winner for every person. Devine is shown as the main output here, but Robinson, Miller, and Hamwi are also commonly cited. In practice, the best interpretation depends on why you need the estimate."
     },
     {
-      q: "Does ideal weight mean my healthiest possible weight?",
-      a: "Not necessarily. Health depends on many factors, including fitness, medical conditions, body composition, diet quality, sleep, and mental well-being. An ideal body weight formula cannot measure all of that."
+      q: "Do these references identify my healthiest weight?",
+      a: "Not necessarily. Health depends on many factors, including fitness, medical conditions, body composition, diet quality, sleep, and mental well-being. A height-based weight formula cannot measure all of that."
     },
     {
       q: "Why does Height below 5 feet not reduce the estimate further?",
@@ -59,6 +60,6 @@ export default {
   sources: [
   { name: "The origin of the \"ideal\" body weight equations, Ann Pharmacother", url: "https://pubmed.ncbi.nlm.nih.gov/10981254/" }
   ],
-  reviewed: "2026-10-02",
+  reviewed: "2026-10-06",
   topic: "health",
 };

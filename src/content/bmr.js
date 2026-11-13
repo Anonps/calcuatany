@@ -8,15 +8,15 @@ export default {
   steps: [
     `Choose "Sex" first because the equation uses a different constant for males and females in the main Mifflin–St Jeor result.`,
     `Enter "Age", "Height", and "Weight" in the units requested by the calculator. The math depends directly on those three values, so accurate measurements improve the estimate.`,
-    `Read the main "Basal metabolic rate" line as the calories your body burns at rest each day according to the implemented formula.`,
-    `Review the supporting rows for "Mifflin–St Jeor" and "Revised Harris–Benedict". They are separate predictive equations, so a difference between them is normal.`,
+    `Read the main "Estimated basal metabolic rate" line as the calories your body burns at rest each day according to the implemented formula.`,
+    `Review the supporting rows for "Mifflin–St Jeor estimate" and "Revised Harris–Benedict estimate". They are separate predictive equations, so a difference between them is normal.`,
     `Use the "Sedentary" and "Moderate" rows as simple reference points for broader daily energy needs. They multiply the resting estimate by standard activity factors and should be treated as planning ranges, not prescriptions.`
   ],
   example: {
     title: `Example: using the BMR calculator for a daily baseline`,
     text: [
-      `Suppose "Sex" is Female, "Age" is 34, "Height" is 165 cm, and "Weight" is 62 kg. With those inputs, the calculator returns a "Basal metabolic rate" of 1,320 kcal/day. It also shows "Mifflin–St Jeor" as 1,320 kcal, "Revised Harris–Benedict" as 1,385 kcal, "Sedentary (×1.2)" as 1,584 kcal, and "Moderate (×1.55)" as 2,046 kcal.`,
-      `The main result comes from the Mifflin–St Jeor equation used in the code: 10 times weight plus 6.25 times height minus 5 times age minus 161 for females. With these values, that is 10 × 62 + 6.25 × 165 − 5 × 34 − 161, which equals 620 + 1,031.25 − 170 − 161 = 1,320.25. The calculator rounds that to 1,320 kcal/day. The higher activity rows are then derived by multiplying that BMR by 1.2 and 1.55, which is why they display 1,584 and 2,046 kcal.`
+      `Suppose "Sex" is Female, "Age" is 34, "Height" is 165 cm, and "Weight" is 62 kg. With those inputs, the calculator returns a "Estimated basal metabolic rate" of 1,320 kcal/day. It also shows "Mifflin–St Jeor estimate" as 1,320 kcal, "Revised Harris–Benedict estimate" as 1,385 kcal, "Activity-factor reference (×1.2)" as 1,584 kcal, and "Activity-factor reference (×1.55)" as 2,046 kcal.`,
+      `The main result comes from the Mifflin–St Jeor equation used in the code: 10 times weight plus 6.25 times height minus 5 times age minus 161 for females. With these values, that is 10 × 62 + 6.25 × 165 − 5 × 34 − 161, which equals 620 + 1,031.25 − 170 − 161 = 1,320.25. The calculator rounds that to 1,320 kcal/day. The activity-factor reference rows are then derived by multiplying that BMR by 1.2 and 1.55, which is why they display 1,584 and 2,046 kcal.`
     ]
   },
   interpret: [
@@ -61,6 +61,6 @@ export default {
     { name: `National Heart, Lung, and Blood Institute: Aim for a Healthy Weight`, url: `https://www.nhlbi.nih.gov/health/educational/lose_wt/` },
     { name: `MedlinePlus: Metabolism`, url: `https://medlineplus.gov/ency/article/003441.htm` }
   ],
-  reviewed: `2026-10-02`,
+  reviewed: `2026-10-06`,
   topic: `health`
 };
