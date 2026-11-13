@@ -15,8 +15,8 @@ export default {
   example: {
     title: "Example: consolidating three balances",
     text: [
-      `The defaults combine balances of $8,000, $7,000 and $5,000. Their current payments total $530 per month. A $20,000 consolidation loan at 9.5% for five years has a payment of about $420 per month before any fee is added.`,
-      `The calculator also simulates the three current payoff schedules. This allows a direct interest comparison rather than dividing the balance by the monthly payment or treating a payment reduction as total savings.`
+      `The defaults combine balances of $8,000, $7,000 and $5,000. Their fixed current payments total $530 per month. With no fee entered, a $20,000 consolidation loan at 9.5% for five years has an estimated payment of $420.04, which is $109.96 less per month.`,
+      `Under the calculator's fixed-payment simulation, the current debts produce $9,998.86 of total interest. The consolidation loan produces $5,202.23 of interest plus entered fees, for an estimated total-cost saving of $4,796.63 in this no-fee example. These figures assume the old accounts receive no new charges and every entered payment continues until its balance is cleared.`
     ]
   },
   interpret: [

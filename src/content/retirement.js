@@ -1,8 +1,8 @@
 export default {
   title: "Retirement Savings Calculator",
-  desc: "Retirement calculator: project the savings balance at your retirement age from your current savings, monthly contributions and expected return.",
+  desc: "Project a nominal retirement savings balance from current savings, end-of-month contributions and a constant assumed annual return.",
   intro: [
-    `The retirement calculator returns the savings balance projected for your retirement age, built from your current savings, a monthly contribution and one assumed annual return held constant throughout. The balance is FV = S·(1+i)^N + PMT·[((1+i)^N − 1)/i], where S is the current savings, PMT is the monthly contribution, N = 12 × (retirement age − current age) is the number of monthly periods, and i = (1 + r/100)^(1/12) − 1 is the monthly rate derived from the annual return r. Retirement age must be greater than current age or the calculator returns an error.`,
+    `The retirement calculator returns the savings balance projected for your retirement age, built from current savings, end-of-month contributions and one assumed annual return held constant throughout. For a nonzero monthly rate, the equivalent formula is FV = S·(1+i)^N + PMT·[((1+i)^N − 1)/i], where S is current savings, PMT is the monthly contribution, N = 12 × (retirement age − current age), and i = (1 + r/100)^(1/12) − 1. At a 0% return, the result is simply current savings plus all contributions. Retirement age must be greater than current age.`,
     `People use retirement calculators to see whether their current saving pace is in the right range, not to predict the future with certainty. That distinction matters. The tool can help you frame tradeoffs such as saving more, retiring later, or adjusting expectations, while keeping the result grounded in simple math you can inspect and change.`
   ],
   steps: [
@@ -26,7 +26,7 @@ export default {
   ],
   assumptions: [
     `The model assumes a constant annual return for the entire saving period and converts it to a fixed monthly growth rate. Real portfolios do not deliver the same return every month.`,
-    `Monthly contributions are assumed to stay unchanged from now until retirement. Raises, job changes, contribution caps, and periods of interruption are not built in.`,
+    `Monthly contributions are added at the end of each modeled month and assumed to stay unchanged until retirement. Raises, job changes, contribution caps, employer matches and interruptions are not built in.`,
     `Inflation is not deducted, so the result is a future nominal dollar figure rather than guaranteed future purchasing power.`,
     `Taxes, investment fees, employer matching rules, withdrawal strategy, and required distributions are outside the scope of this calculator.`
   ],
@@ -69,6 +69,6 @@ export default {
   
   
   ],
-  reviewed: `2026-10-02`,
+  reviewed: `2026-10-06`,
   topic: `finance`,
 };

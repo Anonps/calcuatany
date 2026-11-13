@@ -8,6 +8,10 @@ import creditCardContent from '../src/content/credit-card-payoff.js';
 import aprContent from '../src/content/apr.js';
 import payoffContent from '../src/content/payoff.js';
 import affordabilityContent from '../src/content/house-affordability.js';
+import refinanceContent from '../src/content/refinance.js';
+import consolidationContent from '../src/content/debt-consolidation.js';
+import retirementContent from '../src/content/retirement.js';
+import investmentContent from '../src/content/investment.js';
 
 const calc = id => CALCS.find(item => item.id === id);
 const rows = result => Object.fromEntries(result.rows.map(([label, value]) => [Array.isArray(label) ? label[0] : label, value]));
@@ -50,6 +54,49 @@ test('high-priority financial worked examples match calculator outputs', () => {
 
   const apr = calc('apr').run({ amt: 250_000, years: 30, rate: 6, fees: 5_000 });
   assert.equal(apr.main[1], '6.189%');
+});
+
+test('refinance worked example matches every published horizon figure', () => {
+  const result = calc('refinance').run({ bal: 250_000, r1: 7, y1: 27, r2: 5.75, y2: 30, cc: 5_000, hold: 7 });
+  const details = rows(result);
+  assert.equal(result.main[1], 'saves $260.61');
+  assert.equal(details['Interest through holding period, current'], '$116,231.37');
+  assert.equal(details['Interest through holding period, refinance'], '$95,634.09');
+  assert.equal(details['Balance at horizon, current'], '$221,790.23');
+  assert.equal(details['Balance at horizon, refinance'], '$223,083.79');
+  assert.equal(details['Horizon comparison including closing costs'], 'refinance saves $15,597.28');
+  assert.equal(details['Economic break-even'], '20 months');
+  assert.match(JSON.stringify(refinanceContent), /\$15,597\.28/);
+});
+
+test('debt-consolidation worked example matches the no-fee default comparison', () => {
+  const result = calc('debt-consolidation').run({ b1: 8_000, r1: 22.99, m1: 200, b2: 7_000, r2: 9, m2: 180, b3: 5_000, r3: 14, m3: 150, nr: 9.5, ny: 5, fees: 0 });
+  const details = rows(result);
+  assert.equal(result.main[1], '$420.04');
+  assert.equal(details['Monthly difference'], 'saves $109.96');
+  assert.equal(details['Current total interest'], '$9,998.86');
+  assert.equal(details['New interest plus fees'], '$5,202.23');
+  assert.equal(details['Estimated total-cost difference'], 'consolidation saves $4,796.63');
+  assert.match(JSON.stringify(consolidationContent), /\$4,796\.63/);
+});
+
+test('retirement supports zero return and discloses end-of-month nominal modeling', () => {
+  const result = calc('retirement').run({ age: 35, ret: 67, sav: 40_000, pmt: 650, rate: 0 });
+  assert.equal(result.main[1], '$289,600.00');
+  const copy = JSON.stringify(retirementContent);
+  assert.match(copy, /end-of-month contributions/);
+  assert.match(copy, /0% return/);
+  assert.match(copy, /future nominal dollar figure/);
+});
+
+test('investment example matches CAGR and copy excludes intermediate-cash-flow claims', () => {
+  const result = calc('investment').run({ a: 12_000, b: 16_800, y: 4 });
+  const details = rows(result);
+  assert.equal(result.main[1], '40%');
+  assert.equal(details.Profit, '$4,800.00');
+  assert.equal(details.Annualized, '8.78%');
+  assert.equal(investmentContent.title, 'Investment Return Calculator');
+  assert.match(JSON.stringify(investmentContent), /not an investor return calculation such as IRR or money-weighted return/);
 });
 
 test('credit-card worked example matches its fixed-payment model', () => {
