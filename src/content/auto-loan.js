@@ -15,7 +15,7 @@ export default {
   example: {
     title: "Example: trade equity and financed fees",
     text: [
-      `For a $30,000 vehicle, $3,000 cash down, no trade, no fees, 7% tax, 6% APR and 60 months, the estimated tax is $2,100 and the amount financed is $29,100. The estimated payment is $562.58 per month.`,
+      `For a $30,000 vehicle, $3,000 cash down, no trade, no fees, 7% tax, 6% APR and 60 months, the estimated tax is $2,100 and the amount financed is $29,100. The estimated payment is $562.58 per month, total scheduled loan payments are $33,755.07, and modeled interest is $4,655.07.`,
       `If a trade is worth $8,000 but has a $5,000 payoff, its net equity is $3,000. The payoff is added and the full trade value is subtracted. Whether the trade also lowers sales tax depends on the selected tax treatment.`
     ]
   },
@@ -42,6 +42,6 @@ export default {
     { name: "CFPB: Auto loan shopping", url: "https://www.consumerfinance.gov/consumer-tools/auto-loans/" },
     { name: "FTC: Financing or leasing a car", url: "https://consumer.ftc.gov/articles/financing-or-leasing-car" }
   ],
-  reviewed: "2026-10-07",
+  reviewed: "2026-10-06",
   topic: "finance"
 };

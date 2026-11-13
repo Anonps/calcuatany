@@ -10,19 +10,19 @@ export default {
     `Enter the mortgage rate and term, then add annual property tax, annual insurance and monthly HOA dues.`,
     `Enter the rent for a genuinely comparable home.`,
     `Compare "Owner monthly cash outlay" with rent to understand the immediate budget difference.`,
-    `Review first-month interest and principal separately. Principal builds equity; interest, tax, insurance and HOA are grouped as first-month unrecoverable owner costs.`,
+    `Review first-month interest and principal separately. Principal reduces the loan balance; interest, tax, insurance and HOA are grouped as first-month unrecoverable owner costs.`,
     `Do not treat the unrecoverable-cost comparison as a full investment decision because maintenance, transaction costs, appreciation and opportunity cost are not included.`
   ],
   example: {
-    title: "Example: separating owner cash flow from first-month equity",
+    title: "Example: separating owner cash flow from first-month principal reduction",
     text: [
       `Suppose a home costs $320,000 with $64,000 down, a 6.5% rate over 30 years, $5,000 annual property tax, $1,500 annual insurance and no HOA. The $256,000 loan has a principal-and-interest payment of about $1,618.09.`,
-      `First-month interest is about $1,386.67 and first-month principal is about $231.43. Adding $416.67 of tax and $125 of insurance produces an owner cash outlay of about $2,159.76 and first-month unrecoverable owner costs of about $1,928.33. Those figures can be compared with the entered $2,500 rent, while remembering that omitted maintenance and transaction costs can materially change the decision.`
+      `First-month interest is about $1,386.67 and first-month principal reduction is about $231.43. Adding $416.67 of tax and $125 of insurance produces an owner cash outlay of about $2,159.76 and first-month unrecoverable owner costs of about $1,928.33. Those figures can be compared with the entered $2,500 rent, while remembering that omitted maintenance and transaction costs can materially change the decision.`
     ]
   },
   interpret: [
     `"Owner cash-flow difference" answers the immediate budget question: how much more or less leaves the household each month under the entered ownership scenario.`,
-    `"Unrecoverable cost vs rent" removes first-month principal because that amount reduces the mortgage balance. It is still incomplete because maintenance, closing costs, selling costs and opportunity cost are omitted.`,
+    `"Unrecoverable cost vs rent" removes first-month principal because that amount reduces the mortgage balance. It does not assert that saleable equity increased by the same amount, because market value and transaction costs are not modeled. It is still incomplete because maintenance, closing costs, selling costs and opportunity cost are omitted.`,
     `The principal share usually rises over time while interest falls on a fixed-rate amortizing loan. The first-month split should not be treated as constant for the full term.`
   ],
   assumptions: [
