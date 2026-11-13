@@ -15,7 +15,7 @@ export default {
     title: "Example: lower payment and a seven-year comparison",
     text: [
       `For a $250,000 balance at 7% with 27 years remaining, refinancing to 5.75% for 30 years with $5,000 cash closing costs lowers the estimated payment from $1,719.54 to $1,458.93—a monthly difference of $260.61.`,
-      `At a seven-year horizon, the refinance has a slightly higher remaining balance but substantially less interest. After including closing costs, the estimated horizon saving is $15,597.28 and economic break-even occurs around month 20.`
+      `At the seven-year horizon, estimated interest is $116,231.37 on the current loan and $95,634.09 after refinancing. The remaining balances are $221,790.23 and $223,083.79, respectively. After including the $5,000 cash closing costs and the payments made through that horizon, the modeled refinance saving is $15,597.28. Economic break-even occurs at month 20; the simpler payment-only closing-cost recovery is also 20 months for this example.`
     ]
   },
   interpret: [

@@ -1,5 +1,6 @@
 export default {
-  desc: "ROI calculator: get the total return, the profit and the annualized return on an investment from your initial amount, final value and years held.",
+  title: "Investment Return Calculator",
+  desc: "Calculate profit, total return and annualized return from an initial investment, final value and holding period.",
   intro: [
     `The ROI calculator returns three figures from an initial amount, a final value and a number of years held: total return, profit in currency, and annualized return. Total return is ROI = (Final − Initial) / Initial, shown as a percentage. Annualized return is the compound annual growth rate, (Final / Initial)^(1 / years) − 1, which spreads the same gain evenly across each year of the holding period. The final value may be lower than the initial amount, in which case both returns are negative.`,
     `That difference is important because a 40% gain over four years is not the same as a 40% gain in one year. Investors, business owners, and anyone reviewing past results can use the calculator to compare outcomes on a more consistent basis, especially when different investments were held for different lengths of time.`
@@ -24,7 +25,7 @@ export default {
     `Always keep context in mind. Dollar profit, percentage return, time held, taxes, fees, and risk all matter when interpreting results.`
   ],
   assumptions: [
-    `This calculator uses only starting value, ending value, and years held. It does not model deposits, withdrawals, or cash flows in between.`,
+    `This calculator uses only starting value, ending value and years held. It does not model deposits, withdrawals or cash flows in between. If intermediate cash flows occurred, this simple annualized return is not an investor return calculation such as IRR or money-weighted return.`,
     `It assumes the annualized return can be represented as a smooth equivalent rate, even though real investments usually move unevenly from year to year.`,
     `Dividends, distributions, taxes, inflation, and fees are not separately handled unless they are already reflected in the ending value you enter.`,
     `The result describes performance; it does not evaluate whether the risk taken to achieve that performance was appropriate.`
@@ -44,7 +45,7 @@ export default {
     },
     {
       q: `Should I include taxes and fees in the final value?`,
-      a: `If you want a net performance view, include them indirectly by entering the after-fee or after-tax ending value. If you want a gross performance view, use the pre-tax or pre-fee amount instead and interpret the result accordingly.`
+      a: `Use ending values measured on a consistent basis. An after-fee ending value can support an after-fee comparison, but taxes usually involve their own timing, cash flows and cost-basis rules; entering one after-tax ending value does not make this calculator a tax-return or investor-return calculation.`
     },
     {
       q: `Why is profit shown in dollars as well as return in percent?`,
@@ -59,6 +60,6 @@ export default {
     { name: `FINRA: Investing Basics`, url: `https://www.finra.org/investors/investing/investing-basics` },
   
   ],
-  reviewed: `2026-10-02`,
+  reviewed: `2026-10-06`,
   topic: `finance`,
 };
