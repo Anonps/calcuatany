@@ -1,5 +1,6 @@
 export default {
-  desc: "Inflation calculator: find the future cost of a sum today, or what today's money will buy in the future, using your own annual inflation rate.",
+  title: "Inflation and Purchasing Power Calculator",
+  desc: "Inflation calculator: find the future cost of a sum today, or the future purchasing power of an unchanged cash amount, using your own annual inflation rate.",
   intro: [
     `The inflation calculator returns both the future cost of an amount entered today and the future purchasing power of that amount, from a single annual inflation rate applied over a number of years. Future cost is FV = PV·(1+i)^t, where PV is the amount entered, i is the annual inflation rate as a decimal and t is the number of years. The purchasing-power figure divides the same amount by the same factor, and the cumulative change is the factor minus one, expressed as a percentage. A negative rate is accepted and models deflation.`,
     `This makes the tool useful for anyone trying to compare prices across time, set a long-term savings target, or understand why a flat dollar amount can buy less in the future. Inflation is easy to ignore when it moves gradually, but over many years it can materially change what a budget, salary, or nest egg actually means.`
@@ -15,7 +16,7 @@ export default {
     title: `Example: estimating the future cost of a routine expense`,
     text: [
       `Suppose "Amount" is $250, the annual "Inflation rate" is 2.8%, and "Years" is 12. With those inputs, the calculator shows a "Future cost" of $348.22.`,
-      `The tool computes a growth factor of (1 + 0.028)^12. Multiplying $250 by that factor gives the displayed future cost of $348.22. It also divides the original $250 by the same factor to show "Purchasing power of amount" of $179.48, meaning the original amount would buy much less after 12 years of 2.8% inflation. The calculator reports a "Cumulative change" of 39.29%.`
+      `The tool computes a growth factor of (1 + 0.028)^12. Multiplying $250 by that factor gives the displayed future cost of $348.22. It also divides the original $250 by the same factor to show "Purchasing power of amount" of $179.48, expressed in today's-dollar purchasing power. This is the value of leaving the nominal amount unchanged, not the future price of the same item. The calculator reports a "Cumulative change" of 39.29%.`
     ]
   },
   interpret: [
@@ -32,7 +33,7 @@ export default {
   faqs: [
     {
       q: `What does purchasing power mean here?`,
-      a: `It shows what the entered amount would effectively feel like after inflation erodes value over time. If prices rise, the same number of dollars buys fewer goods and services than before.`
+      a: `It expresses an unchanged future cash amount in today's-dollar purchasing power under the entered constant rate. If prices rise, the same number of dollars buys fewer goods and services than before.`
     },
     {
       q: `Can I enter a negative inflation rate?`,
@@ -59,6 +60,6 @@ export default {
     { name: `BLS: Consumer Price Index`, url: `https://www.bls.gov/cpi/` },
   
   ],
-  reviewed: `2026-10-02`,
+  reviewed: `2026-10-06`,
   topic: `finance`,
 };

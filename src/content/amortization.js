@@ -46,7 +46,7 @@ export default {
     },
     {
       q: `Will a mortgage amortization calculator with extra payments always save money?`,
-      a: `If the extra payment is applied directly to principal and there is no prepayment penalty, it generally reduces total interest and shortens the payoff period. The exact benefit depends on balance, rate, and timing.`
+      a: `In this calculator, a positive extra amount always goes to principal and therefore reduces modeled interest and payoff time. A real lender may apply funds differently or impose restrictions, so verify allocation and any prepayment terms. The exact benefit depends on balance, rate, and timing.`
     },
     {
       q: `Is the monthly payment on this page my full housing payment?`,
@@ -62,6 +62,6 @@ export default {
     { name: `Consumer Financial Protection Bureau: Owning a home`, url: `https://www.consumerfinance.gov/owning-a-home/` },
     { name: `Internal Revenue Service: Publication 936`, url: `https://www.irs.gov/publications/p936` }
   ],
-  reviewed: `2026-10-02`,
+  reviewed: `2026-10-06`,
   topic: `finance`,
 };

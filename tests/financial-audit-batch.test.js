@@ -12,6 +12,9 @@ import refinanceContent from '../src/content/refinance.js';
 import consolidationContent from '../src/content/debt-consolidation.js';
 import retirementContent from '../src/content/retirement.js';
 import investmentContent from '../src/content/investment.js';
+import amortizationContent from '../src/content/amortization.js';
+import compoundInterestContent from '../src/content/compound-interest.js';
+import inflationContent from '../src/content/inflation.js';
 
 const calc = id => CALCS.find(item => item.id === id);
 const rows = result => Object.fromEntries(result.rows.map(([label, value]) => [Array.isArray(label) ? label[0] : label, value]));
@@ -97,6 +100,45 @@ test('investment example matches CAGR and copy excludes intermediate-cash-flow c
   assert.equal(details.Annualized, '8.78%');
   assert.equal(investmentContent.title, 'Investment Return Calculator');
   assert.match(JSON.stringify(investmentContent), /not an investor return calculation such as IRR or money-weighted return/);
+});
+
+test('amortization worked example matches the monthly simulation and first year', () => {
+  const result = calc('amortization').run({ amt: 300_000, rate: 6.25, years: 30, extra: 200 });
+  const details = rows(result);
+  assert.equal(result.main[1], '$1,847.15');
+  assert.equal(details['Total interest'], '$267,775.51');
+  assert.equal(details['Total paid'], '$567,775.51');
+  assert.equal(details['Payoff time'], '23 yrs 2 mo');
+  assert.equal(details['Interest saved'], '$97,199.07');
+  assert.equal(details['Months saved'], 82);
+  assert.deepEqual(result.table.rows[0], [1, '5,985.34', '18,580.47', '294,014.66']);
+  assert.match(JSON.stringify(amortizationContent), /verify allocation and any prepayment terms/);
+});
+
+test('compound-interest example and zero-rate case match the monthly deposit model', () => {
+  const calculator = calc('compound-interest');
+  const result = calculator.run({ p: 15_000, pmt: 300, rate: 6, years: 18, k: 12 });
+  const details = rows(result);
+  assert.equal(result.main[1], '$160,257.45');
+  assert.equal(details.Contributions, '$79,800.00');
+  assert.equal(details.Interest, '$80,457.45');
+  const zero = calculator.run({ p: 1_000, pmt: 100, rate: 0, years: 2, k: 365 });
+  assert.equal(zero.main[1], '$3,400.00');
+  assert.equal(rows(zero).Interest, '$0.00');
+  assert.equal(calculator.fields.find(field => field.id === 'rate').l[0], 'Nominal annual rate');
+  const copy = JSON.stringify(compoundInterestContent);
+  assert.match(copy, /At a 0% rate/);
+  assert.match(copy, /does not reproduce an institution's actual posting dates or day-count convention/);
+});
+
+test('inflation example distinguishes future cost from unchanged-cash purchasing power', () => {
+  const result = calc('inflation').run({ amt: 250, rate: 2.8, years: 12 });
+  const details = rows(result);
+  assert.equal(result.main[1], '$348.22');
+  assert.equal(details['Purchasing power of amount'], '$179.48');
+  assert.equal(details['Cumulative change'], '39.29%');
+  assert.equal(inflationContent.title, 'Inflation and Purchasing Power Calculator');
+  assert.match(JSON.stringify(inflationContent), /not the future price of the same item/);
 });
 
 test('credit-card worked example matches its fixed-payment model', () => {
