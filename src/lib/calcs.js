@@ -136,7 +136,7 @@ const CALCS=[
   return{main:[['BMI'],fN(b,1)],rows:[R(['Category'],L(c)),R(['Healthy weight range'],`${fN(18.5*h*h*(v.u==='m'?1:2.2046),1)} – ${fN(24.9*h*h*(v.u==='m'?1:2.2046),1)}`)]}}},
 {id:'calorie',c:'health',i:'🔥',pop:1,n:['Calorie Calculator'],d:['Daily calorie needs using the Mifflin–St Jeor equation.'],f:'BMR = 10W + 6.25H − 5A + s',
  fields:[sel('s','Sex',[['m','Male'],['f','Female']]),num('a','Age',30,'',15,100,1),num('h','Height',175,'cm',100,250),num('w','Weight',70,'kg',30,300),sel('act','Activity',[[1.2,'Sedentary'],[1.375,'Light'],[1.55,'Moderate'],[1.725,'Very active']])],
- run(v){const bmr=10*v.w+6.25*v.h-5*v.a+(v.s==='m'?5:-161),t=bmr*v.act;return{main:[['Maintenance calories'],f0(t)+' kcal'],rows:[R(['BMR'],f0(bmr)+' kcal'),R(['Lose ~0.5 kg/week'],f0(t-500)+' kcal'),R(['Gain ~0.5 kg/week'],f0(t+500)+' kcal')]}}},
+ run(v){const bmr=10*v.w+6.25*v.h-5*v.a+(v.s==='m'?5:-161),t=bmr*v.act,loss=t-500;return{main:[['Estimated maintenance calories'],f0(t)+' kcal'],rows:[R(['Estimated BMR'],f0(bmr)+' kcal'),R(['Maintenance − 500 reference'],loss>0?f0(loss)+' kcal':'Not shown — result would be zero or negative'),R(['Maintenance + 500 reference'],f0(t+500)+' kcal')]}}},
 {id:'body-fat',c:'health',i:'📏',n:['Body Fat Calculator'],d:['Estimate body fat with the U.S. Navy method.'],f:'BF% = 495 / (1.0324 − 0.19077·log10(waist−neck) + 0.15456·log10(height)) − 450',
  fields:[sel('s','Sex',[['m','Male'],['f','Female']]),num('h','Height',175,'cm',100,250),num('n','Neck',38,'cm',10,100),num('w','Waist',85,'cm',30,250),num('hip','Hip (women)',95,'cm',30,250)],
  run(v){const circumference=v.s==='m'?v.w-v.n:v.w+v.hip-v.n;

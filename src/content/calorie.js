@@ -1,28 +1,28 @@
 export default {
   title: "Calorie Calculator: How Many Calories Should I Eat",
-  desc: "Calorie calculator using the Mifflin–St Jeor equation: returns daily maintenance calories, BMR, and 500 kcal loss or gain targets from your inputs.",
+  desc: "Estimate adult maintenance calories and BMR with the Mifflin–St Jeor equation, plus arithmetic references 500 kcal below and above maintenance.",
   intro: [
-    `The calorie calculator returns an estimated daily maintenance intake in kilocalories. It runs in two steps: a basal metabolic rate, BMR = 10W + 6.25H − 5A + s, where W is weight in kilograms, H is height in centimetres, A is age in years and s is a sex constant of +5 for males or −161 for females. That BMR is multiplied by an activity factor — 1.2 sedentary, 1.375 light, 1.55 moderate or 1.725 very active. The result sits alongside the BMR itself, maintenance minus 500 kcal for a roughly 0.5 kg per week loss, and maintenance plus 500 kcal for a gain.`,
+    `The calorie calculator estimates daily maintenance energy in kilocalories. It first calculates BMR = 10W + 6.25H − 5A + s, where W is weight in kilograms, H is height in centimetres, A is age in years and s is +5 for males or −161 for females. It then multiplies BMR by the selected activity factor. The two ±500 rows are arithmetic comparisons with estimated maintenance, not prescribed intake targets or promises of a particular weight change. If subtracting 500 would produce zero or a negative number, the calculator does not display that reference.`,
     `People use this estimate when setting a starting point for meal planning, training, or weight management discussions. It translates age, body size, sex, and activity into one practical number. It is still an estimate, not a prescription. Real calorie needs can differ because of body composition, medications, illness, adaptive changes, measurement error, or activity patterns that do not fit neatly into a single category. For medical or nutrition decisions, a qualified professional is the right source of advice.`
   ],
   steps: [
     `Choose Sex first because the calculator uses a different constant for males and females.`,
     `Enter Age in years, then add Height in centimeters and Weight in kilograms. These three fields determine the BMR estimate shown in the results.`,
     `Select the closest Activity level. The options correspond to fixed multipliers in the calculator: 1.2 for Sedentary, 1.375 for Light, 1.55 for Moderate, and 1.725 for Very active.`,
-    `Read the main Maintenance calories result. This is the estimated daily intake for maintaining weight at the chosen activity level.`,
-    `Use the supporting rows for BMR, Lose ~0.5 kg/week, and Gain ~0.5 kg/week as simple planning reference points, not guarantees. If your situation is medical, athletic, or otherwise specialized, seek professional guidance.`
+    `Read "Estimated maintenance calories" as the formula's daily estimate at the chosen activity level, not a measured requirement.`,
+    `Treat "Maintenance − 500 reference" and "Maintenance + 500 reference" as arithmetic comparisons only. They do not account for whether a particular intake is appropriate or adequate for you. If your situation is medical, athletic or otherwise specialized, seek individualized guidance.`
   ],
   example: {
     title: `Example: estimating maintenance calories`,
     text: [
-      `Suppose Sex is Male, Age is 35, Height is 180, Weight is 82, and Activity is Moderate. The calculator returns Maintenance calories as 2,751 kcal. It also shows BMR as 1,775 kcal, Lose ~0.5 kg/week as 2,251 kcal, and Gain ~0.5 kg/week as 3,251 kcal.`,
+      `Suppose Sex is Male, Age is 35, Height is 180, Weight is 82, and Activity is Moderate. The calculator returns estimated maintenance calories of 2,751 kcal. It also shows estimated BMR of 1,775 kcal, a maintenance-minus-500 reference of 2,251 kcal, and a maintenance-plus-500 reference of 3,251 kcal.`,
       `The math starts with the implemented BMR formula: 10 times 82 plus 6.25 times 180 minus 5 times 35 plus 5. That equals 820 plus 1,125 minus 175 plus 5, for a BMR of 1,775 kcal. Because Moderate activity uses a factor of 1.55, the maintenance estimate is 1,775 multiplied by 1.55, which is 2,751.25 and displays as 2,751 kcal. The calculator then subtracts 500 kcal for the loss reference and adds 500 kcal for the gain reference.`
     ]
   },
   interpret: [
     `Maintenance calories is the headline estimate, but BMR explains where the number comes from. BMR is your resting baseline according to the formula, and the activity multiplier is what scales that baseline up to a full-day maintenance estimate.`,
     `The output is sensitive to the Activity choice because the multiplier can change the total by several hundred calories per day. If you are between categories, it is reasonable to test more than one setting and compare the range rather than assuming one number is exact.`,
-    `The lose and gain lines are convenient reference points, but they are not promises of a precise weekly change. Individual responses vary, and weight trends can be influenced by water shifts, training load, medical issues, menstrual cycle changes, and adherence. For personalized calorie targets, especially with health conditions or performance goals, consult a qualified professional.`
+    `The ±500 lines show arithmetic differences from estimated maintenance; they do not establish safe or suitable intake targets and do not predict a precise weekly change. Individual responses vary with factors such as body size, activity, water shifts, medical conditions and medications. For personalized targets, especially with health conditions or performance goals, consult a qualified professional.`
   ],
   assumptions: [
     `This calculator uses the Mifflin–St Jeor equation and fixed activity multipliers exactly as implemented in the code. It is intended as a general estimate for adults, not a diagnosis or treatment plan.`,
@@ -58,7 +58,7 @@ export default {
     },
     {
       q: "What calorie deficit should I use for weight loss?",
-      a: "This calculator shows a simple starting point by subtracting 500 calories from the maintenance estimate, which it labels as losing about 0.5 kg per week. That is a general reference, not a guarantee, because real weight change depends on adherence, body size, water balance, health, and activity changes. Many people use the maintenance result first, then adjust gradually based on real progress over several weeks."
+      a: "This calculator only shows maintenance minus 500 as an arithmetic reference; it does not recommend that deficit or label it as suitable for you. Appropriate changes depend on current intake, body size, health, activity and other factors. Consider individualized guidance before making a substantial dietary change."
     },
     {
       q: "Is this calculator the same as a TDEE calculator?",
@@ -70,6 +70,6 @@ export default {
     { name: `CDC: Healthy Weight`, url: `https://www.cdc.gov/healthy-weight-growth/` },
     { name: `WHO: Obesity and Overweight`, url: `https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight` }
   ],
-  reviewed: `2026-10-02`,
+  reviewed: `2026-10-06`,
   topic: `health`
 };

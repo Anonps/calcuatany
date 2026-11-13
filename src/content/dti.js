@@ -15,7 +15,8 @@ export default {
     title: "Example: a household at 53.3% debt-to-income",
     text: [
       `Suppose gross monthly income is $6,000, housing costs are $2,400 and other debts total $800. Total monthly debts are $3,200, and $3,200 divided by $6,000 is 53.3%.`,
-      `At the 43% planning reference, 43% of $6,000 is $2,580. The household's $3,200 of monthly debt is therefore $620 over that reference. This comparison is a planning estimate, not a prediction of approval; a lender applies the criteria for the specific loan product and reviews the full application.`
+      `At the 43% planning reference, 43% of $6,000 is $2,580. The household's $3,200 of monthly debt is therefore $620 over that reference if income stays unchanged. This is the required reduction in monthly debt payments, not an income figure.`,
+      `If the same $3,200 of monthly debt stays unchanged instead, the gross monthly income needed to equal a 43% ratio is $3,200 ÷ 0.43 = $7,441.86. Compared with $6,000, that is approximately $1,441.86 in additional gross monthly income. Both comparisons are planning estimates, not predictions of approval; a lender applies the criteria for the specific loan product and reviews the full application.`
     ]
   },
   interpret: [
@@ -39,6 +40,6 @@ export default {
   sources: [
     { name: "Consumer Financial Protection Bureau: What is a debt-to-income ratio?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/" }
   ],
-  reviewed: "2026-10-28",
+  reviewed: "2026-10-06",
   topic: "finance"
 };
