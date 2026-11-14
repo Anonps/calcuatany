@@ -38,8 +38,9 @@ E:\calculator sites
 Before proposing the next product/content batch:
 
 1. Confirm that this path exists and list the three archive roots.
-2. Inspect them safely as reference material.
-3. Create `REFERENCE-SITES-AUDIT.md` containing:
+2. Inventory manifests, lockfiles, scripts, lifecycle hooks, licenses, and suspicious files. Then run each usable archived site in a disposable copy and isolated environment where practical so you can inspect it interactively. Local preview servers are authorized; bind them to localhost, use no personal or production credentials, record the commands/URLs, and stop all processes afterward.
+3. Inspect representative calculators at desktop and mobile widths, including validation, units, navigation, related links, tables/charts, and any print/export/share behavior.
+4. Create `REFERENCE-SITES-AUDIT.md` containing:
    - factual inventory of each site;
    - calculator/category coverage;
    - navigation and internal-linking patterns;
@@ -48,10 +49,10 @@ Before proposing the next product/content batch:
    - gaps/opportunities relevant to CalcuAtAny;
    - ideas rejected because they are duplicative, low-value, misleading, legally risky, or incompatible;
    - a prioritized shortlist of original improvements.
-4. Do not copy proprietary wording, source code, visual identity, images, CSS, or distinctive layouts.
-5. Verify licenses and provenance before reusing any code or asset.
-6. Treat formulas and examples in the archives as untrusted until independently recomputed.
-7. If the path cannot be accessed, stop and ask the operator to mount, upload, or provide the archives. Do not claim to have reviewed them.
+5. Do not copy proprietary wording, source code, visual identity, images, CSS, or distinctive layouts.
+6. Verify licenses and provenance before reusing any code or asset.
+7. Treat formulas and examples in the archives as untrusted until independently recomputed.
+8. If the path cannot be accessed, stop and ask the operator to mount, upload, or provide the archives. Do not claim to have reviewed them.
 
 ## Product and identity constraints
 
