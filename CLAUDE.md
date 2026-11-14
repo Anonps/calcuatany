@@ -116,7 +116,7 @@ When running on the operator's Windows machine, inspect this archive before the 
 Rules:
 
 - Confirm the path and archive contents; do not assume access.
-- The operator authorizes running the archived sites for hands-on inspection. First inventory scripts and dependencies, then use disposable working copies and an isolated environment where practical; bind previews to localhost, use no personal/production credentials, and stop all processes afterward.
+- Read and inventory the files inside all three archives comprehensively. Do not run the archived applications, install their dependencies, execute scripts, start servers, or open browser previews unless the operator later requests that separately.
 - Use archives for ideas, comparison, and gap analysis only.
 - Do not copy wording, source code, graphics, CSS, branding, or distinctive layouts.
 - Verify licenses before reuse.

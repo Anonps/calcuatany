@@ -38,8 +38,8 @@ E:\calculator sites
 Before proposing the next product/content batch:
 
 1. Confirm that this path exists and list the three archive roots.
-2. Inventory manifests, lockfiles, scripts, lifecycle hooks, licenses, and suspicious files. Then run each usable archived site in a disposable copy and isolated environment where practical so you can inspect it interactively. Local preview servers are authorized; bind them to localhost, use no personal or production credentials, record the commands/URLs, and stop all processes afterward.
-3. Inspect representative calculators at desktop and mobile widths, including validation, units, navigation, related links, tables/charts, and any print/export/share behavior.
+2. Recursively inventory and read the files inside all three archives, including source, content, routes, calculator modules, HTML, CSS, JavaScript/TypeScript, configuration, manifests, lockfiles, metadata, schema, redirects, robots/sitemaps, and licenses. Extract compressed archives to a safe analysis directory without modifying the originals.
+3. Do not run the archived applications, install their dependencies, execute scripts, start servers, or open browser previews. Infer relevant calculator behavior, validation, units, navigation, related links, tables/charts, responsive patterns, SEO, accessibility, and monetization structure from the files. Record unreadable, encrypted, corrupt, unsupported, or skipped files.
 4. Create `REFERENCE-SITES-AUDIT.md` containing:
    - factual inventory of each site;
    - calculator/category coverage;
