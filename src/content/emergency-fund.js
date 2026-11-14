@@ -16,7 +16,7 @@ export default {
     title: "Example: six months of $4,500 essential spending",
     text: [
       `Six months of $4,500 essential monthly spending produces a $27,000 target.`,
-      `Starting from zero and adding $800 a month takes 34 whole monthly contributions to reach or exceed the target. Starting with money already saved shortens that timeline dollar for dollar because this simple model does not assume investment growth.`
+      `Starting from zero and adding $800 a month takes 34 whole monthly contributions to reach or exceed the target. Existing savings reduce the remaining dollar requirement directly; the displayed timeline then rounds up to the first whole monthly contribution that meets or exceeds the target. This simple model assumes no investment growth.`
     ]
   },
   interpret: [
