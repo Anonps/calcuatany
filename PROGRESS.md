@@ -1,5 +1,12 @@
 # CalcuAtAny — Progress and Handoff
 
+## Handoff documents
+
+- `INSTRUCTIONS.md`: complete Claude Code operating instructions and quality gates.
+- `CLAUDE.md`: repository rules loaded by Claude Code.
+- `PROMPT.md`: ready-to-paste continuation prompt.
+- `PROGRESS.md`: factual project state and verified scenarios.
+
 ## Snapshot
 
 - Production repository: `Anonps/calcuatany`

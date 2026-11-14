@@ -4,7 +4,7 @@
 
 CalcuAtAny is an Astro static calculator website at `https://calcuatany.com`. It is an independently operated website focused on accurate calculators for finance, health, math, and everyday tasks.
 
-Read `PROGRESS.md` before starting substantive work. `PROMPT.md` contains a ready-to-use continuation prompt.
+Read `PROGRESS.md` and `INSTRUCTIONS.md` before starting substantive work. `INSTRUCTIONS.md` is the complete operating brief; `PROMPT.md` contains a ready-to-use continuation prompt.
 
 ## Commands
 

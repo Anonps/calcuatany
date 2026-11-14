@@ -4,7 +4,7 @@ Copy the prompt below into Claude Code from the root of the CalcuAtAny repositor
 
 ---
 
-You are continuing work on the CalcuAtAny repository (`Anonps/calcuatany`). Read `CLAUDE.md` and `PROGRESS.md` completely before changing anything.
+You are continuing work on the CalcuAtAny repository (`Anonps/calcuatany`). Read `CLAUDE.md`, `PROGRESS.md`, and the complete operating brief in `INSTRUCTIONS.md` before changing anything. Follow `INSTRUCTIONS.md` whenever this shorter prompt omits detail.
 
 ## Primary objective
 
